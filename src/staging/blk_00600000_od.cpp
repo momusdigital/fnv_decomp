@@ -493,7 +493,9 @@ struct FUN_005ffbd0_cls
     void ForwardCall_005ffbd0();
     void* __thiscall FUN_00600fa0(unsigned int flags);
 };
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void*);
+#endif
 // Calls FUN_005ffbd0, then deletes this if flags has bit 0 set, and returns this.
 // @fnv 0x00600fa0
 // pdb: NiTPrimitiveArray<TESIdleForm *>::`scalar deleting destructor' | TESIdleManager.obj | debug, vtable slot, medium

@@ -68,7 +68,9 @@ void* __thiscall FUN_004edc90_t::NiTPrimitiveArray_enum_BSTextureManager_eTextur
 
 class ActorCombatGroup;
 namespace fnv_004edcc0 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void*);
+#endif
 extern int DAT_010232c4;
 struct FUN_004edcc0_t
 {
@@ -264,7 +266,9 @@ FUN_004edbd0::~FUN_004edbd0()
 }
 
 namespace fnv_004edd80 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void*);
+#endif
 struct FUN_004edc30_t
 {
     void __thiscall ClearAndFreeMap();
@@ -328,7 +332,9 @@ void* __thiscall FUN_004ebb50_shell::FUN_004ede10(unsigned int flags)
 }
 
 namespace fnv_004ede40 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void*);
+#endif
 struct FUN_004ebb50_shell
 {
     void __thiscall InitAndDeallocate_Thunk();

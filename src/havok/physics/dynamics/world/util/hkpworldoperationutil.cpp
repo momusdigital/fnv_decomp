@@ -1,3 +1,6 @@
+#ifdef __clang__   // the placement new this file declares inside namespaces, for clang
+#include <new>
+#endif
 #include "../../../../../../include/hkArray.h"
 // src/havok/physics/dynamics/world/util/hkpworldoperationutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldoperationutil.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
@@ -1749,7 +1752,7 @@ void IndexRemap::hkUnionFind_reindex(const hkArray<int>& rindex, int numNewGroup
 }
 }  // namespace fnv_00d282c0
 
-inline void* operator new(unsigned int, void* p)
+inline void* operator new(size_t, void* p)
 {
     return p;
 }
@@ -1819,10 +1822,12 @@ void __cdecl hkpWorldOperationUtil_internalDeactivateIsland(hkpWorld* apOwner, h
 }
 
 namespace fnv_00cb5500 {
-inline void* __cdecl operator new(unsigned int, void* place)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* __cdecl operator new(size_t, void* place)
 {
     return place;
 }
+#endif
 struct Entry
 {
     unsigned int unk00, unk04, unk08, unk0c;
@@ -2304,10 +2309,12 @@ void __cdecl Cb5750_Owner::hkpWorldOperationUtil_updateEntityBP(Cb5750_Param* pa
 }
 
 namespace fnv_00cb5dd0 {
-inline void* __cdecl operator new(unsigned int, void* place)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* __cdecl operator new(size_t, void* place)
 {
     return place;
 }
+#endif
 struct Heap
 {
     virtual void unk0();
@@ -2736,10 +2743,12 @@ int keep_alive_b11420(ShapeList* list, int** flags, int*** indexMap, int** count
 }
 
 namespace fnv_00cb4790 {
-inline void* __cdecl operator new(unsigned int, void* place)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* __cdecl operator new(size_t, void* place)
 {
     return place;
 }
+#endif
 
 struct Cell
 {
@@ -4281,14 +4290,14 @@ struct MotionBase : RefHeader31
     void SetFlagBits(int a, int b, int c);
     void getMotionStateAndVelocitiesAndDeactivationType(MotionBase* motionOut);
     float FUN_00c86430();
-    __forceinline static void* operator new(unsigned int nbytes)
+    __forceinline static void* operator new(size_t nbytes)
     {
         hkMemoryAllocator& h = hkMemoryRouter_getInstance()->heap();
         RefHeader31* b = static_cast<RefHeader31*>(((AllocObj*)&h)->v01(static_cast<int>(nbytes)));
         b->m_04 = static_cast<unsigned short>(nbytes);
         return b;
     }
-    __forceinline static void* operator new(unsigned int, void* p)
+    __forceinline static void* operator new(size_t, void* p)
     {
         return p;
     }

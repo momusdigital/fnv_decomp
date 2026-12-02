@@ -1,3 +1,6 @@
+#ifdef __clang__   // the placement new this file declares inside namespaces, for clang
+#include <new>
+#endif
 
 // src/havok/physics/collide/shape/compound/collection/storageextendedmesh/hkpstorageextendedmeshshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/collection/storageextendedmesh/hkpstorageextendedmeshshape.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
@@ -189,7 +192,7 @@ __declspec(noinline) FUN_00d4a170::FUN_00d4a170(FinishingFlag flag) throw()
       m_kMaterials(FinishingFlag(flag.m_bFinishing)), m_kMaterialIndices16(FinishingFlag(flag.m_bFinishing))
 {}
 
-inline void* operator new(unsigned int, void* p) throw()
+inline void* operator new(size_t, void* p) throw()
 {
     return p;
 }
@@ -590,10 +593,12 @@ hkpExtendedMeshShapeTrianglesSubpartD4AB& hkpExtendedMeshShapeTrianglesSubpartD4
 }
 
 namespace fnv_00d4ad60 {
-inline void* operator new(unsigned int, void* p) throw()
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* operator new(size_t, void* p) throw()
 {
     return p;
 }
+#endif
 
 template <class T> class hkRefPtrD4AD
 {
@@ -966,10 +971,12 @@ extern "C"
     int _mm_movemask_ps(LocalM128 a);
 }
 
-inline void* operator new(unsigned int, void* p) throw()
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* operator new(size_t, void* p) throw()
 {
     return p;
 }
+#endif
 
 typedef float hkReal;
 typedef signed char hkInt8;
