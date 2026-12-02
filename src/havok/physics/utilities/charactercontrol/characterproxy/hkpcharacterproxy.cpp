@@ -1073,6 +1073,19 @@ namespace fnv_00cacf80 {
 // Exe 0x00cacaa0 FUN_00cacaa0: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) { struct {float x,y,z,w;}; } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" {
+LocalM128 _mm_load_ss(const float*);
+void _mm_store_ss(float*,LocalM128);
+LocalM128 _mm_set_ps1(float);
+LocalM128 _mm_setzero_ps();
+LocalM128 _mm_shuffle_ps(LocalM128,LocalM128,int);
+LocalM128 _mm_mul_ps(LocalM128,LocalM128);
+LocalM128 _mm_add_ps(LocalM128,LocalM128);
+LocalM128 _mm_sub_ps(LocalM128,LocalM128);
+LocalM128 _mm_add_ss(LocalM128,LocalM128);
+}
+#else
 extern "C" {
 LocalM128 _mm_load_ss(const float*);
 void _mm_store_ss(float*,LocalM128);
@@ -1084,6 +1097,7 @@ LocalM128 _mm_add_ps(LocalM128,LocalM128);
 LocalM128 _mm_sub_ps(LocalM128,LocalM128);
 LocalM128 _mm_add_ss(LocalM128,LocalM128);
 }
+#endif
 static inline const LocalM128& contactQuad(const hkVector4& v) { return reinterpret_cast<const LocalM128&>(v.m_vComponents); }
 static inline ::LocalM128 sharedQuad(LocalM128 v) { return reinterpret_cast<const ::LocalM128&>(v); }
 
@@ -2842,11 +2856,19 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
     unsigned __int16 m128_u16[8];
     unsigned __int32 m128_u32[4];
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_add_ps(LocalM128 a, LocalM128 b);
+extern "C++" LocalM128 _mm_sub_ps(LocalM128 a, LocalM128 b);
+extern "C++" LocalM128 _mm_mul_ps(LocalM128 a, LocalM128 b);
+extern "C++" LocalM128 _mm_shuffle_ps(LocalM128 a, LocalM128 b, unsigned int imm);
+extern "C++" void _mm_store_ps(float* p, LocalM128 a);
+#else
 extern "C" LocalM128 _mm_add_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_sub_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_mul_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128 a, LocalM128 b, unsigned int imm);
 extern "C" void _mm_store_ps(float* p, LocalM128 a);
+#endif
 }
 
 struct CharProxy_ca0c40 {

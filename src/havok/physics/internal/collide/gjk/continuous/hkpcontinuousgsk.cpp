@@ -177,6 +177,16 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
         float x, y, z, w;
     };
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_add_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, int);
+extern "C++" LocalM128 _mm_unpacklo_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_unpackhi_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_movelh_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_movehl_ps(LocalM128, LocalM128);
+#else
 extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
@@ -185,6 +195,7 @@ extern "C" LocalM128 _mm_unpacklo_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_unpackhi_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_movelh_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_movehl_ps(LocalM128, LocalM128);
+#endif
 
 struct Shape
 {

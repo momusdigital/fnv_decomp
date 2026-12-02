@@ -608,13 +608,29 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 
 } __m128, LocalM128;
 
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_load_ps1(const float* p);
+#else
 extern "C" LocalM128 _mm_load_ps1(const float* p);
+#endif
 
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_add_ps(LocalM128 a, LocalM128 b);
+#else
 extern "C" LocalM128 _mm_add_ps(LocalM128 a, LocalM128 b);
+#endif
 
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_max_ps(LocalM128 a, LocalM128 b);
+#else
 extern "C" LocalM128 _mm_max_ps(LocalM128 a, LocalM128 b);
+#endif
 
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_min_ps(LocalM128 a, LocalM128 b);
+#else
 extern "C" LocalM128 _mm_min_ps(LocalM128 a, LocalM128 b);
+#endif
 
 struct hkMoppObbVirtualMachineD543
 

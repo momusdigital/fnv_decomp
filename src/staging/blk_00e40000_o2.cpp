@@ -6571,7 +6571,11 @@ namespace fnv_00e4b6e0 {
 // Exe 0x00e4b6e0 FUN_00e4b6e0: retain this LocalM128 view; the CRT type changes the matched code.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {float f[4];} __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" {LocalM128 _mm_mul_ps(LocalM128,LocalM128);LocalM128 _mm_sub_ps(LocalM128,LocalM128);LocalM128 _mm_add_ss(LocalM128,LocalM128);LocalM128 _mm_shuffle_ps(LocalM128,LocalM128,int);int _mm_movemask_ps(LocalM128);LocalM128 _mm_rsqrt_ss(LocalM128);}
+#else
 extern "C" {LocalM128 _mm_mul_ps(LocalM128,LocalM128);LocalM128 _mm_sub_ps(LocalM128,LocalM128);LocalM128 _mm_add_ss(LocalM128,LocalM128);LocalM128 _mm_shuffle_ps(LocalM128,LocalM128,int);int _mm_movemask_ps(LocalM128);LocalM128 _mm_rsqrt_ss(LocalM128);}
+#endif
 static inline LocalM128 GetVector(const Vec4& value) { return *reinterpret_cast<const LocalM128*>(&value.m_vComponents); }
 static inline void SetVector(Vec4& target, LocalM128 value) { *reinterpret_cast<LocalM128*>(&target.m_vComponents) = value; }
 static inline Vec4& CopyVector(Vec4& target, const Vec4& value) { SetVector(target, GetVector(value)); return target; }
@@ -7043,14 +7047,27 @@ namespace fnv_00e5d710 {
 // Exe 0x00e4b6e0 FUN_00e4b6e0: retain this LocalM128 view; the CRT type changes the matched code.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) { float m128_f32[4]; unsigned __int64 m128_u64[2]; } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_add_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
+extern "C++" LocalM128 _mm_unpackhi_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_setzero_ps();
+extern "C++" LocalM128 _mm_set_ps1(float);
+#else
 extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
 extern "C" LocalM128 _mm_unpackhi_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_setzero_ps();
 extern "C" LocalM128 _mm_set_ps1(float);
+#endif
 extern "C" double DAT_01091c00;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" __m128 _mm_load_ss(const float*);
+#else
 extern "C" __m128 _mm_load_ss(const float*);
+#endif
 union __declspec(align(16)) QueryVector {
     __m128 quad;
     struct { float x, y, z, w; } components;

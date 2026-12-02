@@ -12868,6 +12868,39 @@ namespace SimpleQuad {
 typedef struct __declspec(intrin_type) __declspec(align(16)) {
     float x, y, z, w;
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_setzero_ps();
+extern "C++"
+{
+    LocalM128 _mm_set_ps1(float);
+    LocalM128 _mm_add_ps(LocalM128, LocalM128);
+    LocalM128 _mm_sub_ps(LocalM128, LocalM128);
+    LocalM128 _mm_mul_ps(LocalM128, LocalM128);
+    LocalM128 _mm_add_ss(LocalM128, LocalM128);
+    LocalM128 _mm_sub_ss(LocalM128, LocalM128);
+    LocalM128 _mm_mul_ss(LocalM128, LocalM128);
+    LocalM128 _mm_rsqrt_ss(LocalM128);
+    LocalM128 _mm_rcp_ps(LocalM128);
+    LocalM128 _mm_set_ss(float);
+    LocalM128 _mm_load_ss(const float*);
+    LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned);
+    LocalM128 _mm_unpackhi_ps(LocalM128, LocalM128);
+    LocalM128 _mm_cmpeq_ss(LocalM128, LocalM128);
+    LocalM128 _mm_cmpeq_ps(LocalM128, LocalM128);
+    LocalM128 _mm_cmplt_ps(LocalM128, LocalM128);
+    LocalM128 _mm_cmple_ps(LocalM128, LocalM128);
+    LocalM128 _mm_and_ps(LocalM128, LocalM128);
+    LocalM128 _mm_andnot_ps(LocalM128, LocalM128);
+    LocalM128 _mm_or_ps(LocalM128, LocalM128);
+    LocalM128 _mm_min_ps(LocalM128, LocalM128);
+    LocalM128 _mm_max_ps(LocalM128, LocalM128);
+    int _mm_movemask_ps(LocalM128);
+    void _mm_store_ss(float*, LocalM128);
+    extern const LocalM128 DAT_010c7170;
+    extern const LocalM128 DAT_010c4c10;
+    extern const int DAT_010c92e0[];
+}
+#else
 extern "C" LocalM128 _mm_setzero_ps();
 extern "C"
 {
@@ -12899,6 +12932,7 @@ extern "C"
     extern const LocalM128 DAT_010c4c10;
     extern const int DAT_010c92e0[];
 }
+#endif
 struct __declspec(intrin_type) __declspec(align(16)) __m128i
 {
     int x, y, z, w;

@@ -137,12 +137,21 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
     unsigned __int64 bits[2];
 } __m128, LocalM128;
 
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_mul_ps(LocalM128 a, LocalM128 b);
+extern "C++" LocalM128 _mm_add_ps(LocalM128 a, LocalM128 b);
+extern "C++" LocalM128 _mm_sub_ps(LocalM128 a, LocalM128 b);
+extern "C++" LocalM128 _mm_add_ss(LocalM128 a, LocalM128 b);
+extern "C++" LocalM128 _mm_shuffle_ps(LocalM128 a, LocalM128 b, unsigned int imm);
+extern "C++" LocalM128 _mm_load_ps(float const* p);
+#else
 extern "C" LocalM128 _mm_mul_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_add_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_sub_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_add_ss(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128 a, LocalM128 b, unsigned int imm);
 extern "C" LocalM128 _mm_load_ps(float const* p);
+#endif
 
 static __forceinline LocalM128& quad(hkVector4q& v)
 {

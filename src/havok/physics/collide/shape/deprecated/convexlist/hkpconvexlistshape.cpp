@@ -186,6 +186,15 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
     unsigned __int64 m128_u64[2];
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_min_ps(LocalM128 a, LocalM128 b);
+extern "C++" LocalM128 _mm_max_ps(LocalM128 a, LocalM128 b);
+extern "C++" LocalM128 _mm_add_ps(LocalM128 a, LocalM128 b);
+extern "C++" LocalM128 _mm_mul_ps(LocalM128 a, LocalM128 b);
+extern "C++" LocalM128 _mm_add_ss(LocalM128 a, LocalM128 b);
+extern "C++" LocalM128 _mm_shuffle_ps(LocalM128 a, LocalM128 b, unsigned int imm);
+extern "C++" void _mm_store_ss(float* p, LocalM128 a);
+#else
 extern "C" LocalM128 _mm_min_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_max_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_add_ps(LocalM128 a, LocalM128 b);
@@ -193,6 +202,7 @@ extern "C" LocalM128 _mm_mul_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_add_ss(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128 a, LocalM128 b, unsigned int imm);
 extern "C" void _mm_store_ss(float* p, LocalM128 a);
+#endif
 }
 
 inline void hkVector4q::setMin4(const hkVector4q& a, const hkVector4q& b)

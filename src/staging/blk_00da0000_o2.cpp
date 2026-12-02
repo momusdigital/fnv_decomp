@@ -2668,9 +2668,15 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
         float x, y, z, w;
     };
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" __m128 _mm_setzero_ps();
+extern "C++" __m128 _mm_cmplt_ps(__m128, __m128);
+extern "C++" int _mm_movemask_ps(__m128);
+#else
 extern "C" __m128 _mm_setzero_ps();
 extern "C" __m128 _mm_cmplt_ps(__m128, __m128);
 extern "C" int _mm_movemask_ps(__m128);
+#endif
 
 struct VectorFlags
 {
@@ -2995,6 +3001,28 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
     float lane[4];
     unsigned int bits[4];
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++"
+{
+    __m128 _mm_load_ps(const float*);
+    __m128 _mm_load_ss(const float*);
+    __m128 _mm_set_ss(float);
+    __m128 _mm_setzero_ps();
+    __m128 _mm_sub_ps(__m128, __m128);
+    __m128 _mm_add_ps(__m128, __m128);
+    __m128 _mm_mul_ps(__m128, __m128);
+    __m128 _mm_sub_ss(__m128, __m128);
+    __m128 _mm_add_ss(__m128, __m128);
+    __m128 _mm_mul_ss(__m128, __m128);
+    __m128 _mm_rsqrt_ss(__m128);
+    __m128 _mm_cmpeq_ss(__m128, __m128);
+    __m128 _mm_cmplt_ps(__m128, __m128);
+    __m128 _mm_andnot_ps(__m128, __m128);
+    __m128 _mm_xor_ps(__m128, __m128);
+    __m128 _mm_shuffle_ps(__m128, __m128, unsigned int);
+    int _mm_movemask_ps(__m128);
+}
+#else
 extern "C"
 {
     __m128 _mm_load_ps(const float*);
@@ -3015,6 +3043,7 @@ extern "C"
     __m128 _mm_shuffle_ps(__m128, __m128, unsigned int);
     int _mm_movemask_ps(__m128);
 }
+#endif
 
 extern float DAT_01011d78;
 extern float DAT_01017718;
@@ -3152,6 +3181,26 @@ extern "C" void _ReadWriteBarrier();
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++"
+{
+    __m128 _mm_add_ss(__m128, __m128);
+    __m128 _mm_add_ps(__m128, __m128);
+    __m128 _mm_sub_ss(__m128, __m128);
+    __m128 _mm_sub_ps(__m128, __m128);
+    __m128 _mm_mul_ss(__m128, __m128);
+    __m128 _mm_mul_ps(__m128, __m128);
+    __m128 _mm_andnot_ps(__m128, __m128);
+    __m128 _mm_xor_ps(__m128, __m128);
+    __m128 _mm_cmpeq_ss(__m128, __m128);
+    __m128 _mm_cmplt_ps(__m128, __m128);
+    __m128 _mm_rsqrt_ss(__m128);
+    __m128 _mm_set_ss(float);
+    __m128 _mm_setzero_ps();
+    __m128 _mm_shuffle_ps(__m128, __m128, int);
+    int _mm_movemask_ps(__m128);
+}
+#else
 extern "C"
 {
     __m128 _mm_add_ss(__m128, __m128);
@@ -3170,6 +3219,7 @@ extern "C"
     __m128 _mm_shuffle_ps(__m128, __m128, int);
     int _mm_movemask_ps(__m128);
 }
+#endif
 extern const __m128 DAT_010c44d0;
 class Scalar
 {
@@ -3321,6 +3371,15 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
         float x, y, z, w;
     };
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" __m128 _mm_shuffle_ps(__m128, __m128, int);
+extern "C++" __m128 _mm_mul_ps(__m128, __m128);
+extern "C++" __m128 _mm_sub_ps(__m128, __m128);
+extern "C++" __m128 _mm_add_ss(__m128, __m128);
+extern "C++" __m128 _mm_sqrt_ss(__m128);
+extern "C++" void _mm_store_ss(float*, __m128);
+extern "C++" float _mm_cvtss_f32(__m128);
+#else
 extern "C" __m128 _mm_shuffle_ps(__m128, __m128, int);
 extern "C" __m128 _mm_mul_ps(__m128, __m128);
 extern "C" __m128 _mm_sub_ps(__m128, __m128);
@@ -3328,6 +3387,7 @@ extern "C" __m128 _mm_add_ss(__m128, __m128);
 extern "C" __m128 _mm_sqrt_ss(__m128);
 extern "C" void _mm_store_ss(float*, __m128);
 extern "C" float _mm_cvtss_f32(__m128);
+#endif
 
 struct S00db47a0_Obj
 {
@@ -3449,6 +3509,17 @@ namespace fnv_00db48a0 {
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" __m128 _mm_set_ps1(float);
+extern "C++" __m128 _mm_load_ps(const float*);
+extern "C++" __m128 _mm_add_ps(__m128, __m128);
+extern "C++" __m128 _mm_sub_ps(__m128, __m128);
+extern "C++" __m128 _mm_mul_ps(__m128, __m128);
+extern "C++" __m128 _mm_xor_ps(__m128, __m128);
+extern "C++" __m128 _mm_shuffle_ps(__m128, __m128, int);
+extern "C++" __m128 _mm_add_ss(__m128, __m128);
+extern "C++" void _mm_store_ss(float*, __m128);
+#else
 extern "C" __m128 _mm_set_ps1(float);
 extern "C" __m128 _mm_load_ps(const float*);
 extern "C" __m128 _mm_add_ps(__m128, __m128);
@@ -3458,6 +3529,7 @@ extern "C" __m128 _mm_xor_ps(__m128, __m128);
 extern "C" __m128 _mm_shuffle_ps(__m128, __m128, int);
 extern "C" __m128 _mm_add_ss(__m128, __m128);
 extern "C" void _mm_store_ss(float*, __m128);
+#endif
 
 union __declspec(align(16)) SlabVec
 {

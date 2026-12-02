@@ -1634,7 +1634,11 @@ struct AnglePool
 };
 extern "C" LocalM128 __cdecl _mm_mul_ps(LocalM128, LocalM128);
 extern "C" LocalM128 __cdecl _mm_add_ss(LocalM128, LocalM128);
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 __cdecl _mm_shuffle_ps(LocalM128, LocalM128, int);
+#else
 extern "C" LocalM128 __cdecl _mm_shuffle_ps(LocalM128, LocalM128, int);
+#endif
 extern "C" void __cdecl _mm_store_ss(float*, LocalM128);
 extern int DAT_011b5a90[];
 extern float Atan2(float, float);

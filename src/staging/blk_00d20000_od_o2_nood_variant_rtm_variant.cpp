@@ -164,6 +164,20 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
         float x, y, z, w;
     };
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++"
+{
+    LocalM128 _mm_sub_ps(LocalM128, LocalM128);
+    LocalM128 _mm_add_ps(LocalM128, LocalM128);
+    LocalM128 _mm_load_ss(const float*);
+    LocalM128 _mm_set_ps1(float);
+    LocalM128 _mm_set_ss(float);
+    LocalM128 _mm_load_ps1(const float*);
+
+    LocalM128 _mm_mul_ps(LocalM128, LocalM128);
+    LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
+}
+#else
 extern "C"
 {
     LocalM128 _mm_sub_ps(LocalM128, LocalM128);
@@ -176,6 +190,7 @@ extern "C"
     LocalM128 _mm_mul_ps(LocalM128, LocalM128);
     LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
 }
+#endif
 }
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

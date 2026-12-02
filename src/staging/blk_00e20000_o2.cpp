@@ -3498,6 +3498,25 @@ namespace fnv_00e2cfe0 {
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++"
+{
+    LocalM128 _mm_sub_ps(LocalM128, LocalM128);
+    LocalM128 _mm_mul_ps(LocalM128, LocalM128);
+    LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, int);
+    LocalM128 _mm_add_ss(LocalM128, LocalM128);
+    LocalM128 _mm_mul_ss(LocalM128, LocalM128);
+    LocalM128 _mm_sub_ss(LocalM128, LocalM128);
+    LocalM128 _mm_cmpeq_ss(LocalM128, LocalM128);
+    LocalM128 _mm_andnot_ps(LocalM128, LocalM128);
+    LocalM128 _mm_rsqrt_ss(LocalM128);
+    LocalM128 _mm_set_ss(float);
+    void _mm_store_ss(float*, LocalM128);
+    void _mm_store_ps(float*, LocalM128);
+    float _mm_cvtss_f32(LocalM128);
+    void _WriteBarrier();
+}
+#else
 extern "C"
 {
     LocalM128 _mm_sub_ps(LocalM128, LocalM128);
@@ -3515,6 +3534,7 @@ extern "C"
     float _mm_cvtss_f32(LocalM128);
     void _WriteBarrier();
 }
+#endif
 
 extern const float DAT_01011d78;
 extern const float DAT_01017718;
@@ -4196,6 +4216,19 @@ namespace FanSpace {
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m[4];
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_add_ss(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_sub_ss(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_mul_ss(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_rsqrt_ss(LocalM128);
+extern "C++" LocalM128 _mm_cmpeq_ss(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_andnot_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, int);
+extern "C++" LocalM128 _mm_set_ss(float);
+extern "C++" void _mm_store_ss(float*, LocalM128);
+#else
 extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_add_ss(LocalM128, LocalM128);
@@ -4207,6 +4240,7 @@ extern "C" LocalM128 _mm_andnot_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, int);
 extern "C" LocalM128 _mm_set_ss(float);
 extern "C" void _mm_store_ss(float*, LocalM128);
+#endif
 struct SimdScalar
 {
     union
@@ -4426,6 +4460,17 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
     unsigned __int64 m128_u64[2];
 } __m128, LocalM128;
 
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++"
+{
+    LocalM128 _mm_sub_ps(LocalM128 a, LocalM128 b);
+    LocalM128 _mm_mul_ps(LocalM128 a, LocalM128 b);
+    LocalM128 _mm_add_ss(LocalM128 a, LocalM128 b);
+    LocalM128 _mm_shuffle_ps(LocalM128 a, LocalM128 b, unsigned int imm);
+    void _mm_store_ss(float* p, LocalM128 a);
+    double __cdecl fabs(double x);
+}
+#else
 extern "C"
 {
     LocalM128 _mm_sub_ps(LocalM128 a, LocalM128 b);
@@ -4435,6 +4480,7 @@ extern "C"
     void _mm_store_ss(float* p, LocalM128 a);
     double __cdecl fabs(double x);
 }
+#endif
 
 struct HullFace;
 

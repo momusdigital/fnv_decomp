@@ -40,6 +40,16 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
     unsigned __int64 m128_u64[2];
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_add_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_unpacklo_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_unpackhi_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_movelh_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_movehl_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
+#else
 extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
@@ -48,13 +58,22 @@ extern "C" LocalM128 _mm_unpackhi_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_movelh_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_movehl_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
+#endif
 extern "C" void _ReadWriteBarrier(void);
 
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_load_ps(const float*);
+extern "C++" void _mm_store_ps(float*, LocalM128);
+extern "C++" LocalM128 _mm_add_ss(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_load_ps1(const float*);
+extern "C++" void _mm_store_ss(float*, LocalM128);
+#else
 extern "C" LocalM128 _mm_load_ps(const float*);
 extern "C" void _mm_store_ps(float*, LocalM128);
 extern "C" LocalM128 _mm_add_ss(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_load_ps1(const float*);
 extern "C" void _mm_store_ss(float*, LocalM128);
+#endif
 }
 typedef fnv_simd::LocalM128 ShapeQuad;
 

@@ -945,6 +945,21 @@ namespace N {
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++"
+{
+    N::LocalM128 _mm_load_ps(const float*);
+    N::LocalM128 _mm_load_ss(const float*);
+    N::LocalM128 _mm_set_ss(float);
+    N::LocalM128 _mm_set1_ps(float);
+    N::LocalM128 _mm_shuffle_ps(N::LocalM128, N::LocalM128, int);
+    N::LocalM128 _mm_mul_ps(N::LocalM128, N::LocalM128);
+    N::LocalM128 _mm_add_ps(N::LocalM128, N::LocalM128);
+    N::LocalM128 _mm_add_ss(N::LocalM128, N::LocalM128);
+    void _mm_store_ps(float*, N::LocalM128);
+    float _mm_cvtss_f32(N::LocalM128);
+}
+#else
 extern "C"
 {
     N::LocalM128 _mm_load_ps(const float*);
@@ -958,6 +973,7 @@ extern "C"
     void _mm_store_ps(float*, N::LocalM128);
     float _mm_cvtss_f32(N::LocalM128);
 }
+#endif
 }
 
 // Exe 0x00e195c0: unit-local Vector4f view; declarations and layout are preserved.

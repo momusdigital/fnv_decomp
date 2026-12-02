@@ -174,7 +174,11 @@ namespace fnv_00e2ab00 {
 // Exe 0x00e2b510 FUN_00e2b510: retain this LocalM128 view; the CRT type changes the matched code.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) { float m128_f32[4]; } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" { LocalM128 _mm_load_ps(const LocalM128*); void _mm_store_ps(LocalM128*,LocalM128); LocalM128 _mm_shuffle_ps(LocalM128,LocalM128,int); void _ReadWriteBarrier(); }
+#else
 extern "C" { LocalM128 _mm_load_ps(const LocalM128*); void _mm_store_ps(LocalM128*,LocalM128); LocalM128 _mm_shuffle_ps(LocalM128,LocalM128,int); void _ReadWriteBarrier(); }
+#endif
 
 // @fnv 0x00e2ab00
 // src: GUESS 0x00e2ab00 (confidence: low)
@@ -261,7 +265,11 @@ void Track_e3a1::hkpTyremarksWheel_setNumPoints(int num_points)
 
 extern "C" LocalM128 _mm_load_ss(const float*);
 extern "C" LocalM128 _mm_unpacklo_ps(LocalM128, LocalM128);
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" void _mm_store_ps(float*, LocalM128);
+#else
 extern "C" void _mm_store_ps(float*, LocalM128);
+#endif
 extern "C" LocalM128 _mm_setr_ps(float, float, float, float);
 
 extern int DAT_010dbacc, DAT_010dbad8, DAT_010dbae4, DAT_010dbaf8;

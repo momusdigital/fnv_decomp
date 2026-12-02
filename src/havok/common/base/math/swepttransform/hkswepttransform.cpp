@@ -106,7 +106,11 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
     unsigned __int64 m128_u64[2];
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_setzero_ps(void);
+#else
 extern "C" LocalM128 _mm_setzero_ps(void);
+#endif
 struct Swept_00cf2410_Sub
 {
     void hkSweptTransform_initSweptTransform(LocalM128 const* a, LocalM128 const* b);

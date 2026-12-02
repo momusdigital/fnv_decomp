@@ -16,7 +16,11 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
         float x, y, z, w;
     } lanes;
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" __m128 _mm_setr_ps(float, float, float, float);
+#else
 extern "C" __m128 _mm_setr_ps(float, float, float, float);
+#endif
 extern const Transform DAT_01268370;
 struct Shape
 {

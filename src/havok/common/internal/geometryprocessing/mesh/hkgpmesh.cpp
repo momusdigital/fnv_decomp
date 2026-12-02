@@ -10890,6 +10890,18 @@ namespace N {
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     struct { float x, y, z, w; };
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" {
+__m128 _mm_mul_ps(__m128, __m128);
+__m128 _mm_add_ps(__m128, __m128);
+__m128 _mm_add_ss(__m128, __m128);
+__m128 _mm_sub_ss(__m128, __m128);
+__m128 _mm_xor_ps(__m128, __m128);
+__m128 _mm_shuffle_ps(__m128, __m128, int);
+__m128 _mm_load_ss(const float*);
+void _mm_store_ss(float*, __m128);
+}
+#else
 extern "C" {
 __m128 _mm_mul_ps(__m128, __m128);
 __m128 _mm_add_ps(__m128, __m128);
@@ -10900,6 +10912,7 @@ __m128 _mm_shuffle_ps(__m128, __m128, int);
 __m128 _mm_load_ss(const float*);
 void _mm_store_ss(float*, __m128);
 }
+#endif
 }
 
 extern __m128 DAT_010c44d0;

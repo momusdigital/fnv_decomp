@@ -22,18 +22,31 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 } __m128, LocalM128;
 typedef LocalM128 DashpotQuadD4DCB0;
 
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" DashpotQuadD4DCB0 _mm_xor_ps(DashpotQuadD4DCB0 a, DashpotQuadD4DCB0 b);
+extern "C++" DashpotQuadD4DCB0 _mm_load_ss(const float* x);
+extern "C++" DashpotQuadD4DCB0 _mm_shuffle_ps(DashpotQuadD4DCB0 a, DashpotQuadD4DCB0 b, int n);
+#else
 extern "C" DashpotQuadD4DCB0 _mm_xor_ps(DashpotQuadD4DCB0 a, DashpotQuadD4DCB0 b);
 extern "C" DashpotQuadD4DCB0 _mm_load_ss(const float* x);
 extern "C" DashpotQuadD4DCB0 _mm_shuffle_ps(DashpotQuadD4DCB0 a, DashpotQuadD4DCB0 b, int n);
+#endif
 static __forceinline DashpotQuadD4DCB0 splat(const float& x)
 {
     DashpotQuadD4DCB0 t = AngularDashpotApplyD4DCB0::_mm_load_ss(&x);
     return AngularDashpotApplyD4DCB0::_mm_shuffle_ps(t, t, 0);
 }
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" DashpotQuadD4DCB0 _mm_setzero_ps();
+extern "C++" DashpotQuadD4DCB0 _mm_mul_ps(DashpotQuadD4DCB0 a, DashpotQuadD4DCB0 b);
+extern "C++" DashpotQuadD4DCB0 _mm_add_ps(DashpotQuadD4DCB0 a, DashpotQuadD4DCB0 b);
+extern "C++" DashpotQuadD4DCB0 _mm_sub_ps(DashpotQuadD4DCB0 a, DashpotQuadD4DCB0 b);
+#else
 extern "C" DashpotQuadD4DCB0 _mm_setzero_ps();
 extern "C" DashpotQuadD4DCB0 _mm_mul_ps(DashpotQuadD4DCB0 a, DashpotQuadD4DCB0 b);
 extern "C" DashpotQuadD4DCB0 _mm_add_ps(DashpotQuadD4DCB0 a, DashpotQuadD4DCB0 b);
 extern "C" DashpotQuadD4DCB0 _mm_sub_ps(DashpotQuadD4DCB0 a, DashpotQuadD4DCB0 b);
+#endif
 
 extern "C" double DAT_010179e0;
 extern const float DAT_01017d00 = 0.001f;

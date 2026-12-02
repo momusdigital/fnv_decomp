@@ -10215,7 +10215,11 @@ void StripsBoundsShape::hkNiTriStripsShape_getAabb(const StripsBoundsTransform& 
 
 namespace PackedDisplayIntrinsics {
 extern "C" void _mm_store_ss(float*, LocalM128);
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, int);
+#else
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, int);
+#endif
 }
 
 
@@ -10863,6 +10867,26 @@ void S00cbfaa0_Obj::hkpWorldRayCaster_castRaysFromSinglePoint(S00cbfaa0_Base* br
 
 #include <xmmintrin.h>
 namespace fnv_00ca1410 {
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++"
+{
+    ::LocalM128(_mm_load_ss)(const float*);
+    void(_mm_store_ss)(float*, ::LocalM128);
+    ::LocalM128(_mm_shuffle_ps)(::LocalM128, ::LocalM128, int);
+    ::LocalM128(_mm_setr_ps)(float, float, float, float);
+    ::LocalM128(_mm_sub_ps)(::LocalM128, ::LocalM128);
+    ::LocalM128(_mm_mul_ps)(::LocalM128, ::LocalM128);
+    ::LocalM128(_mm_add_ps)(::LocalM128, ::LocalM128);
+    ::LocalM128(_mm_add_ss)(::LocalM128, ::LocalM128);
+    ::LocalM128(_mm_sqrt_ss)(::LocalM128);
+    ::LocalM128(_mm_set_ss)(float);
+    ::LocalM128(_mm_cmpeq_ss)(::LocalM128, ::LocalM128);
+    ::LocalM128(_mm_rsqrt_ss)(::LocalM128);
+    ::LocalM128(_mm_mul_ss)(::LocalM128, ::LocalM128);
+    ::LocalM128(_mm_sub_ss)(::LocalM128, ::LocalM128);
+    ::LocalM128(_mm_andnot_ps)(::LocalM128, ::LocalM128);
+}
+#else
 extern "C"
 {
     ::LocalM128(_mm_load_ss)(const float*);
@@ -10881,6 +10905,7 @@ extern "C"
     ::LocalM128(_mm_sub_ss)(::LocalM128, ::LocalM128);
     ::LocalM128(_mm_andnot_ps)(::LocalM128, ::LocalM128);
 }
+#endif
 extern __int64 __cdecl BSPrecisionTimer_GetTimer();
 extern const float DAT_0104da4c = 1.1920928955078125e-7f;
 extern float DAT_0126829c;
@@ -12592,6 +12617,21 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
         float x, y, z, w;
     } lanes;
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++"
+{
+    quaternion_simd::LocalM128 _mm_load_ss(const float*);
+    void _mm_store_ss(float*, quaternion_simd::LocalM128);
+    quaternion_simd::LocalM128 _mm_mul_ps(quaternion_simd::LocalM128, quaternion_simd::LocalM128);
+    quaternion_simd::LocalM128 _mm_mul_ss(quaternion_simd::LocalM128, quaternion_simd::LocalM128);
+    quaternion_simd::LocalM128 _mm_add_ss(quaternion_simd::LocalM128, quaternion_simd::LocalM128);
+    quaternion_simd::LocalM128 _mm_xor_ps(quaternion_simd::LocalM128, quaternion_simd::LocalM128);
+    quaternion_simd::LocalM128 _mm_shuffle_ps(quaternion_simd::LocalM128, quaternion_simd::LocalM128, int);
+    quaternion_simd::LocalM128 _mm_sub_ps(quaternion_simd::LocalM128, quaternion_simd::LocalM128);
+    quaternion_simd::LocalM128 _mm_add_ps(quaternion_simd::LocalM128, quaternion_simd::LocalM128);
+    quaternion_simd::LocalM128 _mm_unpackhi_ps(quaternion_simd::LocalM128, quaternion_simd::LocalM128);
+}
+#else
 extern "C"
 {
     quaternion_simd::LocalM128 _mm_load_ss(const float*);
@@ -12605,6 +12645,7 @@ extern "C"
     quaternion_simd::LocalM128 _mm_add_ps(quaternion_simd::LocalM128, quaternion_simd::LocalM128);
     quaternion_simd::LocalM128 _mm_unpackhi_ps(quaternion_simd::LocalM128, quaternion_simd::LocalM128);
 }
+#endif
 }
 
 extern unsigned int DAT_010c4c00;

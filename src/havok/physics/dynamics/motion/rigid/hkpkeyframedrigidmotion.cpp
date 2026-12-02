@@ -175,6 +175,17 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
     unsigned __int64 m128_u64[2];
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++"
+{
+    LocalM128 _mm_load_ps(const float*);
+    LocalM128 _mm_sub_ps(LocalM128, LocalM128);
+    LocalM128 _mm_mul_ps(LocalM128, LocalM128);
+    LocalM128 _mm_add_ss(LocalM128, LocalM128);
+    LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
+    void _mm_store_ss(float*, LocalM128);
+}
+#else
 extern "C"
 {
     LocalM128 _mm_load_ps(const float*);
@@ -184,6 +195,7 @@ extern "C"
     LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
     void _mm_store_ss(float*, LocalM128);
 }
+#endif
 
 // Writes transVel.direction + angVel.(direction x (position - center of mass)) to angularResult and 0 to zeroResult.
 // @fnv 0x00d1e090

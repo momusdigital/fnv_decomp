@@ -970,7 +970,11 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
     unsigned char m128_u8[16];
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_sub_ps(LocalM128,LocalM128);
+#else
 extern "C" LocalM128 _mm_sub_ps(LocalM128,LocalM128);
+#endif
 extern "C" LocalM128 _mm_set_ps1(float);
 extern "C" LocalM128 _mm_and_ps(LocalM128,LocalM128);
 extern "C" LocalM128 _mm_cmple_ps(LocalM128,LocalM128);
@@ -1935,7 +1939,11 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
     PackedVector storage;
     struct { float x,y,z,w; };
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_setr_ps(float,float,float,float);
+#else
 extern "C" LocalM128 _mm_setr_ps(float,float,float,float);
+#endif
 }
 
 extern int DAT_011f49e0;
@@ -2868,7 +2876,11 @@ void RagdollUpdateController::bhkRagdollController_UpdateRagdollRigidBodies(cons
 }
 
 extern "C" LocalM128 _mm_setzero_ps();
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+namespace ControllerFloatHardware { extern "C++" LocalM128 _mm_set_ps1(float); }
+#else
 namespace ControllerFloatHardware { extern "C" LocalM128 _mm_set_ps1(float); }
+#endif
 extern void* DAT_010c4ddc;
 extern void* DAT_01071aec;
 extern void* DAT_010c4db8;

@@ -193,6 +193,20 @@ namespace E3fda0Simd {
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float x, y, z, w;
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++"
+{
+    E3fda0Simd::LocalM128 _mm_load_ss(const float*);
+    E3fda0Simd::LocalM128 _mm_load_ps(const float*);
+    void _mm_store_ps(float*, E3fda0Simd::LocalM128);
+    void _mm_store_ss(float*, E3fda0Simd::LocalM128);
+    E3fda0Simd::LocalM128 _mm_shuffle_ps(E3fda0Simd::LocalM128, E3fda0Simd::LocalM128, unsigned int);
+    E3fda0Simd::LocalM128 _mm_mul_ps(E3fda0Simd::LocalM128, E3fda0Simd::LocalM128);
+    E3fda0Simd::LocalM128 _mm_add_ps(E3fda0Simd::LocalM128, E3fda0Simd::LocalM128);
+    E3fda0Simd::LocalM128 _mm_sub_ps(E3fda0Simd::LocalM128, E3fda0Simd::LocalM128);
+    E3fda0Simd::LocalM128 _mm_sub_ss(E3fda0Simd::LocalM128, E3fda0Simd::LocalM128);
+}
+#else
 extern "C"
 {
     E3fda0Simd::LocalM128 _mm_load_ss(const float*);
@@ -205,6 +219,7 @@ extern "C"
     E3fda0Simd::LocalM128 _mm_sub_ps(E3fda0Simd::LocalM128, E3fda0Simd::LocalM128);
     E3fda0Simd::LocalM128 _mm_sub_ss(E3fda0Simd::LocalM128, E3fda0Simd::LocalM128);
 }
+#endif
 
 }
 struct DataChunk

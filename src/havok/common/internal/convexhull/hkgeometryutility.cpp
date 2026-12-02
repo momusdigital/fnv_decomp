@@ -328,7 +328,11 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 } __m128, LocalM128;
 #endif
 #ifndef _INCLUDED_MM2
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_setr_ps(float, float, float, float);
+#else
 extern "C" LocalM128 _mm_setr_ps(float, float, float, float);
+#endif
 #endif
 
 extern float DAT_01013ea4;

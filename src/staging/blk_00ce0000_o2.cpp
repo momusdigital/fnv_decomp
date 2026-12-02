@@ -2869,6 +2869,17 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
 } __m128, LocalM128;
 
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++"
+{
+    __m128 _mm_shuffle_ps(__m128, __m128, int);
+    __m128 _mm_mul_ps(__m128, __m128);
+    __m128 _mm_add_ps(__m128, __m128);
+    __m128 _mm_sub_ps(__m128, __m128);
+    __m128 _mm_add_ss(__m128, __m128);
+    __m128 _mm_unpackhi_ps(__m128, __m128);
+}
+#else
 extern "C"
 {
     __m128 _mm_shuffle_ps(__m128, __m128, int);
@@ -2878,6 +2889,7 @@ extern "C"
     __m128 _mm_add_ss(__m128, __m128);
     __m128 _mm_unpackhi_ps(__m128, __m128);
 }
+#endif
 
 struct FUN_00ce0ca0_Quaternion
 {
@@ -2939,11 +2951,19 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
     unsigned __int64 m128_u64[2];
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" __m128 _mm_add_ps(__m128, __m128);
+extern "C++" __m128 _mm_sub_ps(__m128, __m128);
+extern "C++" __m128 _mm_mul_ps(__m128, __m128);
+extern "C++" __m128 _mm_min_ps(__m128, __m128);
+extern "C++" __m128 _mm_max_ps(__m128, __m128);
+#else
 extern "C" __m128 _mm_add_ps(__m128, __m128);
 extern "C" __m128 _mm_sub_ps(__m128, __m128);
 extern "C" __m128 _mm_mul_ps(__m128, __m128);
 extern "C" __m128 _mm_min_ps(__m128, __m128);
 extern "C" __m128 _mm_max_ps(__m128, __m128);
+#endif
 extern int DAT_01268370;
 extern const __m128 DAT_010c71d0;
 

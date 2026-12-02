@@ -3503,16 +3503,26 @@ typedef union __declspec(intrin_type) {
         float x, y, z, w;
     };
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_setzero_ps();
+extern "C++" void _mm_store_ps(float*, LocalM128);
+#else
 extern "C" LocalM128 _mm_setzero_ps();
 extern "C" void _mm_store_ps(float*, LocalM128);
+#endif
 }
 struct __declspec(align(16)) D4F2A0Vector
 {
     float x, y, z, w;
 };
 namespace MoppBuildSimd {
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" ::D4F2A0Simd::LocalM128 _mm_load_ps(const float*);
+extern "C++" ::D4F2A0Simd::LocalM128(_mm_setr_ps)(float, float, float, float);
+#else
 extern "C" ::D4F2A0Simd::LocalM128 _mm_load_ps(const float*);
 extern "C" ::D4F2A0Simd::LocalM128(_mm_setr_ps)(float, float, float, float);
+#endif
 }
 
 typedef ::D4F2A0Vector hkQuadReal;

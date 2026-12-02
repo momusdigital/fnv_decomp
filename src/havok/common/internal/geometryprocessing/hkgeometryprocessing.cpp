@@ -85,6 +85,31 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
     unsigned __int64 m128_u64[2];
 } __m128, LocalM128;
 typedef LocalM128 GeometryQuad;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++"
+{
+    GeometryQuad _mm_add_ss(GeometryQuad, GeometryQuad);
+    GeometryQuad _mm_sub_ss(GeometryQuad, GeometryQuad);
+    GeometryQuad _mm_div_ss(GeometryQuad, GeometryQuad);
+    GeometryQuad _mm_add_ps(GeometryQuad, GeometryQuad);
+    GeometryQuad _mm_sub_ps(GeometryQuad, GeometryQuad);
+    GeometryQuad _mm_mul_ps(GeometryQuad, GeometryQuad);
+    GeometryQuad _mm_shuffle_ps(GeometryQuad, GeometryQuad, unsigned int);
+    GeometryQuad _mm_load_ps1(const float*);
+    GeometryQuad _mm_and_ps(GeometryQuad, GeometryQuad);
+    GeometryQuad _mm_setr_ps(float, float, float, float);
+    GeometryQuad _mm_sqrt_ss(GeometryQuad);
+    GeometryQuad _mm_set_ps1(float);
+    GeometryQuad _mm_load_ss(const float*);
+    GeometryQuad _mm_set_ss(float);
+    GeometryQuad _mm_mul_ss(GeometryQuad, GeometryQuad);
+    GeometryQuad _mm_rsqrt_ss(GeometryQuad);
+    GeometryQuad _mm_cmpeq_ss(GeometryQuad, GeometryQuad);
+    GeometryQuad _mm_andnot_ps(GeometryQuad, GeometryQuad);
+    GeometryQuad _mm_load_ps(const float*);
+    void _mm_store_ss(float*, GeometryQuad);
+}
+#else
 extern "C"
 {
     GeometryQuad _mm_add_ss(GeometryQuad, GeometryQuad);
@@ -108,6 +133,7 @@ extern "C"
     GeometryQuad _mm_load_ps(const float*);
     void _mm_store_ss(float*, GeometryQuad);
 }
+#endif
 } // namespace geometry_sse
 using geometry_sse::GeometryQuad;
 
@@ -232,6 +258,17 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
     unsigned __int64 m128_u64[2];
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_setr_ps(float, float, float, float);
+extern "C++" LocalM128 _mm_setzero_ps(void);
+extern "C++" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
+extern "C++" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_add_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_cmplt_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_and_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_andnot_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_or_ps(LocalM128, LocalM128);
+#else
 extern "C" LocalM128 _mm_setr_ps(float, float, float, float);
 extern "C" LocalM128 _mm_setzero_ps(void);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
@@ -241,6 +278,7 @@ extern "C" LocalM128 _mm_cmplt_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_and_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_andnot_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_or_ps(LocalM128, LocalM128);
+#endif
 extern float DAT_0104e148;
 
 struct hkVector4Comparisonq

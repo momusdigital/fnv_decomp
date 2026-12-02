@@ -756,6 +756,16 @@ namespace InertiaSimd {
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) { float m128_f32[4]; } __m128, LocalM128;
 typedef LocalM128 Quad;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" {
+Quad _mm_setzero_ps(); Quad _mm_load_ss(const float*); void _mm_store_ss(float*, Quad);
+Quad _mm_set_ss(float); Quad _mm_add_ss(Quad,Quad); Quad _mm_mul_ss(Quad,Quad);
+Quad _mm_sqrt_ss(Quad); Quad _mm_rsqrt_ss(Quad); Quad _mm_cmpeq_ss(Quad,Quad);
+Quad _mm_add_ps(Quad,Quad); Quad _mm_sub_ps(Quad,Quad); Quad _mm_mul_ps(Quad,Quad);
+Quad _mm_sub_ss(Quad,Quad); Quad _mm_andnot_ps(Quad,Quad);
+Quad _mm_shuffle_ps(Quad,Quad,unsigned int);
+}
+#else
 extern "C" {
 Quad _mm_setzero_ps(); Quad _mm_load_ss(const float*); void _mm_store_ss(float*, Quad);
 Quad _mm_set_ss(float); Quad _mm_add_ss(Quad,Quad); Quad _mm_mul_ss(Quad,Quad);
@@ -764,6 +774,7 @@ Quad _mm_add_ps(Quad,Quad); Quad _mm_sub_ps(Quad,Quad); Quad _mm_mul_ps(Quad,Qua
 Quad _mm_sub_ss(Quad,Quad); Quad _mm_andnot_ps(Quad,Quad);
 Quad _mm_shuffle_ps(Quad,Quad,unsigned int);
 }
+#endif
 static __forceinline Quad& packet(hkVector4& v) { return *reinterpret_cast<Quad*>(&v); }
 static __forceinline const Quad& packet(const hkVector4& v) { return *reinterpret_cast<const Quad*>(&v); }
 static __forceinline Quad dot3ScalarCall(const hkVector4& v, const hkVector4& a)
@@ -1106,6 +1117,29 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 } __m128, LocalM128;
 }
 typedef NativeRegisters::LocalM128 CapsuleMassQuad;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++"
+{
+    CapsuleMassQuad _mm_add_ss(CapsuleMassQuad, CapsuleMassQuad);
+    CapsuleMassQuad _mm_mul_ss(CapsuleMassQuad, CapsuleMassQuad);
+    CapsuleMassQuad _mm_sub_ss(CapsuleMassQuad, CapsuleMassQuad);
+    CapsuleMassQuad _mm_mul_ps(CapsuleMassQuad, CapsuleMassQuad);
+    CapsuleMassQuad _mm_add_ps(CapsuleMassQuad, CapsuleMassQuad);
+    CapsuleMassQuad _mm_sqrt_ss(CapsuleMassQuad);
+    CapsuleMassQuad _mm_rsqrt_ss(CapsuleMassQuad);
+    CapsuleMassQuad _mm_set_ss(float);
+    CapsuleMassQuad _mm_set_ps1(float);
+    CapsuleMassQuad _mm_move_ss(CapsuleMassQuad, CapsuleMassQuad);
+    CapsuleMassQuad _mm_cmpeq_ss(CapsuleMassQuad, CapsuleMassQuad);
+    CapsuleMassQuad _mm_andnot_ps(CapsuleMassQuad, CapsuleMassQuad);
+    void _mm_store_ss(float*, CapsuleMassQuad);
+    CapsuleMassQuad _mm_load_ss(const float*);
+    CapsuleMassQuad _mm_shuffle_ps(CapsuleMassQuad, CapsuleMassQuad, unsigned int);
+    CapsuleMassQuad _mm_setzero_ps();
+    CapsuleMassQuad _mm_setr_ps(float, float, float, float);
+    CapsuleMassQuad _mm_sub_ps(CapsuleMassQuad, CapsuleMassQuad);
+}
+#else
 extern "C"
 {
     CapsuleMassQuad _mm_add_ss(CapsuleMassQuad, CapsuleMassQuad);
@@ -1127,6 +1161,7 @@ extern "C"
     CapsuleMassQuad _mm_setr_ps(float, float, float, float);
     CapsuleMassQuad _mm_sub_ps(CapsuleMassQuad, CapsuleMassQuad);
 }
+#endif
 extern "C" double __cdecl fabs(double);
 static __forceinline float capsuleMassAbs(float x)
 {

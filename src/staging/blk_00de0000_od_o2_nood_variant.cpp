@@ -1899,7 +1899,11 @@ namespace SIMD56 {
 typedef struct __declspec(intrin_type) __declspec(align(16)) {
     float x, y, z, w;
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_and_ps(LocalM128, LocalM128);
+#else
 extern "C" LocalM128 _mm_and_ps(LocalM128, LocalM128);
+#endif
 }
 struct SplitB
 {

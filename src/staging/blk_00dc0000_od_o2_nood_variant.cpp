@@ -331,13 +331,25 @@ namespace fnv_00dd62e0 {
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float f[4];
 } __m128, LocalM128;
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, int);
+extern "C++" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
+extern "C++" LocalM128 _mm_add_ss(LocalM128, LocalM128);
+#else
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, int);
 extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_add_ss(LocalM128, LocalM128);
+#endif
 extern "C" LocalM128 _mm_xor_ps(LocalM128, LocalM128);
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" float _mm_cvtss_f32(LocalM128);
+extern "C++" void _mm_store_ss(float*, LocalM128);
+#else
 extern "C" float _mm_cvtss_f32(LocalM128);
 extern "C" void _mm_store_ss(float*, LocalM128);
+#endif
 extern const LocalM128 DAT_010c44d0;
 struct VectorArray
 {
@@ -497,7 +509,11 @@ __declspec(selectany) extern const float DAT_010c8440 = -1.1920929e-07f;
 
 extern "C" LocalM128 _mm_load_ss(const float*);
 extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
+#ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
+extern "C++" LocalM128 _mm_xor_ps(LocalM128, LocalM128);
+#else
 extern "C" LocalM128 _mm_xor_ps(LocalM128, LocalM128);
+#endif
 extern const float DAT_010b9be8;
 extern const LocalM128 DAT_010c44d0;
 struct PlanePoint
