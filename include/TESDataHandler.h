@@ -17,10 +17,14 @@ __if_not_exists(NiTArray)
 }
 template <class T> class NiTPrimitiveArray;
 typedef NiTPrimitiveArray<void*> TESDataHandlerArrayType;
+#ifdef __clang__   // clang cannot look a member up in a template that is only declared; the header is its one definition
+#include "NiTPrimitiveArray.h"
+#else
 __if_not_exists(TESDataHandlerArrayType::m_pBase)
 {
 #include "NiTPrimitiveArray.h"
 }
+#endif
 __if_not_exists(NiTAbstractPoolAllocator)
 {
 #include "NiTAbstractPoolAllocator.h"
