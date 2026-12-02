@@ -42,7 +42,9 @@ class NiShadeProperty : public NiProperty
     NiShadeProperty& operator=(const NiShadeProperty& property);
 
     static NiObject* CreateObject();
+#ifndef __clang__   // declared, never defined or called; clang takes it for an override of NiProperty::GetType
     static int GetType();
+#endif
     static NiShadeProperty* GetDefault();
     static void InitializePoint3();
     static void ShutdownPoint3();

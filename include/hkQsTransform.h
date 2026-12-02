@@ -5,6 +5,10 @@
 // A matched unit can supply explicitly named local SIMD storage types without
 // redefining the shared hkVector4/hkQuaternion names during header inclusion.
 #ifndef FNV64_HKQSTRANSFORM_LOCAL_TYPES
+#ifdef __clang__   // clang cannot look a member up in a class that is undeclared or only declared
+#include "hkVector4.h"
+#include "hkQuaternion.h"
+#else
 __if_not_exists(hkVector4::m_vComponents)
 {
 #include "hkVector4.h"
@@ -14,6 +18,7 @@ __if_not_exists(hkQuaternion::getImag)
 {
 #include "hkQuaternion.h"
 }
+#endif
 
 #endif
 

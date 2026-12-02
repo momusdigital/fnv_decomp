@@ -9,6 +9,9 @@
 #include "BSSoundHandle.h"
 template <class T, unsigned int N> class BSSimpleArray;
 typedef BSSimpleArray<void*, 1024> StartMenuArraySupport;
+#ifdef __clang__   // clang cannot look a member up in a template that is only declared
+#include "BSSimpleArray.h"
+#else
 __if_not_exists(StartMenuArraySupport::m_data)
 {
     __if_not_exists(StartMenuArraySupport::pBuffer)
@@ -19,6 +22,7 @@ __if_not_exists(StartMenuArraySupport::m_data)
         }
     }
 }
+#endif
 
 template <class T, unsigned int Growth> class ShadowLightSimpleArray;
 template <class T, unsigned int Growth> class ShadowLightArray;
