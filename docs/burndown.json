@@ -1,0 +1,2505 @@
+{
+ "about": "burndown.py: what is left between byte-exact source and source that is idiomatic, compiles with a portable\ncompiler, and links into one program. Records the counts in docs/burndown.json, one history entry per run.",
+ "history": [
+  {
+   "date": "2026-12-02T12:08:34-06:00",
+   "commit": "2b07cb3e",
+   "dirty": false,
+   "note": "baseline: main",
+   "static": {
+    "fillers": 707489,
+    "asserts": 6590,
+    "asm": 293,
+    "int_ptr": 350,
+    "unk_virtuals": 6547,
+    "include_functions": 0,
+    "guess_low": 4261,
+    "functions": 68869,
+    "rd_offsets": 22681,
+    "rd_casts": 133417,
+    "rd_names": 247832,
+    "rd_locals": 1110,
+    "rd_protos": 177,
+    "view_casts": 10655,
+    "address": 52182,
+    "partial": 13042,
+    "copies": 1055,
+    "guess_medium": 1062,
+    "guess_high": 352,
+    "staging_functions": 13371,
+    "staging_files": 281,
+    "unmapped_functions": 333,
+    "unmapped_files": 65,
+    "include_dups": 2,
+    "real_classes": 2005,
+    "_top_copies": [
+     [
+      "TESForm",
+      26
+     ],
+     [
+      "NiStream",
+      23
+     ],
+     [
+      "NiBinaryStream",
+      18
+     ],
+     [
+      "TESObjectREFR",
+      12
+     ],
+     [
+      "PlayerCharacter",
+      11
+     ],
+     [
+      "Actor",
+      11
+     ],
+     [
+      "NiPoint3",
+      10
+     ],
+     [
+      "TESFullName",
+      10
+     ],
+     [
+      "ActorValueOwner",
+      9
+     ],
+     [
+      "TESBoundObject",
+      9
+     ],
+     [
+      "TESModel",
+      9
+     ],
+     [
+      "TESObjectCELL",
+      8
+     ],
+     [
+      "TESDataHandler",
+      8
+     ],
+     [
+      "MobileObject",
+      8
+     ],
+     [
+      "TESFile",
+      7
+     ]
+    ]
+   },
+   "compile": {
+    "i686": {
+     "target": "i686",
+     "units": 2979,
+     "compile": 1853,
+     "fail": 1126,
+     "errors": 15736,
+     "seconds": 47,
+     "categories": {
+      "MSVC SSE types (__m128 union members, redeclared intrinsics)": 12366,
+      "other": 1544,
+      "redefinition / conflicting declaration": 599,
+      "missing / incomplete declaration": 503,
+      "templates (MSVC two-phase laxness)": 489,
+      "type mismatch / overload": 215,
+      "layout assert (64-bit sizes)": 20
+     },
+     "first_categories": {
+      "MSVC SSE types (__m128 union members, redeclared intrinsics)": 447,
+      "templates (MSVC two-phase laxness)": 372,
+      "redefinition / conflicting declaration": 140,
+      "other": 121,
+      "missing / incomplete declaration": 24,
+      "type mismatch / overload": 22
+     },
+     "top_kinds": [
+      [
+       "cannot convert 'X' to 'X' (vector of N 'X' values) without a conversion operator",
+       3607
+      ],
+      [
+       "use of undeclared identifier 'X'",
+       2230
+      ],
+      [
+       "unexpected type name 'X': expected expression",
+       2026
+      ],
+      [
+       "non-constexpr declaration of 'X' follows constexpr declaration",
+       1628
+      ],
+      [
+       "expected unqualified-id",
+       436
+      ],
+      [
+       "member reference base type 'X' (vector of N 'X' values) is not a structure or union",
+       415
+      ],
+      [
+       "implicit instantiation of undefined template 'X'",
+       400
+      ],
+      [
+       "variable has incomplete type 'X'",
+       398
+      ],
+      [
+       "conflicting types for 'X'",
+       381
+      ],
+      [
+       "type 'X' does not provide a subscript operator",
+       380
+      ],
+      [
+       "cannot convert 'X' (aka 'X') to 'X' (vector of N 'X' values) without a conversion operator",
+       356
+      ],
+      [
+       "unknown type name 'X'",
+       326
+      ],
+      [
+       "'X' cannot be declared inside a namespace",
+       261
+      ],
+      [
+       "unknown type name 'X'; did you mean 'X'?",
+       249
+      ],
+      [
+       "no return statement in constexpr function",
+       229
+      ],
+      [
+       "incomplete result type 'X' in function definition",
+       224
+      ],
+      [
+       "taking the address of a temporary object of type 'X' [-Waddress-of-temporary]",
+       208
+      ],
+      [
+       "expected 'X'",
+       156
+      ],
+      [
+       "redefinition of 'X' as different kind of symbol",
+       144
+      ],
+      [
+       "member reference base type 'X' (aka 'X') is not a structure or union",
+       133
+      ]
+     ],
+     "top_first_kinds": [
+      [
+       "implicit instantiation of undefined template 'X'",
+       344
+      ],
+      [
+       "non-constexpr declaration of 'X' follows constexpr declaration",
+       329
+      ],
+      [
+       "virtual function 'X' has a different return type ('X') than the function it overrides (which has return type '",
+       80
+      ],
+      [
+       "use of undeclared identifier 'X'",
+       57
+      ],
+      [
+       "expected 'X'",
+       41
+      ],
+      [
+       "typedef redefinition with different types ('X' (vector of N 'X' values) vs 'X')",
+       41
+      ],
+      [
+       "'X' cannot be declared inside a namespace",
+       32
+      ],
+      [
+       "conflicting types for 'X'",
+       30
+      ],
+      [
+       "taking the address of a temporary object of type 'X' [-Waddress-of-temporary]",
+       28
+      ],
+      [
+       "explicit specialization of 'X' after instantiation",
+       24
+      ],
+      [
+       "declaration of 'X' with C language linkage conflicts with declaration in global scope",
+       12
+      ],
+      [
+       "no member named 'X' in the global namespace",
+       12
+      ]
+     ],
+     "worst_units": [
+      [
+       "src/fallout/ai/actor_o2_nood_variant_rtm_variant.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/tesobjectrefr_o2_variant_od_oy_noo2_variant.cpp",
+       100
+      ],
+      [
+       "src/havok/animation/animation/rig/hkaskeletonutils.cpp",
+       100
+      ],
+      [
+       "src/havok/common/base/math/matrix/hkmatrix3.cpp",
+       100
+      ],
+      [
+       "src/havok/common/base/math/matrix/hktransform.cpp",
+       100
+      ],
+      [
+       "src/havok/common/base/types/geometry/aabb/hkaabbutil.cpp",
+       100
+      ],
+      [
+       "src/havok/common/internal/collide/gsk/hkgsk_rtm_variant.cpp",
+       100
+      ],
+      [
+       "src/havok/common/internal/geometryprocessing/hkgeometryprocessing.cpp",
+       100
+      ],
+      [
+       "src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp",
+       100
+      ],
+      [
+       "src/havok/common/internal/geometryprocessing/mesh/hkgpmesh_ehsc_noehsc_variant_rtm_variant.cpp",
+       100
+      ],
+      [
+       "src/havok/common/visualize/shape/hkdisplaycapsule.cpp",
+       100
+      ],
+      [
+       "src/havok/common/visualize/shape/hkdisplayplane.cpp",
+       100
+      ],
+      [
+       "src/havok/physics/collide/agent/convexagent/capsuletriangle/hkpcapsuletriangleagent.cpp",
+       100
+      ],
+      [
+       "src/havok/physics/collide/agent/convexagent/gjk/hkpgskfagent_rtm_variant.cpp",
+       100
+      ],
+      [
+       "src/havok/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent.cpp",
+       100
+      ]
+     ],
+     "worst_headers": [
+      [
+       "<clang>/xmmintrin.h",
+       4595
+      ],
+      [
+       "include/hkVector4.h",
+       1164
+      ],
+      [
+       "include/TESDataHandler.h",
+       341
+      ],
+      [
+       "include/NiShadeProperty.h",
+       178
+      ],
+      [
+       "<vc9>/VC/include/stdio.h",
+       100
+      ],
+      [
+       "include/hkQsTransform.h",
+       96
+      ],
+      [
+       "<vc9>/VC/include/string.h",
+       93
+      ],
+      [
+       "include/hkaSplineCompressedAnimation.h",
+       92
+      ],
+      [
+       "include/hkVector4q.h",
+       50
+      ],
+      [
+       "include/StartMenu.h",
+       45
+      ],
+      [
+       "include/BSShaderPPLightingProperty.h",
+       28
+      ],
+      [
+       "<vc9>/WinSDK/Include/winbase.h",
+       27
+      ],
+      [
+       "<vc9>/VC/include/math.h",
+       19
+      ],
+      [
+       "include/PlayerCharacter.h",
+       17
+      ],
+      [
+       "include/PathingSearchRayCast.h",
+       13
+      ]
+     ]
+    },
+    "x86_64": {
+     "target": "x86_64",
+     "units": 2979,
+     "compile": 824,
+     "fail": 2155,
+     "errors": 43507,
+     "seconds": 46,
+     "categories": {
+      "layout assert (64-bit sizes)": 24090,
+      "MSVC SSE types (__m128 union members, redeclared intrinsics)": 11949,
+      "pointer/int width": 2957,
+      "other": 1584,
+      "redefinition / conflicting declaration": 988,
+      "type mismatch / overload": 972,
+      "templates (MSVC two-phase laxness)": 483,
+      "missing / incomplete declaration": 478,
+      "inline asm": 6
+     },
+     "first_categories": {
+      "layout assert (64-bit sizes)": 1327,
+      "MSVC SSE types (__m128 union members, redeclared intrinsics)": 388,
+      "pointer/int width": 270,
+      "redefinition / conflicting declaration": 61,
+      "other": 58,
+      "templates (MSVC two-phase laxness)": 26,
+      "missing / incomplete declaration": 18,
+      "type mismatch / overload": 6,
+      "inline asm": 1
+     },
+     "top_kinds": [
+      [
+       "'X' declared as an array with a negative size",
+       24090
+      ],
+      [
+       "cannot convert 'X' to 'X' (vector of N 'X' values) without a conversion operator",
+       3474
+      ],
+      [
+       "'X' takes type size_t ('X') as 1st parameter",
+       2957
+      ],
+      [
+       "use of undeclared identifier 'X'",
+       2152
+      ],
+      [
+       "unexpected type name 'X': expected expression",
+       1950
+      ],
+      [
+       "non-constexpr declaration of 'X' follows constexpr declaration",
+       1627
+      ],
+      [
+       "conflicting types for 'X'",
+       770
+      ],
+      [
+       "no matching 'X' function for non-allocating placement new expression; include <new>",
+       475
+      ],
+      [
+       "member reference base type 'X' (vector of N 'X' values) is not a structure or union",
+       415
+      ],
+      [
+       "expected unqualified-id",
+       411
+      ],
+      [
+       "implicit instantiation of undefined template 'X'",
+       395
+      ],
+      [
+       "type 'X' does not provide a subscript operator",
+       380
+      ],
+      [
+       "variable has incomplete type 'X'",
+       358
+      ],
+      [
+       "cannot convert 'X' (aka 'X') to 'X' (vector of N 'X' values) without a conversion operator",
+       352
+      ],
+      [
+       "unknown type name 'X'",
+       323
+      ],
+      [
+       "call to 'X' is ambiguous",
+       277
+      ],
+      [
+       "'X' cannot be declared inside a namespace",
+       229
+      ],
+      [
+       "no return statement in constexpr function",
+       229
+      ],
+      [
+       "unknown type name 'X'; did you mean 'X'?",
+       217
+      ],
+      [
+       "incomplete result type 'X' in function definition",
+       206
+      ]
+     ],
+     "top_first_kinds": [
+      [
+       "'X' declared as an array with a negative size",
+       1327
+      ],
+      [
+       "non-constexpr declaration of 'X' follows constexpr declaration",
+       283
+      ],
+      [
+       "'X' takes type size_t ('X') as 1st parameter",
+       270
+      ],
+      [
+       "use of undeclared identifier 'X'",
+       47
+      ],
+      [
+       "typedef redefinition with different types ('X' (vector of N 'X' values) vs 'X')",
+       38
+      ],
+      [
+       "conflicting types for 'X'",
+       32
+      ],
+      [
+       "virtual function 'X' has a different return type ('X') than the function it overrides (which has return type '",
+       25
+      ],
+      [
+       "expected 'X'",
+       25
+      ],
+      [
+       "implicit instantiation of undefined template 'X'",
+       20
+      ],
+      [
+       "no suitable member 'X' in 'X'",
+       18
+      ],
+      [
+       "member reference base type 'X' (vector of N 'X' values) is not a structure or union",
+       10
+      ],
+      [
+       "no member named 'X' in the global namespace",
+       9
+      ]
+     ],
+     "worst_units": [
+      [
+       "src/fallout/ai/actor.cpp",
+       100
+      ],
+      [
+       "src/fallout/ai/actor_o2_nood_variant.cpp",
+       100
+      ],
+      [
+       "src/fallout/ai/actor_o2_nood_variant_rtm_variant.cpp",
+       100
+      ],
+      [
+       "src/fallout/ai/middlehighprocess.cpp",
+       100
+      ],
+      [
+       "src/fallout/ai/playercharacter.cpp",
+       100
+      ],
+      [
+       "src/fallout/ai/processlists.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/extradatalist.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/modelloader.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/tesdatahandler.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/tesobjectrefr.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/tesobjectrefr_o2_variant_od_oy_noo2_variant.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/tesscriptfunctions.cpp",
+       100
+      ],
+      [
+       "src/gamebryo2.2/corelibs/niconsolerenderer/niconsolerenderer_h_unit.cpp",
+       100
+      ],
+      [
+       "src/havok/animation/animation/rig/hkaskeletonutils.cpp",
+       100
+      ],
+      [
+       "src/havok/common/base/math/matrix/hkmatrix3.cpp",
+       100
+      ]
+     ],
+     "worst_headers": [
+      [
+       "include/NiAVObject.h",
+       8024
+      ],
+      [
+       "include/layout_support.h",
+       7449
+      ],
+      [
+       "<clang>/xmmintrin.h",
+       4433
+      ],
+      [
+       "include/BaseProcess.h",
+       1386
+      ],
+      [
+       "include/hkVector4.h",
+       1164
+      ],
+      [
+       "include/MagicCaster.h",
+       888
+      ],
+      [
+       "include/NiNode.h",
+       856
+      ],
+      [
+       "include/NiGeometry.h",
+       510
+      ],
+      [
+       "include/NiTexturingProperty.h",
+       432
+      ],
+      [
+       "include/TESDataHandler.h",
+       341
+      ],
+      [
+       "include/MagicProjectile.h",
+       304
+      ],
+      [
+       "include/TESAnimGroup.h",
+       285
+      ],
+      [
+       "include/CombatController.h",
+       264
+      ],
+      [
+       "include/BSShaderProperty.h",
+       261
+      ],
+      [
+       "src/fallout_shared/layout_support.h",
+       261
+      ]
+     ]
+    }
+   },
+   "link": {
+    "links": false,
+    "seconds": 2,
+    "objects": 1853,
+    "lld_undefined": 61162,
+    "lld_duplicates": 145,
+    "missing_libs": [],
+    "lld_other_errors": 0,
+    "unresolved_names": 61162,
+    "by_owner": {
+     "data that lives only in the executable (globals, vtables, strings)": 29648,
+     "function in a unit that does not compile yet": 16547,
+     "function another unit defines under its own name (needs an alias)": 10282,
+     "unmapped name (declared, no address, no definition)": 4176,
+     "code no unit covers (CRT, thunks, uncovered)": 353,
+     "compiler / C++ runtime": 95,
+     "Win32 / DirectX import": 61
+    },
+    "samples": {
+     "data that lives only in the executable (globals, vtables, strings)": [
+      "?$SG2706@@3QBDB",
+      "?$SG2721@fnv_0073ab40@@3QBDB",
+      "?$SG2727@fnv_0073ab40@@3QBDB",
+      "?$SG3295@@3PADA",
+      "?$SG6265@@3PADA",
+      "?$SG7034@@3QBDB",
+      "?$SG7035@@3QBDB",
+      "?$SG7038@@3QBDB"
+     ],
+     "function in a unit that does not compile yet": [
+      "??$BSStringLength@D@@YAIPBD@Z",
+      "??$BSStringLength@D@fnv_00503a70@@YAIPBD@Z",
+      "??$BSStringLength@D@fnv_005f3a20@@YAIPBD@Z",
+      "??$BSStringLength@D@fnv_0083f3e0@@YAIPBD@Z",
+      "??$CopyTo@$0EAA@@?$BSSimpleArray@I$0EAA@@@QAEXPAV0@@Z",
+      "??$CopyTo@$0EAA@@?$BSSimpleArray@PAVNavMeshInfo@@$0EAA@@@QAEXPAV0@@Z",
+      "??$CopyTo@$0EAA@@?$BSSimpleArray@PAVTESObjectREFR@@$0EAA@@@QAEXPAV0@@Z",
+      "??$CopyTo@$0EAA@@?$BSSimpleArray@UNavMeshBoundsTriangle@NavMeshBounds@@$0EAA@@@QAEXPAV0@@Z"
+     ],
+     "function another unit defines under its own name (needs an alias)": [
+      "??$CombatPlanner_GetNodeKey@VFUN_00994e60_State@@@CombatPlanner@@QAEHPAPAVFUN_00994e60_State@@@Z",
+      "??$ReadBinaryValue@I@@YAXAAVNiStream@@AAI@Z",
+      "??$ReadBinaryValue@I@@YAXPAXAAI@Z",
+      "??0?$AStarOpenList@PBVNavMeshInfo@@PAVTESObjectREFR@@@fnv_006a7b10@@QAE@XZ",
+      "??0?$AStarSearch@VNavMeshSearchNode@@VNavMeshSearchLink@@@@QAE@XZ",
+      "??0?$BSSimpleArray@PAVNavMeshStaticAvoidNode@@$0EAA@@@QAE@XZ",
+      "??0?$BSSimpleArray@PAVTile__Value@@$07@@QAE@I_N@Z",
+      "??0?$BSStringT@D@@QAE@PBD@Z"
+     ],
+     "unmapped name (declared, no address, no definition)": [
+      "??0?$BSSimpleArray@VINFO_LINK_ELEMENT@@$0EAA@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVLeveledObject@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_PerkRankData___@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_StatsMenu__StatusEffect___@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_TESReputation___@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_enum_ActorValue__Index_@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_enum_MiscStatManager__MiscStatID_@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_int_@@@@QAE@XZ"
+     ],
+     "code no unit covers (CRT, thunks, uncovered)": [
+      "??0FUN_00aa78a0@@QAE@IIPBD_N@Z",
+      "??0FUN_00ec78e0@@QAE@XZ",
+      "??0GlobalObject2_0045cfe0@@QAE@PBD0@Z",
+      "??0GlobalObjectO2_0045cfe0@@QAE@PBDH@Z",
+      "??0GlobalObjectO2_00ec3289@@QAE@XZ",
+      "??0GlobalObjectO2_00ec3a75@@QAE@PBDHH@Z",
+      "??0GlobalObject_0045cfe0@@QAE@PBDH@Z",
+      "??1BoxCorner@@QAE@XZ"
+     ],
+     "compiler / C++ runtime": [
+      "??2Node@@SAPAXI@Z",
+      "??3A51BF0Base@@SAXPAXI@Z",
+      "??3AGListItem@@SAXPAX@Z",
+      "??3Acc@@SAXPAX@Z",
+      "??3Accum@@SAXPAX@Z",
+      "??3AccumulatorInit@@SAXPAX@Z",
+      "??3AtlasEntry@@SAXPAX@Z",
+      "??3AutoWaterFadeNode@@SAXPAXI@Z"
+     ],
+     "Win32 / DirectX import": [
+      "__imp_?D3DXCreateCubeTextureFromFileInMemory@@YGJPAXPBXIPAPAX@Z",
+      "__imp_?DeleteCriticalSection@@YGXPAX@Z",
+      "__imp_?DeleteFileA@@YGHPBD@Z",
+      "__imp_?EnterCriticalSection@@YGXPAX@Z",
+      "__imp_?EnterCriticalSection@fnv_00a01000@@YGXPAX@Z",
+      "__imp_?EnterCriticalSection@memorymanager_imports@@YGXPAU_RTL_CRITICAL_SECTION@@@Z",
+      "__imp_?GetTickCount@fnv_00a07c60@@YGKXZ",
+      "__imp_?IMP_fdf0a8@fnv_004da670@@YGPAXPAX@Z"
+     ]
+    },
+    "duplicates_sample": [
+     "??0AdjDerived@@QAE@XZ",
+     "??0AdjOwner@@QAE@XZ",
+     "??0AdjustDerived@@QAE@XZ",
+     "??0AdjustedDerived@@QAE@XZ",
+     "??0BSStream@@QAE@XZ",
+     "??0D661E0Object@@QAE@XZ",
+     "??0D6AD80Object@@QAE@XZ",
+     "??0D6AD90Object@@QAE@XZ",
+     "??0Derived@@QAE@XZ",
+     "??0FUN_00a744a0@@QAE@XZ",
+     "??0FUN_00c5a9d0@reconstruct_c5a9d0@@QAE@XZ",
+     "??0FUN_00e4e3c0@@QAE@XZ"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-02T12:30:27-06:00",
+   "commit": "1e95de96",
+   "dirty": false,
+   "note": "TESDataHandler.h and hkVector4 intrinsics past clang",
+   "static": {
+    "fillers": 707489,
+    "asserts": 6590,
+    "asm": 293,
+    "int_ptr": 350,
+    "unk_virtuals": 6547,
+    "include_functions": 0,
+    "guess_low": 4261,
+    "functions": 68869,
+    "rd_offsets": 22681,
+    "rd_casts": 133417,
+    "rd_names": 247832,
+    "rd_locals": 1110,
+    "rd_protos": 177,
+    "view_casts": 10655,
+    "address": 52182,
+    "partial": 13042,
+    "copies": 1055,
+    "guess_medium": 1062,
+    "guess_high": 352,
+    "staging_functions": 13371,
+    "staging_files": 281,
+    "unmapped_functions": 333,
+    "unmapped_files": 65,
+    "include_dups": 2,
+    "real_classes": 2005,
+    "_top_copies": [
+     [
+      "TESForm",
+      26
+     ],
+     [
+      "NiStream",
+      23
+     ],
+     [
+      "NiBinaryStream",
+      18
+     ],
+     [
+      "TESObjectREFR",
+      12
+     ],
+     [
+      "PlayerCharacter",
+      11
+     ],
+     [
+      "Actor",
+      11
+     ],
+     [
+      "NiPoint3",
+      10
+     ],
+     [
+      "TESFullName",
+      10
+     ],
+     [
+      "ActorValueOwner",
+      9
+     ],
+     [
+      "TESBoundObject",
+      9
+     ],
+     [
+      "TESModel",
+      9
+     ],
+     [
+      "TESObjectCELL",
+      8
+     ],
+     [
+      "TESDataHandler",
+      8
+     ],
+     [
+      "MobileObject",
+      8
+     ],
+     [
+      "TESFile",
+      7
+     ]
+    ]
+   },
+   "compile": {
+    "i686": {
+     "target": "i686",
+     "units": 2979,
+     "compile": 2257,
+     "fail": 722,
+     "errors": 14813,
+     "seconds": 87,
+     "categories": {
+      "MSVC SSE types (__m128 union members, redeclared intrinsics)": 11790,
+      "other": 1551,
+      "redefinition / conflicting declaration": 599,
+      "missing / incomplete declaration": 488,
+      "type mismatch / overload": 217,
+      "templates (MSVC two-phase laxness)": 148,
+      "layout assert (64-bit sizes)": 20
+     },
+     "first_categories": {
+      "MSVC SSE types (__m128 union members, redeclared intrinsics)": 296,
+      "redefinition / conflicting declaration": 173,
+      "other": 152,
+      "templates (MSVC two-phase laxness)": 52,
+      "type mismatch / overload": 26,
+      "missing / incomplete declaration": 23
+     },
+     "top_kinds": [
+      [
+       "cannot convert 'X' to 'X' (vector of N 'X' values) without a conversion operator",
+       3601
+      ],
+      [
+       "use of undeclared identifier 'X'",
+       2782
+      ],
+      [
+       "unexpected type name 'X': expected expression",
+       1999
+      ],
+      [
+       "expected unqualified-id",
+       443
+      ],
+      [
+       "non-constexpr declaration of 'X' follows constexpr declaration",
+       424
+      ],
+      [
+       "member reference base type 'X' (vector of N 'X' values) is not a structure or union",
+       415
+      ],
+      [
+       "variable has incomplete type 'X'",
+       400
+      ],
+      [
+       "conflicting types for 'X'",
+       383
+      ],
+      [
+       "type 'X' does not provide a subscript operator",
+       380
+      ],
+      [
+       "cannot convert 'X' (aka 'X') to 'X' (vector of N 'X' values) without a conversion operator",
+       363
+      ],
+      [
+       "unknown type name 'X'",
+       311
+      ],
+      [
+       "'X' cannot be declared inside a namespace",
+       261
+      ],
+      [
+       "unknown type name 'X'; did you mean 'X'?",
+       240
+      ],
+      [
+       "no return statement in constexpr function",
+       229
+      ],
+      [
+       "incomplete result type 'X' in function definition",
+       224
+      ],
+      [
+       "taking the address of a temporary object of type 'X' [-Waddress-of-temporary]",
+       208
+      ],
+      [
+       "expected 'X'",
+       156
+      ],
+      [
+       "redefinition of 'X' as different kind of symbol",
+       144
+      ],
+      [
+       "member reference base type 'X' (aka 'X') is not a structure or union",
+       134
+      ],
+      [
+       "declaration of 'X' with C language linkage conflicts with declaration in global scope",
+       123
+      ]
+     ],
+     "top_first_kinds": [
+      [
+       "use of undeclared identifier 'X'",
+       113
+      ],
+      [
+       "virtual function 'X' has a different return type ('X') than the function it overrides (which has return type '",
+       88
+      ],
+      [
+       "member reference base type 'X' (vector of N 'X' values) is not a structure or union",
+       50
+      ],
+      [
+       "typedef redefinition with different types ('X' (vector of N 'X' values) vs 'X')",
+       46
+      ],
+      [
+       "conflicting types for 'X'",
+       45
+      ],
+      [
+       "'X' cannot be declared inside a namespace",
+       41
+      ],
+      [
+       "taking the address of a temporary object of type 'X' [-Waddress-of-temporary]",
+       38
+      ],
+      [
+       "non-constexpr declaration of 'X' follows constexpr declaration",
+       38
+      ],
+      [
+       "explicit specialization of 'X' after instantiation",
+       29
+      ],
+      [
+       "no member named 'X' in the global namespace",
+       24
+      ],
+      [
+       "expected 'X'",
+       23
+      ],
+      [
+       "declaration of 'X' has a different language linkage",
+       22
+      ]
+     ],
+     "worst_units": [
+      [
+       "src/fallout/ai/actor_o2_nood_variant_rtm_variant.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/tesobjectrefr_o2_variant_od_oy_noo2_variant.cpp",
+       100
+      ],
+      [
+       "src/havok/animation/animation/rig/hkaskeletonutils.cpp",
+       100
+      ],
+      [
+       "src/havok/common/base/math/matrix/hkmatrix3.cpp",
+       100
+      ],
+      [
+       "src/havok/common/base/math/matrix/hktransform.cpp",
+       100
+      ],
+      [
+       "src/havok/common/base/types/geometry/aabb/hkaabbutil.cpp",
+       100
+      ],
+      [
+       "src/havok/common/internal/collide/gsk/hkgsk_rtm_variant.cpp",
+       100
+      ],
+      [
+       "src/havok/common/internal/geometryprocessing/hkgeometryprocessing.cpp",
+       100
+      ],
+      [
+       "src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp",
+       100
+      ],
+      [
+       "src/havok/common/internal/geometryprocessing/mesh/hkgpmesh_ehsc_noehsc_variant_rtm_variant.cpp",
+       100
+      ],
+      [
+       "src/havok/common/visualize/shape/hkdisplaycapsule.cpp",
+       100
+      ],
+      [
+       "src/havok/common/visualize/shape/hkdisplayplane.cpp",
+       100
+      ],
+      [
+       "src/havok/physics/collide/agent/convexagent/capsuletriangle/hkpcapsuletriangleagent.cpp",
+       100
+      ],
+      [
+       "src/havok/physics/collide/agent/convexagent/gjk/hkpgskfagent_rtm_variant.cpp",
+       100
+      ],
+      [
+       "src/havok/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent.cpp",
+       100
+      ]
+     ],
+     "worst_headers": [
+      [
+       "<clang>/xmmintrin.h",
+       4600
+      ],
+      [
+       "include/hkVector4.h",
+       656
+      ],
+      [
+       "include/NiShadeProperty.h",
+       178
+      ],
+      [
+       "include/hkQsTransform.h",
+       96
+      ],
+      [
+       "include/hkaSplineCompressedAnimation.h",
+       92
+      ],
+      [
+       "<vc9>/VC/include/string.h",
+       89
+      ],
+      [
+       "<vc9>/VC/include/stdio.h",
+       89
+      ],
+      [
+       "include/StartMenu.h",
+       45
+      ],
+      [
+       "include/hkVector4q.h",
+       32
+      ],
+      [
+       "include/BSShaderPPLightingProperty.h",
+       28
+      ],
+      [
+       "<vc9>/SDK/Include/winbase.h",
+       27
+      ],
+      [
+       "<vc9>/VC/include/math.h",
+       19
+      ],
+      [
+       "include/PlayerCharacter.h",
+       17
+      ],
+      [
+       "include/PathingSearchRayCast.h",
+       13
+      ],
+      [
+       "include/Vec4.h",
+       8
+      ]
+     ]
+    },
+    "x86_64": {
+     "target": "x86_64",
+     "units": 2979,
+     "compile": 941,
+     "fail": 2038,
+     "errors": 42607,
+     "seconds": 78,
+     "categories": {
+      "layout assert (64-bit sizes)": 24098,
+      "MSVC SSE types (__m128 union members, redeclared intrinsics)": 11371,
+      "pointer/int width": 2961,
+      "other": 1599,
+      "redefinition / conflicting declaration": 990,
+      "type mismatch / overload": 976,
+      "missing / incomplete declaration": 463,
+      "templates (MSVC two-phase laxness)": 143,
+      "inline asm": 6
+     },
+     "first_categories": {
+      "layout assert (64-bit sizes)": 1356,
+      "pointer/int width": 298,
+      "MSVC SSE types (__m128 union members, redeclared intrinsics)": 233,
+      "redefinition / conflicting declaration": 69,
+      "other": 51,
+      "missing / incomplete declaration": 12,
+      "templates (MSVC two-phase laxness)": 11,
+      "type mismatch / overload": 7,
+      "inline asm": 1
+     },
+     "top_kinds": [
+      [
+       "'X' declared as an array with a negative size",
+       24098
+      ],
+      [
+       "cannot convert 'X' to 'X' (vector of N 'X' values) without a conversion operator",
+       3475
+      ],
+      [
+       "'X' takes type size_t ('X') as 1st parameter",
+       2961
+      ],
+      [
+       "use of undeclared identifier 'X'",
+       2697
+      ],
+      [
+       "unexpected type name 'X': expected expression",
+       1914
+      ],
+      [
+       "conflicting types for 'X'",
+       770
+      ],
+      [
+       "no matching 'X' function for non-allocating placement new expression; include <new>",
+       476
+      ],
+      [
+       "expected unqualified-id",
+       423
+      ],
+      [
+       "non-constexpr declaration of 'X' follows constexpr declaration",
+       423
+      ],
+      [
+       "member reference base type 'X' (vector of N 'X' values) is not a structure or union",
+       415
+      ],
+      [
+       "type 'X' does not provide a subscript operator",
+       380
+      ],
+      [
+       "cannot convert 'X' (aka 'X') to 'X' (vector of N 'X' values) without a conversion operator",
+       361
+      ],
+      [
+       "variable has incomplete type 'X'",
+       360
+      ],
+      [
+       "unknown type name 'X'",
+       308
+      ],
+      [
+       "call to 'X' is ambiguous",
+       268
+      ],
+      [
+       "'X' cannot be declared inside a namespace",
+       229
+      ],
+      [
+       "no return statement in constexpr function",
+       229
+      ],
+      [
+       "unknown type name 'X'; did you mean 'X'?",
+       210
+      ],
+      [
+       "incomplete result type 'X' in function definition",
+       206
+      ],
+      [
+       "taking the address of a temporary object of type 'X' [-Waddress-of-temporary]",
+       189
+      ]
+     ],
+     "top_first_kinds": [
+      [
+       "'X' declared as an array with a negative size",
+       1356
+      ],
+      [
+       "'X' takes type size_t ('X') as 1st parameter",
+       298
+      ],
+      [
+       "use of undeclared identifier 'X'",
+       101
+      ],
+      [
+       "member reference base type 'X' (vector of N 'X' values) is not a structure or union",
+       41
+      ],
+      [
+       "typedef redefinition with different types ('X' (vector of N 'X' values) vs 'X')",
+       38
+      ],
+      [
+       "conflicting types for 'X'",
+       35
+      ],
+      [
+       "virtual function 'X' has a different return type ('X') than the function it overrides (which has return type '",
+       25
+      ],
+      [
+       "non-constexpr declaration of 'X' follows constexpr declaration",
+       23
+      ],
+      [
+       "no suitable member 'X' in 'X'",
+       18
+      ],
+      [
+       "use of undeclared identifier 'X'; did you mean 'X'?",
+       18
+      ],
+      [
+       "expected 'X'",
+       12
+      ],
+      [
+       "no member named 'X' in the global namespace",
+       10
+      ]
+     ],
+     "worst_units": [
+      [
+       "src/fallout/ai/actor.cpp",
+       100
+      ],
+      [
+       "src/fallout/ai/actor_o2_nood_variant.cpp",
+       100
+      ],
+      [
+       "src/fallout/ai/actor_o2_nood_variant_rtm_variant.cpp",
+       100
+      ],
+      [
+       "src/fallout/ai/middlehighprocess.cpp",
+       100
+      ],
+      [
+       "src/fallout/ai/playercharacter.cpp",
+       100
+      ],
+      [
+       "src/fallout/ai/processlists.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/extradatalist.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/modelloader.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/tesdatahandler.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/tesobjectrefr.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/tesobjectrefr_o2_variant_od_oy_noo2_variant.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/tesscriptfunctions.cpp",
+       100
+      ],
+      [
+       "src/gamebryo2.2/corelibs/niconsolerenderer/niconsolerenderer_h_unit.cpp",
+       100
+      ],
+      [
+       "src/havok/animation/animation/rig/hkaskeletonutils.cpp",
+       100
+      ],
+      [
+       "src/havok/common/base/math/matrix/hkmatrix3.cpp",
+       100
+      ]
+     ],
+     "worst_headers": [
+      [
+       "include/NiAVObject.h",
+       8024
+      ],
+      [
+       "include/layout_support.h",
+       7449
+      ],
+      [
+       "<clang>/xmmintrin.h",
+       4438
+      ],
+      [
+       "include/BaseProcess.h",
+       1386
+      ],
+      [
+       "include/MagicCaster.h",
+       888
+      ],
+      [
+       "include/NiNode.h",
+       856
+      ],
+      [
+       "include/hkVector4.h",
+       656
+      ],
+      [
+       "include/NiGeometry.h",
+       510
+      ],
+      [
+       "include/NiTexturingProperty.h",
+       432
+      ],
+      [
+       "include/MagicProjectile.h",
+       304
+      ],
+      [
+       "include/TESAnimGroup.h",
+       285
+      ],
+      [
+       "include/CombatController.h",
+       264
+      ],
+      [
+       "include/BSShaderProperty.h",
+       261
+      ],
+      [
+       "src/fallout_shared/layout_support.h",
+       261
+      ],
+      [
+       "include/TESObjectACTI.h",
+       217
+      ]
+     ]
+    }
+   },
+   "link": {
+    "links": false,
+    "seconds": 3,
+    "objects": 2257,
+    "lld_undefined": 72822,
+    "lld_duplicates": 240,
+    "missing_libs": [],
+    "lld_other_errors": 0,
+    "unresolved_names": 72822,
+    "by_owner": {
+     "data that lives only in the executable (globals, vtables, strings)": 33442,
+     "function another unit defines under its own name (needs an alias)": 17173,
+     "function in a unit that does not compile yet": 16781,
+     "unmapped name (declared, no address, no definition)": 4813,
+     "code no unit covers (CRT, thunks, uncovered)": 400,
+     "compiler / C++ runtime": 147,
+     "Win32 / DirectX import": 66
+    },
+    "samples": {
+     "data that lives only in the executable (globals, vtables, strings)": [
+      "?$SG2706@@3QBDB",
+      "?$SG2721@fnv_0073ab40@@3QBDB",
+      "?$SG2727@fnv_0073ab40@@3QBDB",
+      "?$SG3295@@3HA",
+      "?$SG3295@@3PADA",
+      "?$SG3295@@3QBDB",
+      "?$SG4382@@3QBDB",
+      "?$SG5957@@3HA"
+     ],
+     "function in a unit that does not compile yet": [
+      "??$BSStringLength@D@@YAIPBD@Z",
+      "??$BSStringLength@D@fnv_00503a70@@YAIPBD@Z",
+      "??$BSStringLength@D@fnv_005f3a20@@YAIPBD@Z",
+      "??$BSStringLength@D@fnv_0083f3e0@@YAIPBD@Z",
+      "??$CopyTo@$0EAA@@?$BSSimpleArray@I$0EAA@@@QAEXPAV0@@Z",
+      "??$CopyTo@$0EAA@@?$BSSimpleArray@PAVNavMeshInfo@@$0EAA@@@QAEXPAV0@@Z",
+      "??$CopyTo@$0EAA@@?$BSSimpleArray@PAVTESObjectREFR@@$0EAA@@@QAEXPAV0@@Z",
+      "??$CopyTo@$0EAA@@?$BSSimpleArray@UNavMeshBoundsTriangle@NavMeshBounds@@$0EAA@@@QAEXPAV0@@Z"
+     ],
+     "function another unit defines under its own name (needs an alias)": [
+      "??$CombatPlanner_GetNodeKey@VFUN_00994e60_State@@@CombatPlanner@@QAEHPAPAVFUN_00994e60_State@@@Z",
+      "??$QuickSortSubrange@IV?$less@I@AlgorithmUtilities@@@AlgorithmUtilities@@YAXPAIHHV?$less@I@0@@Z",
+      "??$ReadBinaryValue@I@@YAXAAVNiStream@@AAI@Z",
+      "??$ReadBinaryValue@I@@YAXPAXAAI@Z",
+      "??0?$AStarOpenList@PBVNavMeshInfo@@PAVTESObjectREFR@@@fnv_006a7b10@@QAE@XZ",
+      "??0?$AStarSearch@VNavMeshSearchNode@@VNavMeshSearchLink@@@@QAE@XZ",
+      "??0?$BSSimpleArray@PAVNavMeshStaticAvoidNode@@$0EAA@@@QAE@XZ",
+      "??0?$BSSimpleArray@PAVTile__Value@@$07@@QAE@I_N@Z"
+     ],
+     "unmapped name (declared, no address, no definition)": [
+      "??0?$BSSimpleArray@VINFO_LINK_ELEMENT@@$0EAA@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVLeveledObject@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_PerkRankData___@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_StatsMenu__StatusEffect___@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_TESReputation___@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_enum_ActorValue__Index_@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_enum_MiscStatManager__MiscStatID_@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_int_@@@@QAE@XZ"
+     ],
+     "code no unit covers (CRT, thunks, uncovered)": [
+      "??0FUN_00aa78a0@@QAE@IIPBD_N@Z",
+      "??0FUN_00ec78e0@@QAE@XZ",
+      "??0GlobalObject2_0045cfe0@@QAE@PBD0@Z",
+      "??0GlobalObjectO2_0045cfe0@@QAE@PBDH@Z",
+      "??0GlobalObjectO2_00ec3289@@QAE@XZ",
+      "??0GlobalObjectO2_00ec3a75@@QAE@PBDHH@Z",
+      "??0GlobalObject_0045cfe0@@QAE@PBDH@Z",
+      "??1BoxCorner@@QAE@XZ"
+     ],
+     "compiler / C++ runtime": [
+      "??2Node@@SAPAXI@Z",
+      "??3?$SunAllocated@VNiDirectionalLight@@@fnv_00640810@@SAXPAXI@Z",
+      "??3@YAXPAXAAUAllocationManager@@@Z",
+      "??3A51BF0Base@@SAXPAXI@Z",
+      "??3AGListItem@@SAXPAX@Z",
+      "??3Acc@@SAXPAX@Z",
+      "??3Accum@@SAXPAX@Z",
+      "??3AccumulatorInit@@SAXPAX@Z"
+     ],
+     "Win32 / DirectX import": [
+      "__imp_?D3DXCreateCubeTextureFromFileInMemory@@YGJPAXPBXIPAPAX@Z",
+      "__imp_?DeleteCriticalSection@@YGXPAX@Z",
+      "__imp_?DeleteFileA@@YGHPBD@Z",
+      "__imp_?EnterCriticalSection@@YGXPAX@Z",
+      "__imp_?EnterCriticalSection@fnv_00a01000@@YGXPAX@Z",
+      "__imp_?EnterCriticalSection@memorymanager_imports@@YGXPAU_RTL_CRITICAL_SECTION@@@Z",
+      "__imp_?FindClose@fnv_00846a20@@YGHPAX@Z",
+      "__imp_?FindFirstFileA@fnv_00846a20@@YGPAXPBDPAU_WIN32_FIND_DATAA_@1@@Z"
+     ]
+    },
+    "duplicates_sample": [
+     "??0?$NiTPointerMap@HPAVTESObjectCELL@@@@QAE@I@Z",
+     "??0AdjDerived@@QAE@XZ",
+     "??0AdjOwner@@QAE@XZ",
+     "??0AdjustDerived@@QAE@XZ",
+     "??0AdjustedDerived@@QAE@XZ",
+     "??0BGSAddonNode@@QAE@XZ",
+     "??0BSStream@@QAE@XZ",
+     "??0D661E0Object@@QAE@XZ",
+     "??0D6AD80Object@@QAE@XZ",
+     "??0D6AD90Object@@QAE@XZ",
+     "??0DF6DC0Object@@QAE@XZ",
+     "??0Derived@@QAE@XZ"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-02T12:49:34-06:00",
+   "commit": "776457a8",
+   "dirty": false,
+   "note": "hkVector4 intrinsics declared for clang where missing",
+   "static": {
+    "fillers": 707489,
+    "asserts": 6590,
+    "asm": 293,
+    "int_ptr": 350,
+    "unk_virtuals": 6547,
+    "include_functions": 0,
+    "guess_low": 4261,
+    "functions": 68869,
+    "rd_offsets": 22681,
+    "rd_casts": 133417,
+    "rd_names": 247832,
+    "rd_locals": 1110,
+    "rd_protos": 177,
+    "view_casts": 10655,
+    "address": 52182,
+    "partial": 13042,
+    "copies": 1055,
+    "guess_medium": 1062,
+    "guess_high": 352,
+    "staging_functions": 13371,
+    "staging_files": 281,
+    "unmapped_functions": 333,
+    "unmapped_files": 65,
+    "include_dups": 2,
+    "real_classes": 2005,
+    "_top_copies": [
+     [
+      "TESForm",
+      26
+     ],
+     [
+      "NiStream",
+      23
+     ],
+     [
+      "NiBinaryStream",
+      18
+     ],
+     [
+      "TESObjectREFR",
+      12
+     ],
+     [
+      "PlayerCharacter",
+      11
+     ],
+     [
+      "Actor",
+      11
+     ],
+     [
+      "NiPoint3",
+      10
+     ],
+     [
+      "TESFullName",
+      10
+     ],
+     [
+      "ActorValueOwner",
+      9
+     ],
+     [
+      "TESBoundObject",
+      9
+     ],
+     [
+      "TESModel",
+      9
+     ],
+     [
+      "TESObjectCELL",
+      8
+     ],
+     [
+      "TESDataHandler",
+      8
+     ],
+     [
+      "MobileObject",
+      8
+     ],
+     [
+      "TESFile",
+      7
+     ]
+    ]
+   },
+   "compile": {
+    "i686": {
+     "target": "i686",
+     "units": 2979,
+     "compile": 2273,
+     "fail": 706,
+     "errors": 14205,
+     "seconds": 74,
+     "categories": {
+      "MSVC SSE types (__m128 union members, redeclared intrinsics)": 11169,
+      "other": 1551,
+      "redefinition / conflicting declaration": 599,
+      "missing / incomplete declaration": 503,
+      "type mismatch / overload": 215,
+      "templates (MSVC two-phase laxness)": 148,
+      "layout assert (64-bit sizes)": 20
+     },
+     "first_categories": {
+      "MSVC SSE types (__m128 union members, redeclared intrinsics)": 229,
+      "other": 190,
+      "redefinition / conflicting declaration": 175,
+      "templates (MSVC two-phase laxness)": 52,
+      "missing / incomplete declaration": 34,
+      "type mismatch / overload": 26
+     },
+     "top_kinds": [
+      [
+       "cannot convert 'X' to 'X' (vector of N 'X' values) without a conversion operator",
+       3610
+      ],
+      [
+       "use of undeclared identifier 'X'",
+       2232
+      ],
+      [
+       "unexpected type name 'X': expected expression",
+       2027
+      ],
+      [
+       "expected unqualified-id",
+       443
+      ],
+      [
+       "non-constexpr declaration of 'X' follows constexpr declaration",
+       424
+      ],
+      [
+       "member reference base type 'X' (vector of N 'X' values) is not a structure or union",
+       415
+      ],
+      [
+       "variable has incomplete type 'X'",
+       400
+      ],
+      [
+       "conflicting types for 'X'",
+       385
+      ],
+      [
+       "type 'X' does not provide a subscript operator",
+       380
+      ],
+      [
+       "cannot convert 'X' (aka 'X') to 'X' (vector of N 'X' values) without a conversion operator",
+       363
+      ],
+      [
+       "unknown type name 'X'",
+       326
+      ],
+      [
+       "'X' cannot be declared inside a namespace",
+       261
+      ],
+      [
+       "unknown type name 'X'; did you mean 'X'?",
+       249
+      ],
+      [
+       "no return statement in constexpr function",
+       229
+      ],
+      [
+       "incomplete result type 'X' in function definition",
+       224
+      ],
+      [
+       "taking the address of a temporary object of type 'X' [-Waddress-of-temporary]",
+       208
+      ],
+      [
+       "expected 'X'",
+       156
+      ],
+      [
+       "redefinition of 'X' as different kind of symbol",
+       144
+      ],
+      [
+       "member reference base type 'X' (aka 'X') is not a structure or union",
+       134
+      ],
+      [
+       "declaration of 'X' with C language linkage conflicts with declaration in global scope",
+       123
+      ]
+     ],
+     "top_first_kinds": [
+      [
+       "virtual function 'X' has a different return type ('X') than the function it overrides (which has return type '",
+       88
+      ],
+      [
+       "use of undeclared identifier 'X'",
+       63
+      ],
+      [
+       "expected 'X'",
+       59
+      ],
+      [
+       "member reference base type 'X' (vector of N 'X' values) is not a structure or union",
+       50
+      ],
+      [
+       "conflicting types for 'X'",
+       48
+      ],
+      [
+       "typedef redefinition with different types ('X' (vector of N 'X' values) vs 'X')",
+       46
+      ],
+      [
+       "'X' cannot be declared inside a namespace",
+       41
+      ],
+      [
+       "taking the address of a temporary object of type 'X' [-Waddress-of-temporary]",
+       38
+      ],
+      [
+       "non-constexpr declaration of 'X' follows constexpr declaration",
+       38
+      ],
+      [
+       "explicit specialization of 'X' after instantiation",
+       29
+      ],
+      [
+       "no member named 'X' in the global namespace",
+       24
+      ],
+      [
+       "declaration of 'X' has a different language linkage",
+       22
+      ]
+     ],
+     "worst_units": [
+      [
+       "src/fallout/ai/actor_o2_nood_variant_rtm_variant.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/tesobjectrefr_o2_variant_od_oy_noo2_variant.cpp",
+       100
+      ],
+      [
+       "src/havok/animation/animation/rig/hkaskeletonutils.cpp",
+       100
+      ],
+      [
+       "src/havok/common/base/math/matrix/hkmatrix3.cpp",
+       100
+      ],
+      [
+       "src/havok/common/base/math/matrix/hktransform.cpp",
+       100
+      ],
+      [
+       "src/havok/common/base/types/geometry/aabb/hkaabbutil.cpp",
+       100
+      ],
+      [
+       "src/havok/common/internal/collide/gsk/hkgsk_rtm_variant.cpp",
+       100
+      ],
+      [
+       "src/havok/common/internal/geometryprocessing/hkgeometryprocessing.cpp",
+       100
+      ],
+      [
+       "src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp",
+       100
+      ],
+      [
+       "src/havok/common/internal/geometryprocessing/mesh/hkgpmesh_ehsc_noehsc_variant_rtm_variant.cpp",
+       100
+      ],
+      [
+       "src/havok/common/visualize/shape/hkdisplaycapsule.cpp",
+       100
+      ],
+      [
+       "src/havok/common/visualize/shape/hkdisplayplane.cpp",
+       100
+      ],
+      [
+       "src/havok/physics/collide/agent/convexagent/capsuletriangle/hkpcapsuletriangleagent.cpp",
+       100
+      ],
+      [
+       "src/havok/physics/collide/agent/convexagent/gjk/hkpgskfagent_rtm_variant.cpp",
+       100
+      ],
+      [
+       "src/havok/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent.cpp",
+       100
+      ]
+     ],
+     "worst_headers": [
+      [
+       "<clang>/xmmintrin.h",
+       4600
+      ],
+      [
+       "include/NiShadeProperty.h",
+       178
+      ],
+      [
+       "<vc9>/VC/include/stdio.h",
+       100
+      ],
+      [
+       "include/hkQsTransform.h",
+       96
+      ],
+      [
+       "<vc9>/VC/include/string.h",
+       93
+      ],
+      [
+       "include/hkaSplineCompressedAnimation.h",
+       92
+      ],
+      [
+       "include/StartMenu.h",
+       45
+      ],
+      [
+       "include/BSShaderPPLightingProperty.h",
+       28
+      ],
+      [
+       "<vc9>/SDK/Include/winbase.h",
+       27
+      ],
+      [
+       "<vc9>/VC/include/math.h",
+       19
+      ],
+      [
+       "include/PlayerCharacter.h",
+       17
+      ],
+      [
+       "include/PathingSearchRayCast.h",
+       13
+      ],
+      [
+       "include/hkVector4q.h",
+       10
+      ],
+      [
+       "include/Vec4.h",
+       8
+      ],
+      [
+       "include/TESNPC.h",
+       7
+      ]
+     ]
+    },
+    "x86_64": {
+     "target": "x86_64",
+     "units": 2979,
+     "compile": 952,
+     "fail": 2027,
+     "errors": 42014,
+     "seconds": 72,
+     "categories": {
+      "layout assert (64-bit sizes)": 24098,
+      "MSVC SSE types (__m128 union members, redeclared intrinsics)": 10764,
+      "pointer/int width": 2961,
+      "other": 1599,
+      "redefinition / conflicting declaration": 990,
+      "type mismatch / overload": 974,
+      "missing / incomplete declaration": 479,
+      "templates (MSVC two-phase laxness)": 143,
+      "inline asm": 6
+     },
+     "first_categories": {
+      "layout assert (64-bit sizes)": 1363,
+      "pointer/int width": 315,
+      "MSVC SSE types (__m128 union members, redeclared intrinsics)": 166,
+      "other": 73,
+      "redefinition / conflicting declaration": 70,
+      "missing / incomplete declaration": 21,
+      "templates (MSVC two-phase laxness)": 11,
+      "type mismatch / overload": 7,
+      "inline asm": 1
+     },
+     "top_kinds": [
+      [
+       "'X' declared as an array with a negative size",
+       24098
+      ],
+      [
+       "cannot convert 'X' to 'X' (vector of N 'X' values) without a conversion operator",
+       3482
+      ],
+      [
+       "'X' takes type size_t ('X') as 1st parameter",
+       2961
+      ],
+      [
+       "use of undeclared identifier 'X'",
+       2154
+      ],
+      [
+       "unexpected type name 'X': expected expression",
+       1953
+      ],
+      [
+       "conflicting types for 'X'",
+       772
+      ],
+      [
+       "no matching 'X' function for non-allocating placement new expression; include <new>",
+       476
+      ],
+      [
+       "expected unqualified-id",
+       423
+      ],
+      [
+       "non-constexpr declaration of 'X' follows constexpr declaration",
+       423
+      ],
+      [
+       "member reference base type 'X' (vector of N 'X' values) is not a structure or union",
+       415
+      ],
+      [
+       "type 'X' does not provide a subscript operator",
+       380
+      ],
+      [
+       "cannot convert 'X' (aka 'X') to 'X' (vector of N 'X' values) without a conversion operator",
+       361
+      ],
+      [
+       "variable has incomplete type 'X'",
+       360
+      ],
+      [
+       "unknown type name 'X'",
+       323
+      ],
+      [
+       "call to 'X' is ambiguous",
+       268
+      ],
+      [
+       "'X' cannot be declared inside a namespace",
+       229
+      ],
+      [
+       "no return statement in constexpr function",
+       229
+      ],
+      [
+       "unknown type name 'X'; did you mean 'X'?",
+       218
+      ],
+      [
+       "incomplete result type 'X' in function definition",
+       206
+      ],
+      [
+       "taking the address of a temporary object of type 'X' [-Waddress-of-temporary]",
+       189
+      ]
+     ],
+     "top_first_kinds": [
+      [
+       "'X' declared as an array with a negative size",
+       1363
+      ],
+      [
+       "'X' takes type size_t ('X') as 1st parameter",
+       315
+      ],
+      [
+       "use of undeclared identifier 'X'",
+       48
+      ],
+      [
+       "member reference base type 'X' (vector of N 'X' values) is not a structure or union",
+       41
+      ],
+      [
+       "typedef redefinition with different types ('X' (vector of N 'X' values) vs 'X')",
+       38
+      ],
+      [
+       "conflicting types for 'X'",
+       36
+      ],
+      [
+       "expected 'X'",
+       33
+      ],
+      [
+       "virtual function 'X' has a different return type ('X') than the function it overrides (which has return type '",
+       25
+      ],
+      [
+       "non-constexpr declaration of 'X' follows constexpr declaration",
+       23
+      ],
+      [
+       "no suitable member 'X' in 'X'",
+       18
+      ],
+      [
+       "no member named 'X' in the global namespace",
+       10
+      ],
+      [
+       "incomplete type 'X' named in nested name specifier",
+       8
+      ]
+     ],
+     "worst_units": [
+      [
+       "src/fallout/ai/actor.cpp",
+       100
+      ],
+      [
+       "src/fallout/ai/actor_o2_nood_variant.cpp",
+       100
+      ],
+      [
+       "src/fallout/ai/actor_o2_nood_variant_rtm_variant.cpp",
+       100
+      ],
+      [
+       "src/fallout/ai/middlehighprocess.cpp",
+       100
+      ],
+      [
+       "src/fallout/ai/playercharacter.cpp",
+       100
+      ],
+      [
+       "src/fallout/ai/processlists.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/extradatalist.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/modelloader.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/tesdatahandler.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/tesobjectrefr.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/tesobjectrefr_o2_variant_od_oy_noo2_variant.cpp",
+       100
+      ],
+      [
+       "src/fallout_shared/tesscriptfunctions.cpp",
+       100
+      ],
+      [
+       "src/gamebryo2.2/corelibs/niconsolerenderer/niconsolerenderer_h_unit.cpp",
+       100
+      ],
+      [
+       "src/havok/animation/animation/rig/hkaskeletonutils.cpp",
+       100
+      ],
+      [
+       "src/havok/common/base/math/matrix/hkmatrix3.cpp",
+       100
+      ]
+     ],
+     "worst_headers": [
+      [
+       "include/NiAVObject.h",
+       8024
+      ],
+      [
+       "include/layout_support.h",
+       7449
+      ],
+      [
+       "<clang>/xmmintrin.h",
+       4438
+      ],
+      [
+       "include/BaseProcess.h",
+       1386
+      ],
+      [
+       "include/MagicCaster.h",
+       888
+      ],
+      [
+       "include/NiNode.h",
+       856
+      ],
+      [
+       "include/NiGeometry.h",
+       510
+      ],
+      [
+       "include/NiTexturingProperty.h",
+       432
+      ],
+      [
+       "include/MagicProjectile.h",
+       304
+      ],
+      [
+       "include/TESAnimGroup.h",
+       285
+      ],
+      [
+       "include/CombatController.h",
+       264
+      ],
+      [
+       "include/BSShaderProperty.h",
+       261
+      ],
+      [
+       "src/fallout_shared/layout_support.h",
+       261
+      ],
+      [
+       "include/TESObjectACTI.h",
+       217
+      ],
+      [
+       "include/NiShadeProperty.h",
+       178
+      ]
+     ]
+    }
+   },
+   "link": {
+    "links": false,
+    "seconds": 3,
+    "objects": 2273,
+    "lld_undefined": 72984,
+    "lld_duplicates": 240,
+    "missing_libs": [],
+    "lld_other_errors": 0,
+    "unresolved_names": 72984,
+    "by_owner": {
+     "data that lives only in the executable (globals, vtables, strings)": 33467,
+     "function another unit defines under its own name (needs an alias)": 17249,
+     "function in a unit that does not compile yet": 16807,
+     "unmapped name (declared, no address, no definition)": 4848,
+     "code no unit covers (CRT, thunks, uncovered)": 400,
+     "compiler / C++ runtime": 147,
+     "Win32 / DirectX import": 66
+    },
+    "samples": {
+     "data that lives only in the executable (globals, vtables, strings)": [
+      "?$SG2706@@3QBDB",
+      "?$SG2721@fnv_0073ab40@@3QBDB",
+      "?$SG2727@fnv_0073ab40@@3QBDB",
+      "?$SG3295@@3HA",
+      "?$SG3295@@3PADA",
+      "?$SG3295@@3QBDB",
+      "?$SG4382@@3QBDB",
+      "?$SG5957@@3HA"
+     ],
+     "function in a unit that does not compile yet": [
+      "??$BSStringLength@D@@YAIPBD@Z",
+      "??$BSStringLength@D@fnv_00503a70@@YAIPBD@Z",
+      "??$BSStringLength@D@fnv_005f3a20@@YAIPBD@Z",
+      "??$BSStringLength@D@fnv_0083f3e0@@YAIPBD@Z",
+      "??$CopyTo@$0EAA@@?$BSSimpleArray@I$0EAA@@@QAEXPAV0@@Z",
+      "??$CopyTo@$0EAA@@?$BSSimpleArray@PAVNavMeshInfo@@$0EAA@@@QAEXPAV0@@Z",
+      "??$CopyTo@$0EAA@@?$BSSimpleArray@PAVTESObjectREFR@@$0EAA@@@QAEXPAV0@@Z",
+      "??$CopyTo@$0EAA@@?$BSSimpleArray@UNavMeshBoundsTriangle@NavMeshBounds@@$0EAA@@@QAEXPAV0@@Z"
+     ],
+     "function another unit defines under its own name (needs an alias)": [
+      "??$CombatPlanner_GetNodeKey@VFUN_00994e60_State@@@CombatPlanner@@QAEHPAPAVFUN_00994e60_State@@@Z",
+      "??$QuickSortSubrange@IV?$less@I@AlgorithmUtilities@@@AlgorithmUtilities@@YAXPAIHHV?$less@I@0@@Z",
+      "??$ReadBinaryValue@I@@YAXAAVNiStream@@AAI@Z",
+      "??$ReadBinaryValue@I@@YAXPAXAAI@Z",
+      "??0?$AStarOpenList@PBVNavMeshInfo@@PAVTESObjectREFR@@@fnv_006a7b10@@QAE@XZ",
+      "??0?$AStarSearch@VNavMeshSearchNode@@VNavMeshSearchLink@@@@QAE@XZ",
+      "??0?$BSSimpleArray@PAVNavMeshStaticAvoidNode@@$0EAA@@@QAE@XZ",
+      "??0?$BSSimpleArray@PAVTile__Value@@$07@@QAE@I_N@Z"
+     ],
+     "unmapped name (declared, no address, no definition)": [
+      "??0?$BSSimpleArray@VINFO_LINK_ELEMENT@@$0EAA@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVLeveledObject@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_PerkRankData___@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_StatsMenu__StatusEffect___@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_TESReputation___@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_enum_ActorValue__Index_@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_enum_MiscStatManager__MiscStatID_@@@@QAE@XZ",
+      "??0?$BSSimpleList@PAVListBoxItem_int_@@@@QAE@XZ"
+     ],
+     "code no unit covers (CRT, thunks, uncovered)": [
+      "??0FUN_00aa78a0@@QAE@IIPBD_N@Z",
+      "??0FUN_00ec78e0@@QAE@XZ",
+      "??0GlobalObject2_0045cfe0@@QAE@PBD0@Z",
+      "??0GlobalObjectO2_0045cfe0@@QAE@PBDH@Z",
+      "??0GlobalObjectO2_00ec3289@@QAE@XZ",
+      "??0GlobalObjectO2_00ec3a75@@QAE@PBDHH@Z",
+      "??0GlobalObject_0045cfe0@@QAE@PBDH@Z",
+      "??1BoxCorner@@QAE@XZ"
+     ],
+     "compiler / C++ runtime": [
+      "??2Node@@SAPAXI@Z",
+      "??3?$SunAllocated@VNiDirectionalLight@@@fnv_00640810@@SAXPAXI@Z",
+      "??3@YAXPAXAAUAllocationManager@@@Z",
+      "??3A51BF0Base@@SAXPAXI@Z",
+      "??3AGListItem@@SAXPAX@Z",
+      "??3Acc@@SAXPAX@Z",
+      "??3Accum@@SAXPAX@Z",
+      "??3AccumulatorInit@@SAXPAX@Z"
+     ],
+     "Win32 / DirectX import": [
+      "__imp_?D3DXCreateCubeTextureFromFileInMemory@@YGJPAXPBXIPAPAX@Z",
+      "__imp_?DeleteCriticalSection@@YGXPAX@Z",
+      "__imp_?DeleteFileA@@YGHPBD@Z",
+      "__imp_?EnterCriticalSection@@YGXPAX@Z",
+      "__imp_?EnterCriticalSection@fnv_00a01000@@YGXPAX@Z",
+      "__imp_?EnterCriticalSection@memorymanager_imports@@YGXPAU_RTL_CRITICAL_SECTION@@@Z",
+      "__imp_?FindClose@fnv_00846a20@@YGHPAX@Z",
+      "__imp_?FindFirstFileA@fnv_00846a20@@YGPAXPBDPAU_WIN32_FIND_DATAA_@1@@Z"
+     ]
+    },
+    "duplicates_sample": [
+     "??0?$NiTPointerMap@HPAVTESObjectCELL@@@@QAE@I@Z",
+     "??0AdjDerived@@QAE@XZ",
+     "??0AdjOwner@@QAE@XZ",
+     "??0AdjustDerived@@QAE@XZ",
+     "??0AdjustedDerived@@QAE@XZ",
+     "??0BGSAddonNode@@QAE@XZ",
+     "??0BSStream@@QAE@XZ",
+     "??0D661E0Object@@QAE@XZ",
+     "??0D6AD80Object@@QAE@XZ",
+     "??0D6AD90Object@@QAE@XZ",
+     "??0DF6DC0Object@@QAE@XZ",
+     "??0Derived@@QAE@XZ"
+    ]
+   }
+  }
+ ],
+ "daily": [
+  {
+   "day": "2026-11-02",
+   "commit": "87eb9373a0",
+   "fillers": 934265,
+   "asserts": 16027,
+   "asm": 285,
+   "int_ptr": 472,
+   "unk_virtuals": 17566,
+   "include_functions": 0,
+   "functions": 76350,
+   "rd_offsets": 25925,
+   "rd_casts": 120601,
+   "rd_names": 498982,
+   "rd_locals": 1462,
+   "rd_protos": 177,
+   "view_casts": 15697,
+   "address": 68229,
+   "copies": 6280,
+   "partial": 17574,
+   "staging_functions": 13421,
+   "staging_files": 320,
+   "unmapped_functions": 333,
+   "unmapped_files": 145,
+   "include_dups": 32,
+   "real_classes": 540
+  },
+  {
+   "day": "2026-11-03",
+   "commit": "53b5563de8",
+   "fillers": 934265,
+   "asserts": 16027,
+   "asm": 285,
+   "int_ptr": 472,
+   "unk_virtuals": 17566,
+   "include_functions": 0,
+   "functions": 76350,
+   "rd_offsets": 25925,
+   "rd_casts": 120601,
+   "rd_names": 498982,
+   "rd_locals": 1462,
+   "rd_protos": 177,
+   "view_casts": 15697,
+   "address": 68229,
+   "copies": 6280,
+   "partial": 17574,
+   "staging_functions": 13421,
+   "staging_files": 320,
+   "unmapped_functions": 333,
+   "unmapped_files": 145,
+   "include_dups": 32,
+   "real_classes": 540
+  },
+  {
+   "day": "2026-11-05",
+   "commit": "dfd89dace7",
+   "fillers": 931942,
+   "asserts": 15753,
+   "asm": 285,
+   "int_ptr": 468,
+   "unk_virtuals": 17369,
+   "include_functions": 0,
+   "functions": 76321,
+   "rd_offsets": 25922,
+   "rd_casts": 120516,
+   "rd_names": 497614,
+   "rd_locals": 1457,
+   "rd_protos": 177,
+   "view_casts": 15692,
+   "address": 67740,
+   "copies": 6198,
+   "partial": 17507,
+   "staging_functions": 13419,
+   "staging_files": 280,
+   "unmapped_functions": 333,
+   "unmapped_files": 65,
+   "include_dups": 32,
+   "real_classes": 403
+  },
+  {
+   "day": "2026-11-06",
+   "commit": "b4018840ec",
+   "fillers": 707826,
+   "asserts": 6590,
+   "asm": 293,
+   "int_ptr": 343,
+   "unk_virtuals": 6547,
+   "include_functions": 0,
+   "functions": 76063,
+   "rd_offsets": 22681,
+   "rd_casts": 134761,
+   "rd_names": 438991,
+   "rd_locals": 1402,
+   "rd_protos": 177,
+   "view_casts": 10656,
+   "address": 52223,
+   "partial": 13039,
+   "copies": 1055,
+   "staging_functions": 13371,
+   "staging_files": 281,
+   "unmapped_functions": 333,
+   "unmapped_files": 65,
+   "include_dups": 2,
+   "real_classes": 2005
+  },
+  {
+   "day": "2026-11-07",
+   "commit": "91e1b6e8d8",
+   "fillers": 707826,
+   "asserts": 6590,
+   "asm": 293,
+   "int_ptr": 343,
+   "unk_virtuals": 6547,
+   "include_functions": 0,
+   "guess_low": 4582,
+   "functions": 68869,
+   "rd_offsets": 22681,
+   "rd_casts": 133417,
+   "rd_names": 251858,
+   "rd_locals": 1402,
+   "rd_protos": 177,
+   "view_casts": 10656,
+   "guess_medium": 1194,
+   "address": 52223,
+   "partial": 13039,
+   "copies": 1055,
+   "guess_high": 369,
+   "staging_functions": 13371,
+   "staging_files": 281,
+   "unmapped_functions": 333,
+   "unmapped_files": 65,
+   "include_dups": 2,
+   "real_classes": 2005
+  },
+  {
+   "day": "2026-11-17",
+   "commit": "402ce2c8e4",
+   "fillers": 707489,
+   "asserts": 6590,
+   "asm": 293,
+   "int_ptr": 350,
+   "unk_virtuals": 6547,
+   "include_functions": 0,
+   "guess_low": 4261,
+   "functions": 68869,
+   "rd_offsets": 22681,
+   "rd_casts": 133417,
+   "rd_names": 247832,
+   "rd_locals": 1110,
+   "rd_protos": 177,
+   "view_casts": 10655,
+   "address": 52182,
+   "partial": 13042,
+   "copies": 1055,
+   "guess_medium": 1062,
+   "guess_high": 352,
+   "staging_functions": 13371,
+   "staging_files": 281,
+   "unmapped_functions": 333,
+   "unmapped_files": 65,
+   "include_dups": 2,
+   "real_classes": 2005
+  },
+  {
+   "day": "2026-11-19",
+   "commit": "2b07cb3ec4",
+   "fillers": 707489,
+   "asserts": 6590,
+   "asm": 293,
+   "int_ptr": 350,
+   "unk_virtuals": 6547,
+   "include_functions": 0,
+   "guess_low": 4261,
+   "functions": 68869,
+   "rd_offsets": 22681,
+   "rd_casts": 133417,
+   "rd_names": 247832,
+   "rd_locals": 1110,
+   "rd_protos": 177,
+   "view_casts": 10655,
+   "address": 52182,
+   "partial": 13042,
+   "copies": 1055,
+   "guess_medium": 1062,
+   "guess_high": 352,
+   "staging_functions": 13371,
+   "staging_files": 281,
+   "unmapped_functions": 333,
+   "unmapped_files": 65,
+   "include_dups": 2,
+   "real_classes": 2005
+  }
+ ]
+}
