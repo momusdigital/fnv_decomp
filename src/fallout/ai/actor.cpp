@@ -77421,7 +77421,7 @@ struct ObjectView
     virtual void v5();
     virtual ::NiTriBasedGeom* AsGeom();
 };
-extern unsigned int DAT_011df268;
+extern unsigned int g_uiB6FF0LimbBoneCount;
 extern ::NiAVObject* DAT_011df270[];
 struct WorkerView
 {
@@ -77460,7 +77460,7 @@ bool WorkerView::Actor_IsSkinnedToLimb(::NiAVObject* apSkin, int apLimb)
         ::NiAVObject** bones = reinterpret_cast< ::NiAVObject**>(geometry->FUN_00825c00());
         for (unsigned int j = 0; j < count; j++)
         {
-            for (unsigned int k = 0; k < DAT_011df268; k++)
+            for (unsigned int k = 0; k < g_uiB6FF0LimbBoneCount; k++)
             {
                 if (DAT_011df270[k] == bones[j])
                     return true;

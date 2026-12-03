@@ -18721,7 +18721,7 @@ extern const NiPixelFormat DAT_011aa4e0;
 extern const NiPixelFormat DAT_011aa528;
 extern const NiPixelFormat DAT_011aa408;
 extern const NiPixelFormat DAT_011aad08;
-extern const NiPixelFormat DAT_011aa450;
+extern const NiPixelFormat kBUMPLUMA32;
 extern const NiPixelFormat DAT_011aab58;
 extern const NiPixelFormat DAT_011aa720;
 extern const NiPixelFormat DAT_011aa768;

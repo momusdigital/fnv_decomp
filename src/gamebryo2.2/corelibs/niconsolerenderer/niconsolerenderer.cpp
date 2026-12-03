@@ -27232,7 +27232,7 @@ extern const NiPixelFormat DAT_011aa4e0;
 extern const NiPixelFormat DAT_011aa528;
 extern const NiPixelFormat DAT_011aa408;
 extern const NiPixelFormat DAT_011aad08;
-extern const NiPixelFormat DAT_011aa450;
+extern const NiPixelFormat kBUMPLUMA32;
 extern const NiPixelFormat DAT_011aab58;
 extern const NiPixelFormat DAT_011aa720;
 extern const NiPixelFormat DAT_011aa768;
@@ -27305,7 +27305,7 @@ void RendererBridge::CreateFormats(RendererStateSlot* state, unsigned int type, 
         p->unk10 = i;
         break;
     case 13:
-        p = new NPFNew(DAT_011aa450);
+        p = new NPFNew(kBUMPLUMA32);
         p->unk0c = FUN_00e7bd20((int)p);
         p->unk10 = i;
         break;
