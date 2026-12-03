@@ -1998,8 +1998,16 @@ struct BloodSplatterHubStub
     void* unk20;
 };
 
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" GeometryDrawContext* DAT_011f91e0;
+#else
 extern "C" GeometryDrawContext* DAT_011f91e0;
+#endif
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" BloodSplatterStub* DAT_0126f74c;
+#else
 extern "C" BloodSplatterStub* DAT_0126f74c;
+#endif
 
 void __stdcall D3DXVec3TransformNormal_00ee6df2(Vec3f* out, Vec3f* in, unsigned int param);
 void __stdcall D3DXVec3Normalize_00ee6dec(float* a, Vec3f* b);
@@ -3189,8 +3197,16 @@ bool __stdcall NiD3DTextureStage_CalculateTransformationMatrix(int mode, float* 
 }
 
 namespace fnv_00e7f990 {
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" void* DAT_0126f728;
+#else
 extern "C" void* DAT_0126f728;
+#endif
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" unsigned int DAT_011bf558;
+#else
 extern "C" unsigned int DAT_011bf558;
+#endif
 struct FUN_00e89060_shell;
 struct RendererApi
 {

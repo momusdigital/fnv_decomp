@@ -1235,7 +1235,11 @@ void ArchiveManager_SetStartupFinished()
 
 namespace fnv_00af56d0 {
 extern "C" int __cdecl RemoveArchiveFile(int);
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" int DAT_011f8160;
+#else
 extern "C" int DAT_011f8160;
+#endif
 
 // Returns false if DAT_011f8160 or arg is zero; otherwise calls RemoveArchiveFile with arg and returns true.
 // @fnv 0x00af56d0

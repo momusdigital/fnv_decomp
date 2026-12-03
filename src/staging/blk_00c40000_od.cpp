@@ -4015,7 +4015,11 @@ namespace fnv_00c45ae0 {
 extern "C" unsigned short DAT_01202e2a;
 
 
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" NiTObjectArray<NiPointer<NiRefObject> > DAT_01202e20;
+#else
 extern "C" NiTObjectArray<NiPointer<NiRefObject> > DAT_01202e20;
+#endif
 
 struct FUN_00c45ae0_LocalState {
     int field00;

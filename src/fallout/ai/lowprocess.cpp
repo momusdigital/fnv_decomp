@@ -7286,7 +7286,11 @@ void LowProcess::BuildMulitTargetObjectList(TESObjectREFR* apActor, TESObjectREF
 }
 
 namespace fnv_00911b00 {
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" TESObjectREFR* DAT_011dea3c;
+#else
 extern "C" TESObjectREFR* DAT_011dea3c;
+#endif
 
 class List_009e03e0;
 

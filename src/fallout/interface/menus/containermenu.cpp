@@ -2095,8 +2095,16 @@ FUN_0071f240::FUN_0071f240()
 // thiscall, 2 stack args (ret 8): optional tile lookup, then a switch over the
 // tile id (0x14..0x16) driving two mutually exclusive state objects, then the
 // shared refresh path that re-inits the visible tile texts.
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" unsigned char DAT_011a002c;
+#else
 extern "C" unsigned char DAT_011a002c;
+#endif
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" void* DAT_011d93fc;
+#else
 extern "C" void* DAT_011d93fc;
+#endif
 
 
 

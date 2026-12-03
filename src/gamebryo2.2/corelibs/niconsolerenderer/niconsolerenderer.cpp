@@ -32913,7 +32913,11 @@ extern "C" void* __cdecl FUN_00ec61c0(void*,int,unsigned int);extern "C" __decls
 
 
 
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+typedef InitPoint Vec;extern "C++" unsigned char DAT_0126efd8[118];
+#else
 typedef InitPoint Vec;extern "C" unsigned char DAT_0126efd8[118];
+#endif
 
 
 
@@ -33566,7 +33570,11 @@ struct FrameInfo {
 
 struct Material {float r,g,b,a;};
 
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" char DAT_011f4288[16];
+#else
 extern "C" char DAT_011f4288[16];
+#endif
 
 
 extern bool DAT_0126f0d0;

@@ -2439,7 +2439,11 @@ void ConvertPixelsToBytes(unsigned int count, unsigned int rows, unsigned int au
 }
 
 namespace fnv_00a77460 {
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" unsigned char DAT_00ff0000;
+#else
 extern "C" unsigned char DAT_00ff0000;
+#endif
 // Converts a width-by-height RGB source image to RGBA in dst, writing 0xFF alpha and swapping channels when mask[0] matches DAT_00ff0000.
 // @fnv 0x00a77460
 void __cdecl ConvertRgbToRgba(unsigned int width, unsigned int height, int, unsigned char* dst, int, int,

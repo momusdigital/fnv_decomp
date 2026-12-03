@@ -3659,8 +3659,16 @@ FUN_00e23af0_cls* FUN_00e23af0_cls::hkgpMeshInternals_Ring_ScalarDtor(unsigned c
 }  // namespace fnv_00e23af0
 
 namespace fnv_00e23b50 {
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" void* DAT_010eaf50;
+#else
 extern "C" void* DAT_010eaf50;
+#endif
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" void* DAT_0102e388;
+#else
 extern "C" void* DAT_0102e388;
+#endif
 
 
 

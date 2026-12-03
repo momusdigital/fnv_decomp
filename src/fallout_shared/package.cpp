@@ -10489,8 +10489,16 @@ struct Obj : Slots64
     float Actor_GetEyeLevel();
 };
 
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" char DAT_011ca248;
+#else
 extern "C" char DAT_011ca248;
+#endif
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" char DAT_011ca244;
+#else
 extern "C" char DAT_011ca244;
+#endif
 extern "C" char DAT_011cde98;
 struct Package
 {
@@ -11512,10 +11520,18 @@ class TESPackageExt : public TESPackage
     V* __thiscall TESPackage_GetEscortTargetForPackage(V* apActor, bool abSkipExistingFollowers);
     bool __thiscall FUN_00674d40();
 };
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" V* _g_thePlayer;
+#else
 extern "C" V* _g_thePlayer;
+#endif
 extern "C" V* DAT_011d6580;
 extern "C" Setting originalRuntimeFloatSetting1307;
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" Handler* g_dataHandler;
+#else
 extern "C" Handler* g_dataHandler;
+#endif
 extern "C" NumberSingleton DAT_011cdad0;
 extern "C" MessageSetting g_011d3d54;
 extern "C" void __cdecl IsValidPickTarget();

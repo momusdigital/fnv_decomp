@@ -1037,7 +1037,11 @@ struct InvShell
     void InventoryChanges_InitScripts();
     bool InventoryChanges_IsEmpty();
 };
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" char DAT_011ddf38;
+#else
 extern "C" char DAT_011ddf38;
+#endif
 StateShell* GetPathManager();
 void* TESActorBaseData_CreateTemplateActorBase(void*, void*);
 InvShell* FUN_004bf220(RefShell*);

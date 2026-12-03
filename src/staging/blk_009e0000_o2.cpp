@@ -72,7 +72,11 @@ void __cdecl Object_UpdateFields_009fa040(int* a)
 }
 
 namespace fnv_009fa180 {
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" void* __cdecl DAT_00fdf1c0;
+#else
 extern "C" void* __cdecl DAT_00fdf1c0;
+#endif
 
 // @fnv 0x009fa180
 // src: GUESS 0x009fa180 (confidence: low)
@@ -1565,8 +1569,16 @@ int __stdcall Object_GetField10_009fa8a0(FUN_009fa8a0_cls* a1)
     return a1->m_10;
 }
 
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" int DAT_01093d28;
+#else
 extern "C" int DAT_01093d28;
+#endif
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" int DAT_01093cf8;
+#else
 extern "C" int DAT_01093cf8;
+#endif
 struct EntryObject
 {
     void* volatile vtable;

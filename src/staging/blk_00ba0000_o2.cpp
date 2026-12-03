@@ -16642,7 +16642,11 @@ struct PoolHeap
     void* Game_DoHeapAlloc(unsigned int size);
 };
 
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" PoolHeap DAT_011f6238;
+#else
 extern "C" PoolHeap DAT_011f6238;
+#endif
 
 unsigned int __cdecl BSDistantTreeShader_GetMaxInstances();
 

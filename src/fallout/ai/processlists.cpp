@@ -7179,7 +7179,11 @@ struct RandomData
     int Calendar_GetYear();
 };
 extern "C" SingletonData DAT_011e0e80;
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" RandomData DAT_011de7b8;
+#else
 extern "C" RandomData DAT_011de7b8;
+#endif
 float __cdecl CombatTimer_GetTimer();
 struct FUN_009eb500
 {
@@ -8263,7 +8267,11 @@ struct DetectionLists
     void ProcessLists_InsertActorCloseToPlayer(ActorEntity*);
     void ProcessLists_RunDetectionForAllActors();
 };
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C" DetectionLists DAT_011e0e80;
+#else
 extern DetectionLists DAT_011e0e80;
+#endif
 // @fnv 0x0096c330
 // src: XBOX_RETAIL_PDB 0x0096c330
 // pdb: ProcessLists::RunDetectionForAllActors | ProcessLists.obj | retail, call graph (shared callers), high
@@ -11125,8 +11133,16 @@ void ProcessLists::UpdateTheCrimeList()
 }
 
 namespace fnv_0096dcb0 {
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" char DAT_011dea3c;
+#else
 extern "C" char DAT_011dea3c;
+#endif
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" char DAT_011de7b8;
+#else
 extern "C" char DAT_011de7b8;
+#endif
 struct State96
 {
     int FUN_0041ca90();
