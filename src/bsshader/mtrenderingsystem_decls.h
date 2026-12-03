@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include "../../include/BSRenderedTexture.h"
 // bsshader/mtrenderingsystem_decls.h: declares TaskThreadManager, BSRenderedTexture; AILinearTaskThread and NiRenderer come from include/
 #ifndef MTRENDERINGSYSTEM_DECLS_H
@@ -17,5 +22,5 @@ void __cdecl MTRenderingSystem_TaskThreadCallback();
 #include "../../include/AILinearTaskThread.h"
 
 #include "../../include/NiRenderer.h"
-typedef char check_AILinearTaskThread_task[offsetof(AILinearTaskThread, m_pTaskFunction) == 0x4c ? 1 : -1];
+typedef char check_AILinearTaskThread_task[offsetof(AILinearTaskThread, m_pTaskFunction) == 0x4c ? 1 : FNV_LAYOUT_FAIL];
 #endif

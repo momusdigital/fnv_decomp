@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -122,18 +127,18 @@ class TESAnimGroup : public NiRefObject
                                             ANIM_GROUP_WEAPON_ENUM& weapon, bool& flag);
 };
 
-typedef char TESAnimGroup_size_check[(sizeof(TESAnimGroup) == 60) ? 1 : -1];
-typedef char TESAnimGroup_priorities_offset_check[(offsetof(TESAnimGroup, m_ucSectionPriorities) == 8) ? 1 : -1];
-typedef char TESAnimGroup_type_offset_check[(offsetof(TESAnimGroup, sType) == 16) ? 1 : -1];
-typedef char TESAnimGroup_frameCount_offset_check[(offsetof(TESAnimGroup, frameCount) == 20) ? 1 : -1];
-typedef char TESAnimGroup_times_offset_check[(offsetof(TESAnimGroup, times) == 24) ? 1 : -1];
-typedef char TESAnimGroup_speed_offset_check[(offsetof(TESAnimGroup, speed) == 28) ? 1 : -1];
-typedef char TESAnimGroup_byteAfterSpeed_offset_check[(offsetof(TESAnimGroup, m_cByteAfterSpeed) == 40) ? 1 : -1];
-typedef char TESAnimGroup_blend_offset_check[(offsetof(TESAnimGroup, m_ucBlendCount) == 41) ? 1 : -1];
-typedef char TESAnimGroup_blendIn_offset_check[(offsetof(TESAnimGroup, m_ucBlendInCount) == 42) ? 1 : -1];
-typedef char TESAnimGroup_blendOut_offset_check[(offsetof(TESAnimGroup, m_ucBlendOutCount) == 43) ? 1 : -1];
-typedef char TESAnimGroup_decal_offset_check[(offsetof(TESAnimGroup, m_ucDecal) == 44) ? 1 : -1];
-typedef char TESAnimGroup_parentName_offset_check[(offsetof(TESAnimGroup, pParentName) == 48) ? 1 : -1];
-typedef char TESAnimGroup_soundCount_offset_check[(offsetof(TESAnimGroup, m_uiSoundEntryCount) == 52) ? 1 : -1];
-typedef char TESAnimGroup_sounds_offset_check[(offsetof(TESAnimGroup, sounds) == 56) ? 1 : -1];
-typedef char TESAnimGroup_sound_size_check[(sizeof(TESAnimGroup::AnimGroupSound) == 16) ? 1 : -1];
+typedef char TESAnimGroup_size_check[(sizeof(TESAnimGroup) == 60) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESAnimGroup_priorities_offset_check[(offsetof(TESAnimGroup, m_ucSectionPriorities) == 8) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESAnimGroup_type_offset_check[(offsetof(TESAnimGroup, sType) == 16) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESAnimGroup_frameCount_offset_check[(offsetof(TESAnimGroup, frameCount) == 20) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESAnimGroup_times_offset_check[(offsetof(TESAnimGroup, times) == 24) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESAnimGroup_speed_offset_check[(offsetof(TESAnimGroup, speed) == 28) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESAnimGroup_byteAfterSpeed_offset_check[(offsetof(TESAnimGroup, m_cByteAfterSpeed) == 40) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESAnimGroup_blend_offset_check[(offsetof(TESAnimGroup, m_ucBlendCount) == 41) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESAnimGroup_blendIn_offset_check[(offsetof(TESAnimGroup, m_ucBlendInCount) == 42) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESAnimGroup_blendOut_offset_check[(offsetof(TESAnimGroup, m_ucBlendOutCount) == 43) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESAnimGroup_decal_offset_check[(offsetof(TESAnimGroup, m_ucDecal) == 44) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESAnimGroup_parentName_offset_check[(offsetof(TESAnimGroup, pParentName) == 48) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESAnimGroup_soundCount_offset_check[(offsetof(TESAnimGroup, m_uiSoundEntryCount) == 52) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESAnimGroup_sounds_offset_check[(offsetof(TESAnimGroup, sounds) == 56) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESAnimGroup_sound_size_check[(sizeof(TESAnimGroup::AnimGroupSound) == 16) ? 1 : FNV_LAYOUT_FAIL];

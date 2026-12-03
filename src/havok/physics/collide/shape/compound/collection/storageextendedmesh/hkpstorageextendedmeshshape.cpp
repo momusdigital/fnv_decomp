@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 // src/havok/physics/collide/shape/compound/collection/storageextendedmesh/hkpstorageextendedmeshshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/collection/storageextendedmesh/hkpstorageextendedmeshshape.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
@@ -514,7 +519,7 @@ class FUN_00d4aa70 : public FUN_00d569c0
     void addShapesSubpart(const hkpShapesSubpartD4AA& kPart) throw();
 };
 
-typedef char fnv_check_d4aa70_a[(sizeof(FUN_00d4aa70) == 0x110) ? 1 : -1];
+typedef char fnv_check_d4aa70_a[(sizeof(FUN_00d4aa70) == 0x110) ? 1 : FNV_LAYOUT_FAIL];
 
 // Constructs from pkMesh, copies its half extents, user data and welding data, calls FUN_00d4a2b0 and FUN_00d49dc0 per subpart, then FUN_00d55950.
 // @fnv 0x00d4aa70

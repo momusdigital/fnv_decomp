@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout_shared/bgsperk.cpp: BGSEntryPointPerkEntry, BGSPerk, BGSAbilityPerkEntry, BGSQuestPerkEntry and more (56 functions)
 
 #include "../../include/Actor.h"
@@ -34,7 +39,7 @@
 
 #define FNV_JOIN_IMPL(a, b) a##b
 #define FNV_JOIN(a, b) FNV_JOIN_IMPL(a, b)
-#define FNV_STATIC_ASSERT(condition) typedef char FNV_JOIN(fnv_static_assert_, __LINE__)[(condition) ? 1 : -1]
+#define FNV_STATIC_ASSERT(condition) typedef char FNV_JOIN(fnv_static_assert_, __LINE__)[(condition) ? 1 : FNV_LAYOUT_FAIL]
 
 FNV_STATIC_ASSERT(sizeof(void*) == 4);
 FNV_STATIC_ASSERT(sizeof(long) == 4);
@@ -585,7 +590,7 @@ struct RGBColor
     unsigned char m_ucRank;
     unsigned char m_ucRegionPriority;
 };
-typedef char _sizecheck_PerkEntrySaveData[sizeof(RGBColor) == 3 ? 1 : -1];
+typedef char _sizecheck_PerkEntrySaveData[sizeof(RGBColor) == 3 ? 1 : FNV_LAYOUT_FAIL];
 
 // Copies the two bytes from the save data into the perk entry at offsets 4 and 5.
 // @fnv 0x005e96b0

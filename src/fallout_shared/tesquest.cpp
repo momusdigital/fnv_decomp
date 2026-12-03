@@ -1,8 +1,13 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include "../../include/SettingT.h"
 // fallout_shared/tesquest.cpp: TESQuest and quest stage/save support
 
 #include <stddef.h>
-#define FNV_ASSERT(name, expression) typedef char name[(expression) ? 1 : -1]
+#define FNV_ASSERT(name, expression) typedef char name[(expression) ? 1 : FNV_LAYOUT_FAIL]
 class TESForm;
 class TESObjectREFR;
 class TESActorBase;

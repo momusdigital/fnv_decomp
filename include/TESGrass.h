@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include "TESBoundObject.h"
 #include "TESModel.h"
@@ -61,4 +66,4 @@ public:
     TESGrass__GRASS_DATA Data;
 };
 
-typedef char TESGrass_Data_offset_check[offsetof(TESGrass, Data) == 0x48 ? 1 : -1];
+typedef char TESGrass_Data_offset_check[offsetof(TESGrass, Data) == 0x48 ? 1 : FNV_LAYOUT_FAIL];

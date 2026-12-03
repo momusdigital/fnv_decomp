@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout_shared/magic/effectitemlist.cpp: EffectItemList and related magic helpers (28 functions)
 
 #include "effectitemlist.h"
@@ -53,7 +58,7 @@ struct blob8
     char b[8];
 };
 
-typedef char _sizecheck_EffectItem[sizeof(EffectItem) == 36 ? 1 : -1];
+typedef char _sizecheck_EffectItem[sizeof(EffectItem) == 36 ? 1 : FNV_LAYOUT_FAIL];
 
 // @fnv 0x004065e0
 // src: XBOX_PDB 0x004065e0

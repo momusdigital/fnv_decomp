@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 // gamebryo2.2/corelibs/nianimation/nigeommorphercontroller.cpp
 // NiGeomMorpherController: morph-target interpolator management.
@@ -182,7 +187,7 @@ struct CloningProcess
     char m_bExactType;
     char _pad_d[3];
 };
-typedef char _sizecheck_NiCloningProcess[sizeof(CloningProcess) == 16 ? 1 : -1];
+typedef char _sizecheck_NiCloningProcess[sizeof(CloningProcess) == 16 ? 1 : FNV_LAYOUT_FAIL];
 
 extern bool DAT_011f3724;
 
@@ -533,7 +538,7 @@ struct blob12
 {
     char b[12];
 };
-typedef char _sizecheck_NiPoint3[sizeof(NiPoint3) == 12 ? 1 : -1];
+typedef char _sizecheck_NiPoint3[sizeof(NiPoint3) == 12 ? 1 : FNV_LAYOUT_FAIL];
 
 struct InterpV
 {

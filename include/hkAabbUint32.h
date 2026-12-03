@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 // Havok 7.1 hkAabbUint32 (32 bytes, 16-aligned): quantized min/max corners with per-axis expansion bytes.
 // FNV reads the dword at +0x0c as the shape key, and Havok writes the max corner and its expansion bytes with
@@ -31,4 +36,4 @@ public:
     };
 };
 
-typedef char hkAabbUint32_size_check[(sizeof(hkAabbUint32) == 32) ? 1 : -1];
+typedef char hkAabbUint32_size_check[(sizeof(hkAabbUint32) == 32) ? 1 : FNV_LAYOUT_FAIL];

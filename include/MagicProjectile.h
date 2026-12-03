@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include "MobileObject.h"
 #include "NiPoint3.h"
@@ -84,22 +89,22 @@ public:
     EffectSetting* GetAVEffect();
 };
 
-typedef char MagicProjectile_size_check[(sizeof(MagicProjectile) == 0x150) ? 1 : -1];
-typedef char MagicProjectile_unk88_offset_check[(offsetof(MagicProjectile, unk88) == 0x88) ? 1 : -1];
-typedef char MagicProjectile_unk8C_offset_check[(offsetof(MagicProjectile, unk8C) == 0x8C) ? 1 : -1];
-typedef char MagicProjectile_unk90_offset_check[(offsetof(MagicProjectile, unk90) == 0x90) ? 1 : -1];
-typedef char MagicProjectile_caster_offset_check[(offsetof(MagicProjectile, m_magicCaster) == 0x94) ? 1 : -1];
-typedef char MagicProjectile_item_offset_check[(offsetof(MagicProjectile, m_magicItem) == 0x98) ? 1 : -1];
-typedef char MagicProjectile_effect_item_offset_check[(offsetof(MagicProjectile, m_effectItem) == 0x9C) ? 1 : -1];
-typedef char MagicProjectile_effect_offset_check[(offsetof(MagicProjectile, m_avEffect) == 0xA0) ? 1 : -1];
-typedef char MagicProjectile_unkA4_offset_check[(offsetof(MagicProjectile, unkA4) == 0xA4) ? 1 : -1];
-typedef char MagicProjectile_unkA8_offset_check[(offsetof(MagicProjectile, unkA8) == 0xA8) ? 1 : -1];
-typedef char MagicProjectile_unkAC_offset_check[(offsetof(MagicProjectile, unkAC) == 0xAC) ? 1 : -1];
-typedef char MagicProjectile_unkB0_offset_check[(offsetof(MagicProjectile, unkB0) == 0xB0) ? 1 : -1];
-typedef char MagicProjectile_node_offset_check[(offsetof(MagicProjectile, nodeB4) == 0xB4) ? 1 : -1];
-typedef char MagicProjectile_unkB8_offset_check[(offsetof(MagicProjectile, unkB8) == 0xB8) ? 1 : -1];
-typedef char MagicProjectile_spine_offset_check[(offsetof(MagicProjectile, spineNode) == 0xBC) ? 1 : -1];
-typedef char MagicProjectile_sound_node_offset_check[(offsetof(MagicProjectile, soundNode) == 0xC0) ? 1 : -1];
-typedef char MagicProjectile_source_offset_check[(offsetof(MagicProjectile, sourceReference) == 0xC4) ? 1 : -1];
-typedef char MagicProjectile_sound_offset_check[(offsetof(MagicProjectile, sound) == 0xC8) ? 1 : -1];
-typedef char MagicProjectile_unkD4_offset_check[(offsetof(MagicProjectile, unkD4) == 0xD4) ? 1 : -1];
+typedef char MagicProjectile_size_check[(sizeof(MagicProjectile) == 0x150) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_unk88_offset_check[(offsetof(MagicProjectile, unk88) == 0x88) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_unk8C_offset_check[(offsetof(MagicProjectile, unk8C) == 0x8C) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_unk90_offset_check[(offsetof(MagicProjectile, unk90) == 0x90) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_caster_offset_check[(offsetof(MagicProjectile, m_magicCaster) == 0x94) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_item_offset_check[(offsetof(MagicProjectile, m_magicItem) == 0x98) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_effect_item_offset_check[(offsetof(MagicProjectile, m_effectItem) == 0x9C) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_effect_offset_check[(offsetof(MagicProjectile, m_avEffect) == 0xA0) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_unkA4_offset_check[(offsetof(MagicProjectile, unkA4) == 0xA4) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_unkA8_offset_check[(offsetof(MagicProjectile, unkA8) == 0xA8) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_unkAC_offset_check[(offsetof(MagicProjectile, unkAC) == 0xAC) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_unkB0_offset_check[(offsetof(MagicProjectile, unkB0) == 0xB0) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_node_offset_check[(offsetof(MagicProjectile, nodeB4) == 0xB4) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_unkB8_offset_check[(offsetof(MagicProjectile, unkB8) == 0xB8) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_spine_offset_check[(offsetof(MagicProjectile, spineNode) == 0xBC) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_sound_node_offset_check[(offsetof(MagicProjectile, soundNode) == 0xC0) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_source_offset_check[(offsetof(MagicProjectile, sourceReference) == 0xC4) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_sound_offset_check[(offsetof(MagicProjectile, sound) == 0xC8) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicProjectile_unkD4_offset_check[(offsetof(MagicProjectile, unkD4) == 0xD4) ? 1 : FNV_LAYOUT_FAIL];

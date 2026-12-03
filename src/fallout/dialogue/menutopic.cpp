@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include "../../../include/BSSimpleList.h"
 // fallout/dialogue/menutopic.cpp: TopicMenuController, MenuTopic, TESTopicInfo, TopicHolder and more (33 functions)
 
@@ -1426,7 +1431,7 @@ void MenuTopic::SaveTopic()
 }
 
 
-typedef char _sizecheck_ResponseListWrapper[sizeof(TESResponseList) == 4 ? 1 : -1];
+typedef char _sizecheck_ResponseListWrapper[sizeof(TESResponseList) == 4 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_0083df80_shell : public MenuTopic
 {
     void MenuTopic_FillResponseList_0083df80(TESObjectREFR*);

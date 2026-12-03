@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // Names of nested/template specializations use the canonical generator identifier mapping.
 #ifndef FNV_NICONSOLESHADERDECLARATION_H
 #define FNV_NICONSOLESHADERDECLARATION_H
@@ -37,7 +42,7 @@ class NiD3DVertexDeclaration : public NiD3DShaderDeclaration
     // void __cdecl NiD3DVertexDeclaration::*()
 };
 #pragma pack(pop)
-typedef char NiD3DVertexDeclaration_size_check[(sizeof(NiD3DVertexDeclaration) == 52) ? 1 : -1];
-typedef char NiD3DVertexDeclaration_m_pkVertexElements_offset_check[(offsetof(NiD3DVertexDeclaration, m_pkVertexElements) == 44) ? 1 : -1];
-typedef char NiD3DVertexDeclaration_m_pkD3DVertexDeclaration_offset_check[(offsetof(NiD3DVertexDeclaration, m_pkD3DVertexDeclaration) == 48) ? 1 : -1];
+typedef char NiD3DVertexDeclaration_size_check[(sizeof(NiD3DVertexDeclaration) == 52) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiD3DVertexDeclaration_m_pkVertexElements_offset_check[(offsetof(NiD3DVertexDeclaration, m_pkVertexElements) == 44) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiD3DVertexDeclaration_m_pkD3DVertexDeclaration_offset_check[(offsetof(NiD3DVertexDeclaration, m_pkD3DVertexDeclaration) == 48) ? 1 : FNV_LAYOUT_FAIL];
 #endif

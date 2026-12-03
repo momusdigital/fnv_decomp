@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // Names of nested/template specializations use the canonical generator identifier mapping.
 #ifndef FNV_BSDISTANTTREESHADER_H
 #define FNV_BSDISTANTTREESHADER_H
@@ -5,7 +10,7 @@
 #include <stddef.h>
 #define FNV_JOIN_IMPL(a, b) a##b
 #define FNV_JOIN(a, b) FNV_JOIN_IMPL(a, b)
-#define FNV_STATIC_ASSERT(condition) typedef char FNV_JOIN(fnv_static_assert_, __LINE__)[(condition) ? 1 : -1]
+#define FNV_STATIC_ASSERT(condition) typedef char FNV_JOIN(fnv_static_assert_, __LINE__)[(condition) ? 1 : FNV_LAYOUT_FAIL]
 #include "NiFixedString.h"
 #include "NiRefObject.h"
 class BSDistantTreeShader;

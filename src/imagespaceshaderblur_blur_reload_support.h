@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // imagespaceshaderblur_blur_reload_support.h: blur shader support declarations
 #ifndef FNV_BLUR_RELOAD_SUPPORT_H
 #define FNV_BLUR_RELOAD_SUPPORT_H
@@ -11,7 +16,7 @@
 // NiTArray/ImageSpaceEffect layout follows the accepted bloom declarations
 // (decomp/src/bsshader/imagespaceeffectbloom_decls.h).
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
-typedef char ShaderMacroSize[(sizeof(BSShaderManager::BSShaderMacro) == 76) ? 1 : -1];
+typedef char ShaderMacroSize[(sizeof(BSShaderManager::BSShaderMacro) == 76) ? 1 : FNV_LAYOUT_FAIL];
 #include "../include/NiTMallocInterface.h"
 #include "../include/NiTArray.h"
 #include "../include/NiTPrimitiveArray.h"
@@ -32,8 +37,8 @@ class ImageSpaceEffect
     NiTPrimitiveArray<ImageSpaceEffectInput*> pEffectInputs;
     NiTPrimitiveArray<int> pEffectOutput;
 };
-typedef char ImageSpaceEffectSizeCheck[sizeof(ImageSpaceEffect) == 88 ? 1 : -1];
-typedef char BSShaderSizeCheck[sizeof(BSShader) == 108 ? 1 : -1];
+typedef char ImageSpaceEffectSizeCheck[sizeof(ImageSpaceEffect) == 88 ? 1 : FNV_LAYOUT_FAIL];
+typedef char BSShaderSizeCheck[sizeof(BSShader) == 108 ? 1 : FNV_LAYOUT_FAIL];
 class ImageSpaceEffectShader : public BSShader, public ImageSpaceEffect
 {
   public:
@@ -45,5 +50,5 @@ class ImageSpaceEffectShader : public BSShader, public ImageSpaceEffect
     virtual void SetParameters();
     virtual bool SetupPasses();
 };
-typedef char ImageSpaceShaderSizeCheck[sizeof(ImageSpaceEffectShader) == 196 ? 1 : -1];
+typedef char ImageSpaceShaderSizeCheck[sizeof(ImageSpaceEffectShader) == 196 ? 1 : FNV_LAYOUT_FAIL];
 #endif

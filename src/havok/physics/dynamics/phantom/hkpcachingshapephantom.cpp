@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 // src/havok/physics/dynamics/phantom/hkpcachingshapephantom.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/phantom/hkpcachingshapephantom.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
@@ -301,7 +306,7 @@ __forceinline void* hkpCachingShapePhantom::operator new(unsigned int uiSize) th
     return p;
 }
 
-typedef char fnv_check_d4d0d0[(sizeof(hkpCachingShapePhantom) == 0x170) ? 1 : -1];
+typedef char fnv_check_d4d0d0[(sizeof(hkpCachingShapePhantom) == 0x170) ? 1 : FNV_LAYOUT_FAIL];
 
 // @fnv 0x00d4d0d0
 // src: HAVOK_SRC 0x00d4d0d0

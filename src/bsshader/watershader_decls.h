@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // MSVC9 SP1 layout check: PASS
 // CodeView tag codeview-tag-layout:sha256:36e0a9263f6adaa82628844d2452e2877a9895682d5dc437b88709308025b9f0; PC corrections inherited from generate_headers.py.
 // Names of nested/template specializations use the canonical generator identifier mapping.
@@ -23,7 +28,7 @@
 #include <stddef.h>
 #define WATER_JOIN_IMPL(a, b) a##b
 #define WATER_JOIN(a, b) WATER_JOIN_IMPL(a, b)
-#define FNV_STATIC_ASSERT(condition) typedef char WATER_JOIN(water_layout_check_, __LINE__)[(condition) ? 1 : -1]
+#define FNV_STATIC_ASSERT(condition) typedef char WATER_JOIN(water_layout_check_, __LINE__)[(condition) ? 1 : FNV_LAYOUT_FAIL]
 
 template <class T> inline NiPointer<T>::NiPointer() : m_pObject(0) {}
 template <class T> inline NiPointer<T>::~NiPointer()

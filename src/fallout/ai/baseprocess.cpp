@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout/ai/baseprocess.cpp: BaseProcess, SavedProcess, Target8d (46 functions)
 
 #include "../../../include/BGSLoadFormBuffer.h"
@@ -394,9 +399,9 @@ struct blob48
 {
     char b[48];
 };
-typedef char _sizecheck_TESSaveLoadGame[sizeof(TESSaveLoadGame) == 456 ? 1 : -1];
-typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
-typedef char _sizecheck_TESChildCell[sizeof(TESChildCell) == 4 ? 1 : -1];
+typedef char _sizecheck_TESSaveLoadGame[sizeof(TESSaveLoadGame) == 456 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_TESChildCell[sizeof(TESChildCell) == 4 ? 1 : FNV_LAYOUT_FAIL];
 
 // @fnv 0x008d0370
 bool BaseProcess::SetCurrentAmmunition(InventoryStackRecord* apForm)

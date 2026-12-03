@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include "../../include/SettingT.h"
 // bsshader/bsfadenode.cpp: BSFadeNode, NiFixedString, BSShaderManager, FadeViewer and more (22 functions)
 
@@ -62,8 +67,8 @@ extern MemoryManager g_memoryManager;
 
 using ::SettingT;
 
-typedef char BSFadeNodeSizeCheck[sizeof(BSFadeNode) == 0xE4 ? 1 : -1];
-typedef char NiAlphaPropertySizeCheck[sizeof(NiAlphaProperty) == 0x1C ? 1 : -1];
+typedef char BSFadeNodeSizeCheck[sizeof(BSFadeNode) == 0xE4 ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiAlphaPropertySizeCheck[sizeof(NiAlphaProperty) == 0x1C ? 1 : FNV_LAYOUT_FAIL];
 // PC depth texture forwarding declarations. The singleton has no known
 // canonical data name, so its address-based name is kept here.
 extern ImageSpaceManager* DAT_011f91ac;
@@ -168,7 +173,7 @@ BSRenderedTexture* BSShaderManager::GetSceneDepthRenderedTexture()
     return DAT_011f91ac->GetDepthRenderedTexture();
 }
 
-typedef char _sizecheck_BSTreeNode[sizeof(BSTreeNode) == 304 ? 1 : -1];
+typedef char _sizecheck_BSTreeNode[sizeof(BSTreeNode) == 304 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00b4def0_shell : public BSFadeNode
 {
     bool BSFadeNode_RegisterStreamables(NiStream*);

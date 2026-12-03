@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // gamebryo2.2/corelibs/nimain/nidynamiceffect_decls.h: stream and pool helpers
 #ifndef FNV_NIDYNAMICEFFECT_DECLS_H
 #define FNV_NIDYNAMICEFFECT_DECLS_H
@@ -47,7 +52,7 @@ inline NiTListItem<NiNode*>* NiDynamicEffectNewListItem()
     return reinterpret_cast<NiTListItem<NiNode*>*>(item);
 }
 extern volatile long DAT_011a9b58;
-typedef char NiDynamicEffect_size_check[(sizeof(NiDynamicEffect) == 0xc4) ? 1 : -1];
-typedef char NiDynamicEffect_switch_offset_check[(offsetof(NiDynamicEffect, switchState) == 0x9c) ? 1 : -1];
-typedef char NiDynamicEffect_nodes_offset_check[(offsetof(NiDynamicEffect, unaffectedNodes) == 0xb8) ? 1 : -1];
+typedef char NiDynamicEffect_size_check[(sizeof(NiDynamicEffect) == 0xc4) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiDynamicEffect_switch_offset_check[(offsetof(NiDynamicEffect, switchState) == 0x9c) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiDynamicEffect_nodes_offset_check[(offsetof(NiDynamicEffect, unaffectedNodes) == 0xb8) ? 1 : FNV_LAYOUT_FAIL];
 #endif

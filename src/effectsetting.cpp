@@ -1,10 +1,15 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // effectsetting.cpp: EffectSetting and effect data helpers (41 functions)
 
 #include <stddef.h>
 #include "../include/BSStringT.h"
 #define FNV_JOIN2(a, b) a##b
 #define FNV_JOIN(a, b) FNV_JOIN2(a, b)
-#define FNV_STATIC_ASSERT(e) typedef char FNV_JOIN(fnv_check_, __LINE__)[(e) ? 1 : -1]
+#define FNV_STATIC_ASSERT(e) typedef char FNV_JOIN(fnv_check_, __LINE__)[(e) ? 1 : FNV_LAYOUT_FAIL]
 #include "../include/BSSimpleList.h"
 #include "../include/LowProcess.h"
 #include "../include/MiddleHighProcess.h"

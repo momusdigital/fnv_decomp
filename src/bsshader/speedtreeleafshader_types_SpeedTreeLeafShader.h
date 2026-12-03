@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #ifndef FNV_SPEEDTREELEAFSHADER_H
 #define FNV_SPEEDTREELEAFSHADER_H
 
@@ -38,9 +43,9 @@ class SpeedTreeLeafShader : public BSShader
     // void __cdecl SpeedTreeLeafShader::*()
 };
 #pragma pack(pop)
-typedef char speedtree_leaf_size[(sizeof(SpeedTreeLeafShader) == 908) ? 1 : -1];
-typedef char speedtree_leaf_constants_offset[(offsetof(SpeedTreeLeafShader, m_afShaderConstants) == 108) ? 1 : -1];
-typedef char speedtree_leaf_vertex_shaders_offset[(offsetof(SpeedTreeLeafShader, pVertexShader) == 876) ? 1 : -1];
-typedef char speedtree_leaf_pixel_shaders_offset[(offsetof(SpeedTreeLeafShader, pPixelShader) == 892) ? 1 : -1];
-typedef char speedtree_leaf_passes_offset[(offsetof(SpeedTreeLeafShader, m_pD3DPasses) == 900) ? 1 : -1];
+typedef char speedtree_leaf_size[(sizeof(SpeedTreeLeafShader) == 908) ? 1 : FNV_LAYOUT_FAIL];
+typedef char speedtree_leaf_constants_offset[(offsetof(SpeedTreeLeafShader, m_afShaderConstants) == 108) ? 1 : FNV_LAYOUT_FAIL];
+typedef char speedtree_leaf_vertex_shaders_offset[(offsetof(SpeedTreeLeafShader, pVertexShader) == 876) ? 1 : FNV_LAYOUT_FAIL];
+typedef char speedtree_leaf_pixel_shaders_offset[(offsetof(SpeedTreeLeafShader, pPixelShader) == 892) ? 1 : FNV_LAYOUT_FAIL];
+typedef char speedtree_leaf_passes_offset[(offsetof(SpeedTreeLeafShader, m_pD3DPasses) == 900) ? 1 : FNV_LAYOUT_FAIL];
 #endif

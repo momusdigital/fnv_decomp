@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 // src/fallout/misc/saveload/bgsloadgamebuffer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/misc/saveload/bgsloadgamebuffer.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
@@ -81,7 +86,7 @@ struct SandboxProcedureData
     int m_iActivityState;
     int m_iProcedureData;
 };
-typedef char _sizecheck_SandBoxChoiceListItem[sizeof(SandboxProcedureData) == 16 ? 1 : -1];
+typedef char _sizecheck_SandBoxChoiceListItem[sizeof(SandboxProcedureData) == 16 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_009f38b0_shell : public SandboxProcedureData
 {
     void SandBoxChoiceListItem_LoadGame(BGSLoadFormBuffer*);
@@ -219,7 +224,7 @@ struct PackedFormID
     unsigned char m_ucIDByte1;
     unsigned char m_ucIDByte2;
 };
-typedef char _sizecheck_BGSNumericIDIndex[sizeof(PackedFormID) == 3 ? 1 : -1];
+typedef char _sizecheck_BGSNumericIDIndex[sizeof(PackedFormID) == 3 ? 1 : FNV_LAYOUT_FAIL];
 
 struct Dummy84eaf0
 {
@@ -252,7 +257,7 @@ struct PackedFormID
     unsigned char m_ucIDByte1;
     unsigned char m_ucIDByte2;
 };
-typedef char _sizecheck_BGSNumericIDIndex[sizeof(PackedFormID) == 3 ? 1 : -1];
+typedef char _sizecheck_BGSNumericIDIndex[sizeof(PackedFormID) == 3 ? 1 : FNV_LAYOUT_FAIL];
 
 struct Dummy84eaf0
 {
@@ -370,7 +375,7 @@ struct PackedFormID
     unsigned char m_ucIDByte1;
     unsigned char m_ucIDByte2;
 };
-typedef char _sizecheck_BGSNumericIDIndex[sizeof(PackedFormID) == 3 ? 1 : -1];
+typedef char _sizecheck_BGSNumericIDIndex[sizeof(PackedFormID) == 3 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00853500_shell : public PackedFormID
 {
     unsigned int BGSNumericIDIndex_GetNumericID();

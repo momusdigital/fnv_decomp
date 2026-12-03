@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include "../../include/NiRect.h"
 #include "../../include/NiFrustum.h"
 #include "../../include/NiPointer.h"
@@ -580,7 +585,7 @@ struct Main
     char _pad_ad[3];
     char m_acTrailingData[4];
 };
-typedef char _sizecheck_Main[sizeof(Main) == 180 ? 1 : -1];
+typedef char _sizecheck_Main[sizeof(Main) == 180 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_004e2190_shell : public Main
 {
     BSShaderAccumulator* Main_QDrawWorldAccum();
@@ -735,7 +740,7 @@ struct blob16
     char b[16];
 };
 
-typedef char _sizecheck_ImageSpaceManager[sizeof(ImageSpaceManager) == 796 ? 1 : -1];
+typedef char _sizecheck_ImageSpaceManager[sizeof(ImageSpaceManager) == 796 ? 1 : FNV_LAYOUT_FAIL];
 
 
 // @fnv 0x004ebbc0

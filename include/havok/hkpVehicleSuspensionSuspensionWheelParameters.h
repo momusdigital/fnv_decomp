@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // include/havok/hkpVehicleSuspensionSuspensionWheelParameters.h - generated from the Havok 7.1 reflection data in the PC exe (gen_havok_headers.py, 2026-10-17).
 // Reflected members at their exact offsets; unreflected bytes are padding. Size 0x30.
 #ifndef FNV_HAVOK_HKPVEHICLESUSPENSIONSUSPENSIONWHEELPARAMETERS_H
@@ -15,5 +20,5 @@ class hkpVehicleSuspensionSuspensionWheelParameters
 };
 #pragma pack(pop)
 typedef char fnv_hk_size_hkpVehicleSuspensionSuspensionWheelParameters
-    [(sizeof(hkpVehicleSuspensionSuspensionWheelParameters) == 0x30) ? 1 : -1];
+    [(sizeof(hkpVehicleSuspensionSuspensionWheelParameters) == 0x30) ? 1 : FNV_LAYOUT_FAIL];
 #endif

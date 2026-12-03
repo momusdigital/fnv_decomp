@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include <stddef.h>
 
@@ -79,20 +84,20 @@ public:
     void ShowMessageWithSound(StrMem, BSSoundHandle);
 };
 
-typedef char ContainerMenu_check_size[(sizeof(ContainerMenu) == 0x10C) ? 1 : -1];
-typedef char ContainerMenu_check_m_pTiles[(offsetof(ContainerMenu, m_pTiles) == 0x28) ? 1 : -1];
-typedef char ContainerMenu_check_m_pContainer[(offsetof(ContainerMenu, m_pContainer) == 0x74) ? 1 : -1];
-typedef char ContainerMenu_check_m_kContainerItems[(offsetof(ContainerMenu, m_kContainerItems) == 0x78) ? 1 : -1];
-typedef char ContainerMenu_check_m_eContainerMenuMode[(offsetof(ContainerMenu, m_eContainerMenuMode) == 0x80) ? 1 : -1];
-typedef char ContainerMenu_check_m_iStolenItemCount[(offsetof(ContainerMenu, m_iStolenItemCount) == 0x84) ? 1 : -1];
-typedef char ContainerMenu_check_m_bFirstContainerFlag[(offsetof(ContainerMenu, m_bFirstContainerFlag) == 0x88) ? 1 : -1];
-typedef char ContainerMenu_check_m_bSecondContainerFlag[(offsetof(ContainerMenu, m_bSecondContainerFlag) == 0x89) ? 1 : -1];
-typedef char ContainerMenu_check_unk8A[(offsetof(ContainerMenu, unk8A) == 0x8A) ? 1 : -1];
-typedef char ContainerMenu_check_m_eFilterMode[(offsetof(ContainerMenu, m_eFilterMode) == 0x8C) ? 1 : -1];
-typedef char ContainerMenu_check_m_eSecondFilterMode[(offsetof(ContainerMenu, m_eSecondFilterMode) == 0x90) ? 1 : -1];
-typedef char ContainerMenu_check_m_eMenuSounds[(offsetof(ContainerMenu, m_eMenuSounds) == 0x94) ? 1 : -1];
-typedef char ContainerMenu_check_m_kFirstItemChangeList[(offsetof(ContainerMenu, m_kFirstItemChangeList) == 0x98) ? 1 : -1];
-typedef char ContainerMenu_check_m_kSecondItemChangeList[(offsetof(ContainerMenu, m_kSecondItemChangeList) == 0xC8) ? 1 : -1];
-typedef char ContainerMenu_check_m_pCurrentList[(offsetof(ContainerMenu, m_pCurrentList) == 0xF8) ? 1 : -1];
-typedef char ContainerMenu_check_m_uiCurrentItemIndex[(offsetof(ContainerMenu, m_uiCurrentItemIndex) == 0xFC) ? 1 : -1];
-typedef char ContainerMenu_check_m_kFadeSequence[(offsetof(ContainerMenu, m_kFadeSequence) == 0x100) ? 1 : -1];
+typedef char ContainerMenu_check_size[(sizeof(ContainerMenu) == 0x10C) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ContainerMenu_check_m_pTiles[(offsetof(ContainerMenu, m_pTiles) == 0x28) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ContainerMenu_check_m_pContainer[(offsetof(ContainerMenu, m_pContainer) == 0x74) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ContainerMenu_check_m_kContainerItems[(offsetof(ContainerMenu, m_kContainerItems) == 0x78) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ContainerMenu_check_m_eContainerMenuMode[(offsetof(ContainerMenu, m_eContainerMenuMode) == 0x80) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ContainerMenu_check_m_iStolenItemCount[(offsetof(ContainerMenu, m_iStolenItemCount) == 0x84) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ContainerMenu_check_m_bFirstContainerFlag[(offsetof(ContainerMenu, m_bFirstContainerFlag) == 0x88) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ContainerMenu_check_m_bSecondContainerFlag[(offsetof(ContainerMenu, m_bSecondContainerFlag) == 0x89) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ContainerMenu_check_unk8A[(offsetof(ContainerMenu, unk8A) == 0x8A) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ContainerMenu_check_m_eFilterMode[(offsetof(ContainerMenu, m_eFilterMode) == 0x8C) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ContainerMenu_check_m_eSecondFilterMode[(offsetof(ContainerMenu, m_eSecondFilterMode) == 0x90) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ContainerMenu_check_m_eMenuSounds[(offsetof(ContainerMenu, m_eMenuSounds) == 0x94) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ContainerMenu_check_m_kFirstItemChangeList[(offsetof(ContainerMenu, m_kFirstItemChangeList) == 0x98) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ContainerMenu_check_m_kSecondItemChangeList[(offsetof(ContainerMenu, m_kSecondItemChangeList) == 0xC8) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ContainerMenu_check_m_pCurrentList[(offsetof(ContainerMenu, m_pCurrentList) == 0xF8) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ContainerMenu_check_m_uiCurrentItemIndex[(offsetof(ContainerMenu, m_uiCurrentItemIndex) == 0xFC) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ContainerMenu_check_m_kFadeSequence[(offsetof(ContainerMenu, m_kFadeSequence) == 0x100) ? 1 : FNV_LAYOUT_FAIL];

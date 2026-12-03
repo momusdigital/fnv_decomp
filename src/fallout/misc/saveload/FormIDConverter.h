@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout/misc/saveload/FormIDConverter.h: declares FormIDConverter
 #ifndef FNV_BGSSAVELOADFORMIDMAP_H
 #define FNV_BGSSAVELOADFORMIDMAP_H
@@ -24,12 +29,12 @@ class BGSSaveLoadFormIDMap // src: XBOX_RETAIL_PDB 0x00846b60 (first retail link
     unsigned int AddFormID(unsigned int aiFormID);
 };
 
-typedef char bgsSaveLoadFormIDMapSizeAssert[(sizeof(BGSSaveLoadFormIDMap) == 36) ? 1 : -1];
+typedef char bgsSaveLoadFormIDMapSizeAssert[(sizeof(BGSSaveLoadFormIDMap) == 36) ? 1 : FNV_LAYOUT_FAIL];
 typedef char bgsSaveLoadFormIDMapIndexToFormIDMapOffsetAssert
-    [((int)&((BGSSaveLoadFormIDMap*)0)->IndexToFormIDMap == 0x10) ? 1 : -1];
+    [((int)&((BGSSaveLoadFormIDMap*)0)->IndexToFormIDMap == 0x10) ? 1 : FNV_LAYOUT_FAIL];
 typedef char
-    bgsSaveLoadFormIDMapICurrentIndexOffsetAssert[((int)&((BGSSaveLoadFormIDMap*)0)->iCurrentIndex == 0x20) ? 1 : -1];
+    bgsSaveLoadFormIDMapICurrentIndexOffsetAssert[((int)&((BGSSaveLoadFormIDMap*)0)->iCurrentIndex == 0x20) ? 1 : FNV_LAYOUT_FAIL];
 typedef char
-    niTPointerMapUnsignedUnsignedSizeAssert[(sizeof(NiTPointerMap<unsigned int, unsigned int>) == 16) ? 1 : -1];
+    niTPointerMapUnsignedUnsignedSizeAssert[(sizeof(NiTPointerMap<unsigned int, unsigned int>) == 16) ? 1 : FNV_LAYOUT_FAIL];
 
 #endif

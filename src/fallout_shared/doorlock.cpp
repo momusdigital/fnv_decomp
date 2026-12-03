@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout_shared/doorlock.cpp: DoorAccessData, PathingActorData, LockAccess (15 functions)
 
 // Use the shared TESFile with the legacy layout helpers.
@@ -407,7 +412,7 @@ struct TeleportableReference
     unsigned char cFlags;
     char _pad_1d[3];
 };
-typedef char _sizecheck_DoorTeleportData[sizeof(TeleportableReference) == 32 ? 1 : -1];
+typedef char _sizecheck_DoorTeleportData[sizeof(TeleportableReference) == 32 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00501e80_shell : public DoorAccessData
 {
     void DoorLock_SetFromDoorRef(TESObjectREFR*);

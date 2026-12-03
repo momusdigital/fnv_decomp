@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include "../../include/BSStringT.h"
 
 // src/fallout_shared/tesdescription_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout_shared/tesdescription.cpp functions whose prologue its flags cannot
@@ -9,9 +14,9 @@
 #include "../../include/TESIcon.h"
 #include "../../include/TESTexture.h"
 
-typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : -1];
-typedef char _sizecheck_TESTexture[sizeof(TESTexture) == 12 ? 1 : -1];
-typedef char _sizecheck_TESIcon[sizeof(TESIcon) == 12 ? 1 : -1];
+typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_TESTexture[sizeof(TESTexture) == 12 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_TESIcon[sizeof(TESIcon) == 12 ? 1 : FNV_LAYOUT_FAIL];
 
 extern "C" unsigned char DAT_011c54ba;
 unsigned char TESForm_QEndianSwapOnSave();

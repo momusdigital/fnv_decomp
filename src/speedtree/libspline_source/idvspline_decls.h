@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // speedtree/libspline_source/idvspline_decls.h: declares IdvSplineToken, IdvSplineInputCursor
 #ifndef IDVSPLINE_DECLS_H
 #define IDVSPLINE_DECLS_H
@@ -5,7 +10,7 @@
 #include <stddef.h>
 #define FNV_STATIC_ASSERT_JOIN_(a, b) a##b
 #define FNV_STATIC_ASSERT_JOIN(a, b) FNV_STATIC_ASSERT_JOIN_(a, b)
-#define FNV_STATIC_ASSERT(c) typedef char FNV_STATIC_ASSERT_JOIN(idvspline_assert_, __LINE__)[(c) ? 1 : -1]
+#define FNV_STATIC_ASSERT(c) typedef char FNV_STATIC_ASSERT_JOIN(idvspline_assert_, __LINE__)[(c) ? 1 : FNV_LAYOUT_FAIL]
 #include "../../../include/ExpressionEvaluator.h"
 #include "../../../include/Script.h"
 

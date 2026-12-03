@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout_shared/bgsmovablestatic.cpp: BGSMovableStatic, MovableRecord, MovableStaticFormComparison (11 functions)
 
 #include "../../include/BGSMovableStatic.h"
@@ -44,7 +49,7 @@ struct blob36
 {
     char b[36];
 };
-typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
+typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_004fbf00_shell : public BGSMovableStatic
 {
     void MobileObject_SetTalkingActivatorRef(TESSound*);

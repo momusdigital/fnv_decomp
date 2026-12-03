@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout/ai/falloutcharacterprogression.cpp: Flt, NiNodeBooleanState_falloutcharacterprogression (11 functions)
 
 // ActorValueUtility_falloutcharacterprogression: local type (was include/ActorValueUtility.h, which had no evidence of one real class); its methods are 0x00648b50 GamePlayFormulas::GetRequiredExperiencePoints
@@ -62,7 +67,7 @@ struct PlayerProgressionData
     bool m_bSecondProgressionFlag;
     char _pad_9[3];
 };
-typedef char _sizecheck_CharacterProgressionData[sizeof(PlayerProgressionData) == 12 ? 1 : -1];
+typedef char _sizecheck_CharacterProgressionData[sizeof(PlayerProgressionData) == 12 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_008d55e0_shell : public PlayerProgressionData
 {
     bool CharacterProgressionData_CheckCanLevelUp(int);

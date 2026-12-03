@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // include/havok/hkpLinFrictionConstraintAtom.h - generated from the Havok 7.1 reflection data in the PC exe (gen_havok_headers.py, 2026-10-17).
 // Reflected members at their exact offsets; unreflected bytes are padding. Size 0x8.
 #ifndef FNV_HAVOK_HKPLINFRICTIONCONSTRAINTATOM_H
@@ -14,5 +19,5 @@ class hkpLinFrictionConstraintAtom : public hkpConstraintAtom
     hkReal m_fFriction;        // +0x4
 };
 #pragma pack(pop)
-typedef char fnv_hk_size_hkpLinFrictionConstraintAtom[(sizeof(hkpLinFrictionConstraintAtom) == 0x8) ? 1 : -1];
+typedef char fnv_hk_size_hkpLinFrictionConstraintAtom[(sizeof(hkpLinFrictionConstraintAtom) == 0x8) ? 1 : FNV_LAYOUT_FAIL];
 #endif

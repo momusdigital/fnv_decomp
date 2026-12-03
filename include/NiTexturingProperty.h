@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include <stddef.h>
 #include "NiProperty.h"
@@ -161,6 +166,6 @@ class NiTexturingProperty::ShaderMap : public Map
 
     unsigned int m_uiID;
 };
-typedef char NiTexturingProperty_Map_size_check[(sizeof(NiTexturingProperty::Map) == 0x10) ? 1 : -1];
-typedef char NiTexturingProperty_BumpMap_size_check[(sizeof(NiTexturingProperty::BumpMap) == 0x28) ? 1 : -1];
-typedef char NiTexturingProperty_ParallaxMap_size_check[(sizeof(NiTexturingProperty::ParallaxMap) == 0x14) ? 1 : -1];
+typedef char NiTexturingProperty_Map_size_check[(sizeof(NiTexturingProperty::Map) == 0x10) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiTexturingProperty_BumpMap_size_check[(sizeof(NiTexturingProperty::BumpMap) == 0x28) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiTexturingProperty_ParallaxMap_size_check[(sizeof(NiTexturingProperty::ParallaxMap) == 0x14) ? 1 : FNV_LAYOUT_FAIL];

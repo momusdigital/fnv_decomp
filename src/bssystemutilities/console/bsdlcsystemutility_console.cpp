@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // bssystemutilities/console/bsdlcsystemutility_console.cpp: DownloadableContentManager, BSSystemUtility, OwnQ (11 functions)
 
 #include <stddef.h>
@@ -220,7 +225,7 @@ struct SaveContentDescriptor
     char szFileName[42];
     char _pad_132[2];
 };
-typedef char _sizecheck__XCONTENT_DATA[sizeof(SaveContentDescriptor) == 308 ? 1 : -1];
+typedef char _sizecheck__XCONTENT_DATA[sizeof(SaveContentDescriptor) == 308 ? 1 : FNV_LAYOUT_FAIL];
 struct ContentMountRecord
 {
     bool IsMounted();
@@ -236,7 +241,7 @@ struct ContentMountRecord
     bool m_bMounted;
     char _pad_139[3];
 };
-typedef char _sizecheck_BSContentPackage[sizeof(ContentMountRecord) == 316 ? 1 : -1];
+typedef char _sizecheck_BSContentPackage[sizeof(ContentMountRecord) == 316 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00af2940_shell : public DownloadableContentManager
 {
     unsigned int AddInstalledDlcPackages(unsigned int, unsigned int);

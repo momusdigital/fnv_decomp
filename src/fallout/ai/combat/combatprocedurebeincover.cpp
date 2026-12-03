@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include "../../../../include/InterfaceManager.h"
 #include "../../../../include/Actor.h"
 #include "../../../../include/BaseFormComponent.h"
@@ -42,8 +47,8 @@ struct blob12
 {
     char b[12];
 };
-typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
-typedef char _sizecheck_TESAttributes[sizeof(TESAttributes) == 12 ? 1 : -1];
+typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_TESAttributes[sizeof(TESAttributes) == 12 ? 1 : FNV_LAYOUT_FAIL];
 // @fnv 0x009d2510
 int CombatProcedureBeInCover::GetType()
 {

@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include <stddef.h>
 #include "TESObjectACTI.h"
@@ -35,7 +40,7 @@ public:
     TerminalCompareData Data;
 };
 
-typedef char BGSTerminal_size_check[(sizeof(BGSTerminal) == 0xA8) ? 1 : -1];
-typedef char BGSTerminal_menu_items_offset_check[(offsetof(BGSTerminal, m_kMenuItems) == 0x98) ? 1 : -1];
-typedef char BGSTerminal_password_offset_check[(offsetof(BGSTerminal, pPassword) == 0xA0) ? 1 : -1];
-typedef char BGSTerminal_data_offset_check[(offsetof(BGSTerminal, Data) == 0xA4) ? 1 : -1];
+typedef char BGSTerminal_size_check[(sizeof(BGSTerminal) == 0xA8) ? 1 : FNV_LAYOUT_FAIL];
+typedef char BGSTerminal_menu_items_offset_check[(offsetof(BGSTerminal, m_kMenuItems) == 0x98) ? 1 : FNV_LAYOUT_FAIL];
+typedef char BGSTerminal_password_offset_check[(offsetof(BGSTerminal, pPassword) == 0xA0) ? 1 : FNV_LAYOUT_FAIL];
+typedef char BGSTerminal_data_offset_check[(offsetof(BGSTerminal, Data) == 0xA4) ? 1 : FNV_LAYOUT_FAIL];

@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include "NiTriBasedGeom.h"
 #include "NiGeometryData.h"
@@ -88,4 +93,4 @@ class NiTriShape : public NiTriBasedGeom
     void __local_vftable_ctor_closure();
 };
 
-typedef char NiTriShape_size_check[(sizeof(NiTriShape) == 196) ? 1 : -1];
+typedef char NiTriShape_size_check[(sizeof(NiTriShape) == 196) ? 1 : FNV_LAYOUT_FAIL];

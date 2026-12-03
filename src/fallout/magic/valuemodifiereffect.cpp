@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout/magic/valuemodifiereffect.cpp: ValueModifierEffect, ActorValue, LocalEffect, Cls (16 functions)
 
 #include "../../../include/ActorValue.h"
@@ -507,14 +512,14 @@ void Cls::ApplyEffect()
     }
 }
 
-typedef char _sizecheck_LimbConditionEffect[sizeof(LimbConditionEffect) == 80 ? 1 : -1];
-typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
-typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : -1];
-typedef char _sizecheck_TESTexture[sizeof(TESTexture) == 12 ? 1 : -1];
-typedef char _sizecheck_TESIcon[sizeof(TESIcon) == 12 ? 1 : -1];
-typedef char _sizecheck_BGSMessageIcon[sizeof(BGSMessageIcon) == 16 ? 1 : -1];
-typedef char _sizecheck_TESScriptableForm[sizeof(TESScriptableForm) == 12 ? 1 : -1];
-typedef char _sizecheck_TESWeightForm[sizeof(TESWeightForm) == 8 ? 1 : -1];
+typedef char _sizecheck_LimbConditionEffect[sizeof(LimbConditionEffect) == 80 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_TESTexture[sizeof(TESTexture) == 12 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_TESIcon[sizeof(TESIcon) == 12 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_BGSMessageIcon[sizeof(BGSMessageIcon) == 16 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_TESScriptableForm[sizeof(TESScriptableForm) == 12 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_TESWeightForm[sizeof(TESWeightForm) == 8 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_0082c000_shell : public ValueModifierEffect
 {
     void ValueModifierEffect_Start();

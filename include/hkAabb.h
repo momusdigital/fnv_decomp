@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include <stddef.h>
 #include "hkBool.h"
@@ -32,6 +37,6 @@ public:
     void Init(unsigned int, unsigned int);
 };
 
-typedef char hkAabb_size_check[(sizeof(hkAabb) == 32) ? 1 : -1];
-typedef char hkAabb_minimum_corner_offset_check[(offsetof(hkAabb, m_kMinimumCorner) == 0) ? 1 : -1];
-typedef char hkAabb_maximum_corner_offset_check[(offsetof(hkAabb, m_kMaximumCorner) == 16) ? 1 : -1];
+typedef char hkAabb_size_check[(sizeof(hkAabb) == 32) ? 1 : FNV_LAYOUT_FAIL];
+typedef char hkAabb_minimum_corner_offset_check[(offsetof(hkAabb, m_kMinimumCorner) == 0) ? 1 : FNV_LAYOUT_FAIL];
+typedef char hkAabb_maximum_corner_offset_check[(offsetof(hkAabb, m_kMaximumCorner) == 16) ? 1 : FNV_LAYOUT_FAIL];

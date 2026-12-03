@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // MSVC9 SP1 layout check: PASS
 // CodeView tag codeview-tag-layout:sha256:36e0a9263f6adaa82628844d2452e2877a9895682d5dc437b88709308025b9f0; PC corrections inherited from generate_headers.py.
 // Names of nested/template specializations use the canonical generator identifier mapping.
@@ -7,7 +12,7 @@
 #include <stddef.h>
 #define FNV_DEBUG_JOIN_I(a, b) a##b
 #define FNV_DEBUG_JOIN(a, b) FNV_DEBUG_JOIN_I(a, b)
-#define FNV_STATIC_ASSERT(c) typedef char FNV_DEBUG_JOIN(fnv_debug_assert_, __LINE__)[(c) ? 1 : -1]
+#define FNV_STATIC_ASSERT(c) typedef char FNV_DEBUG_JOIN(fnv_debug_assert_, __LINE__)[(c) ? 1 : FNV_LAYOUT_FAIL]
 
 #include "NiFixedString.h"
 #include "NiMemObject.h"

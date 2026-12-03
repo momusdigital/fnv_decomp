@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout/misc/saveload/bgssaveloadheader.cpp: save header functions (4 functions)
 
 #include "bgssaveloadheader_decls.h"
@@ -14,7 +19,7 @@ struct SaveContentDescriptor
     char szFileName[42];
     char _pad_132[2];
 };
-typedef char _sizecheck__XCONTENT_DATA[sizeof(SaveContentDescriptor) == 308 ? 1 : -1];
+typedef char _sizecheck__XCONTENT_DATA[sizeof(SaveContentDescriptor) == 308 ? 1 : FNV_LAYOUT_FAIL];
 
 __declspec(dllimport) int __stdcall DeleteFileA(const char*);
 

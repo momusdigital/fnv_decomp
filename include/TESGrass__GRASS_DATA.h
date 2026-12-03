@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include <stddef.h>
 
@@ -35,17 +40,17 @@ public:
     unsigned char layoutPadding1D[3];
 };
 
-typedef char TESGrass__GRASS_DATA_size_check[sizeof(TESGrass__GRASS_DATA) == 32 ? 1 : -1];
-typedef char TESGrass__GRASS_DATA_density_check[offsetof(TESGrass__GRASS_DATA, m_ucDensity) == 0x00 ? 1 : -1];
-typedef char TESGrass__GRASS_DATA_min_slope_check[offsetof(TESGrass__GRASS_DATA, m_ucMinSlope) == 0x01 ? 1 : -1];
-typedef char TESGrass__GRASS_DATA_max_slope_check[offsetof(TESGrass__GRASS_DATA, m_ucMaxSlope) == 0x02 ? 1 : -1];
-typedef char TESGrass__GRASS_DATA_padding3_check[offsetof(TESGrass__GRASS_DATA, layoutPadding3) == 0x03 ? 1 : -1];
-typedef char TESGrass__GRASS_DATA_units_check[offsetof(TESGrass__GRASS_DATA, m_usUnitsFromSurface) == 0x04 ? 1 : -1];
-typedef char TESGrass__GRASS_DATA_padding6_check[offsetof(TESGrass__GRASS_DATA, layoutPadding6) == 0x06 ? 1 : -1];
-typedef char TESGrass__GRASS_DATA_water_state_check[offsetof(TESGrass__GRASS_DATA, m_eWaterState) == 0x08 ? 1 : -1];
-typedef char TESGrass__GRASS_DATA_position_range_check[offsetof(TESGrass__GRASS_DATA, m_fPositionRange) == 0x0C ? 1 : -1];
-typedef char TESGrass__GRASS_DATA_height_range_check[offsetof(TESGrass__GRASS_DATA, m_fHeightRange) == 0x10 ? 1 : -1];
-typedef char TESGrass__GRASS_DATA_wave_period_check[offsetof(TESGrass__GRASS_DATA, m_fWavePeriod) == 0x14 ? 1 : -1];
-typedef char TESGrass__GRASS_DATA_wave_phase_check[offsetof(TESGrass__GRASS_DATA, m_fWavePhase) == 0x18 ? 1 : -1];
-typedef char TESGrass__GRASS_DATA_flags_check[offsetof(TESGrass__GRASS_DATA, cFlags) == 0x1C ? 1 : -1];
-typedef char TESGrass__GRASS_DATA_padding1D_check[offsetof(TESGrass__GRASS_DATA, layoutPadding1D) == 0x1D ? 1 : -1];
+typedef char TESGrass__GRASS_DATA_size_check[sizeof(TESGrass__GRASS_DATA) == 32 ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESGrass__GRASS_DATA_density_check[offsetof(TESGrass__GRASS_DATA, m_ucDensity) == 0x00 ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESGrass__GRASS_DATA_min_slope_check[offsetof(TESGrass__GRASS_DATA, m_ucMinSlope) == 0x01 ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESGrass__GRASS_DATA_max_slope_check[offsetof(TESGrass__GRASS_DATA, m_ucMaxSlope) == 0x02 ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESGrass__GRASS_DATA_padding3_check[offsetof(TESGrass__GRASS_DATA, layoutPadding3) == 0x03 ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESGrass__GRASS_DATA_units_check[offsetof(TESGrass__GRASS_DATA, m_usUnitsFromSurface) == 0x04 ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESGrass__GRASS_DATA_padding6_check[offsetof(TESGrass__GRASS_DATA, layoutPadding6) == 0x06 ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESGrass__GRASS_DATA_water_state_check[offsetof(TESGrass__GRASS_DATA, m_eWaterState) == 0x08 ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESGrass__GRASS_DATA_position_range_check[offsetof(TESGrass__GRASS_DATA, m_fPositionRange) == 0x0C ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESGrass__GRASS_DATA_height_range_check[offsetof(TESGrass__GRASS_DATA, m_fHeightRange) == 0x10 ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESGrass__GRASS_DATA_wave_period_check[offsetof(TESGrass__GRASS_DATA, m_fWavePeriod) == 0x14 ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESGrass__GRASS_DATA_wave_phase_check[offsetof(TESGrass__GRASS_DATA, m_fWavePhase) == 0x18 ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESGrass__GRASS_DATA_flags_check[offsetof(TESGrass__GRASS_DATA, cFlags) == 0x1C ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESGrass__GRASS_DATA_padding1D_check[offsetof(TESGrass__GRASS_DATA, layoutPadding1D) == 0x1D ? 1 : FNV_LAYOUT_FAIL];

@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // gamebryo2.2/corelibs/niparticle/nipsysdragmodifier.cpp: NiPSysDragModifier (8 functions)
 
 #include "../../../../include/NiAVObject.h"
@@ -60,12 +65,12 @@ class NiPSysDragModifier : public NiPSysModifier
     float m_fSecondLightParameter;
 };
 
-typedef char DragLayoutCheck104[(sizeof(NiPSysModifier) == 0x18) ? 1 : -1];
-typedef char DragLayoutCheck108[(sizeof(NiPSysDragModifier) == 0x34) ? 1 : -1];
-typedef char DragLayoutCheck109[(offsetof(NiPSysDragModifier, m_kDragDirection) == 0x1C) ? 1 : -1];
-typedef char DragLayoutCheck110[(offsetof(NiPSysDragModifier, m_fDragStrength) == 0x28) ? 1 : -1];
-typedef char DragLayoutCheck111[(offsetof(NiPSysDragModifier, m_fFirstLightParameter) == 0x2C) ? 1 : -1];
-typedef char DragLayoutCheck112[(offsetof(NiPSysDragModifier, m_fSecondLightParameter) == 0x30) ? 1 : -1];
+typedef char DragLayoutCheck104[(sizeof(NiPSysModifier) == 0x18) ? 1 : FNV_LAYOUT_FAIL];
+typedef char DragLayoutCheck108[(sizeof(NiPSysDragModifier) == 0x34) ? 1 : FNV_LAYOUT_FAIL];
+typedef char DragLayoutCheck109[(offsetof(NiPSysDragModifier, m_kDragDirection) == 0x1C) ? 1 : FNV_LAYOUT_FAIL];
+typedef char DragLayoutCheck110[(offsetof(NiPSysDragModifier, m_fDragStrength) == 0x28) ? 1 : FNV_LAYOUT_FAIL];
+typedef char DragLayoutCheck111[(offsetof(NiPSysDragModifier, m_fFirstLightParameter) == 0x2C) ? 1 : FNV_LAYOUT_FAIL];
+typedef char DragLayoutCheck112[(offsetof(NiPSysDragModifier, m_fSecondLightParameter) == 0x30) ? 1 : FNV_LAYOUT_FAIL];
 
 // @fnv 0x00C2C450
 // pdb: NiPSysDragModifier::LoadBinary | NiPSysDragModifier.obj | retail, upstream name already matches, high

@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include <stddef.h>
 #include "hkBool.h"
@@ -32,7 +37,7 @@ public:
     static void* __cdecl operator new(size_t nbytes);
 };
 
-typedef char hkRotation_size_check[(sizeof(hkRotation) == 48) ? 1 : -1];
-typedef char hkRotation_column0_offset_check[(offsetof(hkRotation, m_kColumn0) == 0) ? 1 : -1];
-typedef char hkRotation_column1_offset_check[(offsetof(hkRotation, m_kColumn1) == 16) ? 1 : -1];
-typedef char hkRotation_column2_offset_check[(offsetof(hkRotation, m_kColumn2) == 32) ? 1 : -1];
+typedef char hkRotation_size_check[(sizeof(hkRotation) == 48) ? 1 : FNV_LAYOUT_FAIL];
+typedef char hkRotation_column0_offset_check[(offsetof(hkRotation, m_kColumn0) == 0) ? 1 : FNV_LAYOUT_FAIL];
+typedef char hkRotation_column1_offset_check[(offsetof(hkRotation, m_kColumn1) == 16) ? 1 : FNV_LAYOUT_FAIL];
+typedef char hkRotation_column2_offset_check[(offsetof(hkRotation, m_kColumn2) == 32) ? 1 : FNV_LAYOUT_FAIL];

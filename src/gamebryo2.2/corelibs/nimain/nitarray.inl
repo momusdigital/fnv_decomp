@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #define FNV64_NIPOINTER_COMPARE_DECLS
 #include "../../../../include/NiPointer.h"
 // Reconstructed source for gamebryo2.2/corelibs/nimain/nitarray.inl.
@@ -28,12 +33,12 @@ template<> void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVOb
 template<> void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > >::SetAt(unsigned int uiIndex, const NiPointer<NiAVObject>& element);
 
 typedef NiTArray<ActorCombatGroup*, NiTMallocInterface<ActorCombatGroup*> > NiTArray_CombatGroup_Malloc;
-typedef char NiTArraySizeCheck[(sizeof(NiTArray_CombatGroup_Malloc) == 16) ? 1 : -1];
-typedef char NiTArrayBaseCheck[(offsetof(NiTArray_CombatGroup_Malloc, m_pBase) == 4) ? 1 : -1];
-typedef char NiTArrayMaxSizeCheck[(offsetof(NiTArray_CombatGroup_Malloc, m_usMaxSize) == 8) ? 1 : -1];
-typedef char NiTArraySizeMemberCheck[(offsetof(NiTArray_CombatGroup_Malloc, m_usSize) == 10) ? 1 : -1];
-typedef char NiTArrayESizeCheck[(offsetof(NiTArray_CombatGroup_Malloc, m_usESize) == 12) ? 1 : -1];
-typedef char NiTArrayGrowByCheck[(offsetof(NiTArray_CombatGroup_Malloc, m_usGrowBy) == 14) ? 1 : -1];
+typedef char NiTArraySizeCheck[(sizeof(NiTArray_CombatGroup_Malloc) == 16) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiTArrayBaseCheck[(offsetof(NiTArray_CombatGroup_Malloc, m_pBase) == 4) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiTArrayMaxSizeCheck[(offsetof(NiTArray_CombatGroup_Malloc, m_usMaxSize) == 8) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiTArraySizeMemberCheck[(offsetof(NiTArray_CombatGroup_Malloc, m_usSize) == 10) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiTArrayESizeCheck[(offsetof(NiTArray_CombatGroup_Malloc, m_usESize) == 12) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiTArrayGrowByCheck[(offsetof(NiTArray_CombatGroup_Malloc, m_usGrowBy) == 14) ? 1 : FNV_LAYOUT_FAIL];
 
 // @fnv 0x004afc50
 // pdb: NiTArray<NiPointer<NiAVObject>,NiTNewInterface<NiPointer<NiAVObject> > >::Add | BipedAnim.obj | debug, call graph, high

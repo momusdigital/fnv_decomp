@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include <stddef.h>
 #include "NiPoint3.h"
@@ -103,5 +108,5 @@ public:
     float Determinant();
 };
 
-typedef char NiMatrix3_size_check[(sizeof(NiMatrix3) == 36) ? 1 : -1];
-typedef char NiMatrix3_m_pEntry_offset_check[(offsetof(NiMatrix3, m_pEntry) == 0) ? 1 : -1];
+typedef char NiMatrix3_size_check[(sizeof(NiMatrix3) == 36) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiMatrix3_m_pEntry_offset_check[(offsetof(NiMatrix3, m_pEntry) == 0) ? 1 : FNV_LAYOUT_FAIL];

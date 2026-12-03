@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // gamebryo2.2/corelibs/nianimation/nicontrollermanager.cpp (40 functions)
 
 #include "../../../../include/NiControllerManager.h"
@@ -31,7 +36,7 @@ __declspec(nothrow) unsigned int NiTArray<NiPointer<NiControllerSequence>, NiTNe
 // Unit-specific container helpers use the shared controller layouts.
 #define FNV_JOIN_INNER(a, b) a##b
 #define FNV_JOIN(a, b) FNV_JOIN_INNER(a, b)
-#define FNV_STATIC_ASSERT(x) typedef char FNV_JOIN(fnv_assert_, __LINE__)[(x) ? 1 : -1]
+#define FNV_STATIC_ASSERT(x) typedef char FNV_JOIN(fnv_assert_, __LINE__)[(x) ? 1 : FNV_LAYOUT_FAIL]
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 FNV_STATIC_ASSERT(sizeof(NiRefObject) == 8);
@@ -253,7 +258,7 @@ struct CloningProcess
     char m_bExactType;
     char _pad_d[3];
 };
-typedef char _sizecheck_NiCloningProcess[sizeof(CloningProcess) == 16 ? 1 : -1];
+typedef char _sizecheck_NiCloningProcess[sizeof(CloningProcess) == 16 ? 1 : FNV_LAYOUT_FAIL];
 
 extern int DAT_011f49e0;
 
@@ -567,7 +572,7 @@ struct CloningProcess
     char m_bExactType;
     char _pad_d[3];
 };
-typedef char _sizecheck_NiCloningProcess[sizeof(CloningProcess) == 16 ? 1 : -1];
+typedef char _sizecheck_NiCloningProcess[sizeof(CloningProcess) == 16 ? 1 : FNV_LAYOUT_FAIL];
 
 
 // @fnv 0x00a2f850

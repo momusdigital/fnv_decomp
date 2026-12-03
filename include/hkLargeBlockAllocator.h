@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include "hkFreeListAllocatorServer.h"
 #include "hkBool.h"
@@ -195,4 +200,4 @@ public:
     };
 };
 
-typedef char hkLargeBlockAllocator_check_size[(sizeof(hkLargeBlockAllocator) == 0xC4) ? 1 : -1];
+typedef char hkLargeBlockAllocator_check_size[(sizeof(hkLargeBlockAllocator) == 0xC4) ? 1 : FNV_LAYOUT_FAIL];

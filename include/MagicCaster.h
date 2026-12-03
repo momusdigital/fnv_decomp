@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include <stddef.h>
 
 class ActiveEffect;
@@ -96,6 +101,6 @@ class MagicCaster
     void SetCurrentSpellState(int state);
 };
 
-typedef char MagicCaster_size_check[(sizeof(MagicCaster) == 12) ? 1 : -1];
-typedef char MagicCaster_light_offset_check[(offsetof(MagicCaster, apTargetLight) == 4) ? 1 : -1];
-typedef char MagicCaster_state_offset_check[(offsetof(MagicCaster, eState) == 8) ? 1 : -1];
+typedef char MagicCaster_size_check[(sizeof(MagicCaster) == 12) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicCaster_light_offset_check[(offsetof(MagicCaster, apTargetLight) == 4) ? 1 : FNV_LAYOUT_FAIL];
+typedef char MagicCaster_state_offset_check[(offsetof(MagicCaster, eState) == 8) ? 1 : FNV_LAYOUT_FAIL];

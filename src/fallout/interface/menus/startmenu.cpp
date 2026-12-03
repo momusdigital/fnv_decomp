@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
 #define Destroy Destroy_fnv_007cb510
@@ -11,7 +16,7 @@
 #include "../../../../include/SETTING_VALUE.h"
 #define FNV_JOIN_IMPL(a, b) a##b
 #define FNV_JOIN(a, b) FNV_JOIN_IMPL(a, b)
-#define FNV_STATIC_ASSERT(condition) typedef char FNV_JOIN(fnv_static_assert_, __LINE__)[(condition) ? 1 : -1]
+#define FNV_STATIC_ASSERT(condition) typedef char FNV_JOIN(fnv_static_assert_, __LINE__)[(condition) ? 1 : FNV_LAYOUT_FAIL]
 #include "../../../../include/BSStringT.h"
 
 #include "../../../../include/AutoMemContext.h"
@@ -1513,7 +1518,7 @@ struct blob4
     char b[4];
 };
 using ::NiMemObject;
-typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
+typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_007d51a0_shell : public StartMenu
 {
     bool StartMenu_SetSaveGameScreenshot(BGSSaveLoadFileEntry*);

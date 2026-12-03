@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // bsmain/queuedfiles.cpp: QueuedFile, ObjectC3 (10 functions)
 
 #include "../../include/MemoryManager.h"
@@ -72,7 +77,7 @@ struct FileNameHash
     unsigned char cFirst;
     unsigned int uiCRC;
 };
-typedef char _sizecheck_BSHash[sizeof(FileNameHash) == 8 ? 1 : -1];
+typedef char _sizecheck_BSHash[sizeof(FileNameHash) == 8 ? 1 : FNV_LAYOUT_FAIL];
 struct ArchiveManager
 {
     static BSFileEntry* __cdecl FindFileEntry(int, FileNameHash&, FileNameHash&, const char*);

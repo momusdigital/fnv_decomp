@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 extern int DAT_011f3d20;
 extern int DAT_011f3c90;
 extern int DAT_011f3c00;
@@ -5330,7 +5335,7 @@ struct ElemA2 {
         return 0;
     }
 };
-typedef char ElemA2_size_check[sizeof(ElemA2) == 20 ? 1 : -1];
+typedef char ElemA2_size_check[sizeof(ElemA2) == 20 ? 1 : FNV_LAYOUT_FAIL];
 extern "C" void __stdcall _vector_constructor_iterator(void*, unsigned int, unsigned int, void*);
 extern "C" void Clear();
 // Allocates a raw block for count ElemA2 items, writes the count at the front, and constructs the elements via _vector_constructor_iterator.

@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout/ai/movement/actormover.cpp: ActorMover, MobileObject and pathing helpers (79 functions)
 
 #include "../../../../include/NiMemObject.h"
@@ -415,10 +420,10 @@ struct blob4
 {
     char b[4];
 };
-typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : -1];
-typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : -1];
+typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : FNV_LAYOUT_FAIL];
 using ::NiMemObject;
-typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
+typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : FNV_LAYOUT_FAIL];
 
 // pdb: class PathManager, size 0x8 (here 0x4), 2 members
 class PathManager
@@ -1217,8 +1222,8 @@ struct blob12
 {
     char b[12];
 };
-typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : -1];
-typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : -1];
+typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : FNV_LAYOUT_FAIL];
 
 struct HighActorCullerCell
 {

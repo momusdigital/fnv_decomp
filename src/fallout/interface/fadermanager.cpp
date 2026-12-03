@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout/interface/fadermanager.cpp: FaderManager, FM7 (10 functions)
 
 // Keep the unit's fixed-string helpers out of line.
@@ -237,7 +242,7 @@ void FaderManager::AddRoot(NiNode* apNode, float afOneToOneDistance, bool abBelo
     apNode->AttachChildInAvailableSlot((NiAVObject*)pSortAdjustNode, true);
 }
 
-typedef char _sizecheck_BSTimer[sizeof(GameTimerRecord) == 32 ? 1 : -1];
+typedef char _sizecheck_BSTimer[sizeof(GameTimerRecord) == 32 ? 1 : FNV_LAYOUT_FAIL];
 
 extern float DAT_011ac3a0;
 

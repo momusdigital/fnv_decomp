@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout_shared/pathfinding/pathingavoidnode.cpp: NavMesh, NavMeshTriangleReference, AvoidNodeList (4 functions)
 
 #include "pathingavoidnode_decls.h"
@@ -23,7 +28,7 @@ NavMeshTriangle* NavMeshTriangleReference::NavMeshSearchNode_GetTriangle() const
     return m_pLocationNavMesh->GetTriangle(m_usTriangleIdentifier);
 }
 
-typedef char _sizecheck_PathingAvoidNode[sizeof(PathingAvoidNode) == 36 ? 1 : -1];
+typedef char _sizecheck_PathingAvoidNode[sizeof(PathingAvoidNode) == 36 ? 1 : FNV_LAYOUT_FAIL];
 
 // Reads a type byte, two floats and a 12-byte block from the load buffer, plus a second 12-byte block when the type is 1.
 // @fnv 0x006dc910

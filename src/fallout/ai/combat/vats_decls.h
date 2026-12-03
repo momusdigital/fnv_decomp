@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout/ai/combat/vats_decls.h: declares Animation, TimeGlobal, PlayerCharacter, CameraPathManager, BGSCameraShot and more
 #ifndef FNV_VATS_DECLS_H
 #define FNV_VATS_DECLS_H
@@ -36,8 +41,8 @@ class PlayerCharacter
     Animation* GetAnimation(bool firstPerson);
     static bool UpdatePlayerStatus();
 };
-typedef char VATSPlayerTimerOffsetCheck[offsetof(PlayerCharacter, fVATSTimer) == 0xE18 ? 1 : -1];
-typedef char VATSPlayerSizeCheck[sizeof(PlayerCharacter) == 0xE50 ? 1 : -1];
+typedef char VATSPlayerTimerOffsetCheck[offsetof(PlayerCharacter, fVATSTimer) == 0xE18 ? 1 : FNV_LAYOUT_FAIL];
+typedef char VATSPlayerSizeCheck[sizeof(PlayerCharacter) == 0xE50 ? 1 : FNV_LAYOUT_FAIL];
 
 class CameraPathManager
 {

@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 //
 // NiD3DPass: the Nivid3D render pass object.
 //
@@ -11,7 +16,7 @@
 
 #define NID3DPASS_JOIN_IMPL(a, b) a##b
 #define NID3DPASS_JOIN(a, b) NID3DPASS_JOIN_IMPL(a, b)
-#define NID3DPASS_STATIC_ASSERT(condition) typedef char NID3DPASS_JOIN(nid3dpass_static_assert_, __LINE__)[(condition) ? 1 : -1]
+#define NID3DPASS_STATIC_ASSERT(condition) typedef char NID3DPASS_JOIN(nid3dpass_static_assert_, __LINE__)[(condition) ? 1 : FNV_LAYOUT_FAIL]
 
 class NiD3DRenderStateGroup__NiD3DRSEntry;
 

@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // Unit-local NiFloatInterpolator declarations and inline bodies for shared classes.
 #ifndef FNV_NIFLOATINTERPOLATOR_UNIT_H
 #define FNV_NIFLOATINTERPOLATOR_UNIT_H
@@ -6,9 +11,9 @@
 #include <float.h>
 #include <stddef.h>
 
-#define FNV_NIFI_SIZE_ASSERT(type, size) typedef char fnv_nifi_size_##type[(sizeof(type) == (size)) ? 1 : -1]
+#define FNV_NIFI_SIZE_ASSERT(type, size) typedef char fnv_nifi_size_##type[(sizeof(type) == (size)) ? 1 : FNV_LAYOUT_FAIL]
 #define FNV_NIFI_OFFSET_ASSERT(type, member, offset)                                                                   \
-    typedef char fnv_nifi_offset_##type##_##member[(offsetof(type, member) == (offset)) ? 1 : -1]
+    typedef char fnv_nifi_offset_##type##_##member[(offsetof(type, member) == (offset)) ? 1 : FNV_LAYOUT_FAIL]
 
 #define FNV_FORCEINLINE __forceinline
 

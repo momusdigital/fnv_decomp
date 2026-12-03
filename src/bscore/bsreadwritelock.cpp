@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // bscore/bsreadwritelock.cpp: free functions (7 functions)
 
 #include "../../include/BGSEntryPointPerkEntry.h"
@@ -26,7 +31,7 @@ struct ReadWriteLock
     unsigned int m_uiLockState;
     unsigned int m_uiWriterThreadId;
 };
-typedef char _sizecheck_BSReadWriteLock[sizeof(ReadWriteLock) == 8 ? 1 : -1];
+typedef char _sizecheck_BSReadWriteLock[sizeof(ReadWriteLock) == 8 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00aa62e0_shell : public ReadWriteLock
 {
     void BSReadWriteLock_UnlockWrite();

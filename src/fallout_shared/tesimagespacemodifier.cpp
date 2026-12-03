@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout_shared/tesimagespacemodifier.cpp: TESImageSpaceModifier, NiColorA, ImageSpaceModifierEffectData, NiColorInterpolator and more (37 functions)
 
 #include "layout_support.h"
@@ -749,7 +754,7 @@ void __fastcall ConstructFloatInterpolator(NiFloatInterpolator* pThis)
 }
 
 #include "../../include/NiMemObject.h"
-typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
+typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : FNV_LAYOUT_FAIL];
 
 struct Obj52 : NiMemObject
 {

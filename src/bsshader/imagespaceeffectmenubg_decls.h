@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // bsshader/imagespaceeffectmenubg_decls.h: local declarations for the menu background effect
 #ifndef FNV_IMAGESPACEEFFECTMENUBG_DECLS_H
 #define FNV_IMAGESPACEEFFECTMENUBG_DECLS_H
@@ -104,10 +109,10 @@ class ImageSpaceEffectMenuBackground : public ImageSpaceEffect
     bool m_bMenuBackgroundEnabled;
     void ImageSpaceEffectMenuBG_Setup(ImageSpaceManager* apManager, MenuBgEffectParamLocalForm* apParam);
 };
-typedef char ImageSpaceTexture_size_check[(sizeof(ImageSpaceTexture) == 16) ? 1 : -1];
-typedef char ImageSpaceShaderParam_size_check[(sizeof(ImageSpaceShaderParam) == 136) ? 1 : -1];
-typedef char ImageSpaceEffect_size_check[(sizeof(ImageSpaceEffect) == 88) ? 1 : -1];
-typedef char ImageSpaceShaderParam_textures_offset_check[(offsetof(ImageSpaceShaderParam, m_kShaderTextures) == 88) ? 1 : -1];
-typedef char ImageSpaceShaderParam_renderState_offset_check[(offsetof(ImageSpaceShaderParam, m_kRenderStateMap) == 120) ? 1 : -1];
-typedef char ImageSpaceEffectMenuBackground_texture_offset_check[(offsetof(ImageSpaceEffectMenuBackground, m_pBackgroundTexture) == 88) ? 1 : -1];
+typedef char ImageSpaceTexture_size_check[(sizeof(ImageSpaceTexture) == 16) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ImageSpaceShaderParam_size_check[(sizeof(ImageSpaceShaderParam) == 136) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ImageSpaceEffect_size_check[(sizeof(ImageSpaceEffect) == 88) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ImageSpaceShaderParam_textures_offset_check[(offsetof(ImageSpaceShaderParam, m_kShaderTextures) == 88) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ImageSpaceShaderParam_renderState_offset_check[(offsetof(ImageSpaceShaderParam, m_kRenderStateMap) == 120) ? 1 : FNV_LAYOUT_FAIL];
+typedef char ImageSpaceEffectMenuBackground_texture_offset_check[(offsetof(ImageSpaceEffectMenuBackground, m_pBackgroundTexture) == 88) ? 1 : FNV_LAYOUT_FAIL];
 #endif

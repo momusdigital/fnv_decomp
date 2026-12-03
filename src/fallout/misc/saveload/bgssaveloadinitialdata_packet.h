@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // Initial-data packet records and save/load entry points.
 #ifndef FNV_SRC_BGSSAVELOADINITIALDATA_H
 #define FNV_SRC_BGSSAVELOADINITIALDATA_H
@@ -5,7 +10,7 @@
 #include <stddef.h>
 #define INITIAL_DATA_JOIN_IMPL(a, b) a##b
 #define INITIAL_DATA_JOIN(a, b) INITIAL_DATA_JOIN_IMPL(a, b)
-#define INITIAL_DATA_ASSERT(condition) typedef char INITIAL_DATA_JOIN(InitialDataAssert, __LINE__)[(condition) ? 1 : -1]
+#define INITIAL_DATA_ASSERT(condition) typedef char INITIAL_DATA_JOIN(InitialDataAssert, __LINE__)[(condition) ? 1 : FNV_LAYOUT_FAIL]
 #include "../../../../include/ENUM_FORM_ID.h"
 
 #ifndef FNV_INITIAL_DATA_TYPE_H

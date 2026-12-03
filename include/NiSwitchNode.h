@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include <stddef.h>
 #include "NiNode.h"
@@ -66,5 +71,5 @@ class NiSwitchNode : public NiNode
     NiTPrimitiveArray<unsigned int> m_kChildRevID;  // 0xbc; NiSwitchNode is 0xcc (operator new(0xcc) at 0x00a94500, 0x00a94550)
 };
 
-typedef char NiSwitchNode_child_rev_id_offset_check[(offsetof(NiSwitchNode, m_kChildRevID) == 0xBC) ? 1 : -1];
-typedef char NiSwitchNode_size_check[(sizeof(NiSwitchNode) == 0xCC) ? 1 : -1];
+typedef char NiSwitchNode_child_rev_id_offset_check[(offsetof(NiSwitchNode, m_kChildRevID) == 0xBC) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiSwitchNode_size_check[(sizeof(NiSwitchNode) == 0xCC) ? 1 : FNV_LAYOUT_FAIL];

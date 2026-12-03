@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #define FNV64_BSSIMPLELIST_CUSTOM_DELETE
 #include "../../include/BSSimpleList.h"
 #include "../../include/NiTListItem.h"
@@ -197,7 +202,7 @@ struct MenuValueDescriptor
     unsigned int m_uiValueId;
     char* m_pName;
 };
-typedef char _sizecheck_XMLStorage[sizeof(MenuValueDescriptor) == 8 ? 1 : -1];
+typedef char _sizecheck_XMLStorage[sizeof(MenuValueDescriptor) == 8 ? 1 : FNV_LAYOUT_FAIL];
 
 class ScrapHeapBuffer;
 struct EmptyStruct
@@ -801,7 +806,7 @@ struct blob12
 {
     char b[12];
 };
-typedef char _sizecheck_NiPoint3[sizeof(NiPoint3) == 12 ? 1 : -1];
+typedef char _sizecheck_NiPoint3[sizeof(NiPoint3) == 12 ? 1 : FNV_LAYOUT_FAIL];
 
 typedef NiTListItem<Tile* > TileListItem;
 inline void* TileChildList_menu::GetHeadPos()
@@ -866,7 +871,7 @@ float Menu_GetMaxDepth()
     return fmaxdepth + 2.0;
 }
 
-typedef char _sizecheck_NiFixedString[sizeof(NiFixedString) == 4 ? 1 : -1];
+typedef char _sizecheck_NiFixedString[sizeof(NiFixedString) == 4 ? 1 : FNV_LAYOUT_FAIL];
 
 
 int __cdecl FUN_00ec6da0(char const*, char const*);

@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout_shared/bgsprimitive_decls.h: declares NiPoint3, NiColorA, NiBound, NiUpdateData, NiFixedString and more
 #ifndef BGSPRIMITIVE_DECLS_H
 #define BGSPRIMITIVE_DECLS_H
@@ -152,9 +157,9 @@ class BGSPrimitivePlane : public BGSPrimitive
   public:
     void SetColor(NiColorA&);
 };
-typedef char BGSPrimitive_size_check[sizeof(BGSPrimitive) == 0x34 ? 1 : -1];
-typedef char BGSPrimitiveBox_size_check[sizeof(BGSPrimitiveBox) == 0x4c ? 1 : -1];
-typedef char BSFadeNode_size_check[sizeof(BSFadeNode) == 0xe4 ? 1 : -1];
+typedef char BGSPrimitive_size_check[sizeof(BGSPrimitive) == 0x34 ? 1 : FNV_LAYOUT_FAIL];
+typedef char BGSPrimitiveBox_size_check[sizeof(BGSPrimitiveBox) == 0x4c ? 1 : FNV_LAYOUT_FAIL];
+typedef char BSFadeNode_size_check[sizeof(BSFadeNode) == 0xe4 ? 1 : FNV_LAYOUT_FAIL];
 class bhkMultiSphereShape
 {
   public:

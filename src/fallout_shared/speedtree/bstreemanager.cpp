@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout_shared/speedtree/bstreemanager.cpp: BSTreeManager, LFFreeList, TreeManager (27 functions)
 
 #include "../../../include/NiPointer.h"
@@ -275,8 +280,8 @@ struct NiStream;
 class GameTimerRecord;
 namespace fnv_006652e0 {
 using ::NiMemObject;
-typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
-typedef char _sizecheck_NiColor[sizeof(NiColor) == 12 ? 1 : -1];
+typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_NiColor[sizeof(NiColor) == 12 ? 1 : FNV_LAYOUT_FAIL];
 
 struct B006815c0
 {

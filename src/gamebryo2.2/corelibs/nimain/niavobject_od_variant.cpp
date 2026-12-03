@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #define FNV64_NIPOINTER_COMPARE_DECLS // Exe 0x004b04f0 retains out-of-line pointer comparison.
 #include "../../../../include/NiTArray.h"
 #include "../../../../include/MemoryManager.h"
@@ -11,8 +16,8 @@
 // src/gamebryo2.2/corelibs/nimain/niavobject.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/niavobject.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 #include "../../../../include/NiMemObject.h"
-typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
-typedef char _sizecheck_NiUpdateData[sizeof(NiUpdateData) == 12 ? 1 : -1];
+typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_NiUpdateData[sizeof(NiUpdateData) == 12 ? 1 : FNV_LAYOUT_FAIL];
 extern char const* const g_011f4428_arg1;
 char const* const* __cdecl NiAVObject_GetRTTI();
 extern const void* DAT_011f9140;

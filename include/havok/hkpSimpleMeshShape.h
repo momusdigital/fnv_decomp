@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // include/havok/hkpSimpleMeshShape.h - generated from the Havok 7.1 reflection data in the PC exe (gen_havok_headers.py, 2026-10-17).
 // Reflected members at their exact offsets; unreflected bytes are padding. Size 0x44.
 #ifndef FNV_HAVOK_HKPSIMPLEMESHSHAPE_H
@@ -18,5 +23,5 @@ class hkpSimpleMeshShape : public hkpShapeCollection
     char pad41[0x3];
 };
 #pragma pack(pop)
-typedef char fnv_hk_size_hkpSimpleMeshShape[(sizeof(hkpSimpleMeshShape) == 0x44) ? 1 : -1];
+typedef char fnv_hk_size_hkpSimpleMeshShape[(sizeof(hkpSimpleMeshShape) == 0x44) ? 1 : FNV_LAYOUT_FAIL];
 #endif

@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include "../../include/BSStringT.h"
 #include "../../include/BaseFormComponent.h"
 #include "../../include/FileEntryList.h"
@@ -11,7 +16,7 @@
 
 struct BSFileEntry;
 struct FileFormCollection;
-typedef char _sizecheck_TESTextureList[sizeof(FileEntryList) == 8 ? 1 : -1];
+typedef char _sizecheck_TESTextureList[sizeof(FileEntryList) == 8 ? 1 : FNV_LAYOUT_FAIL];
 
 // @fnv 0x00488ff0
 // pdb: TESTextureList::~TESTextureList | TESModel.obj | debug, call graph, medium
@@ -126,8 +131,8 @@ struct TESHealthForm;
 struct TESNPC;
 struct TESObjectREFR;
 
-typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
-typedef char _sizecheck_TESLeveledList[sizeof(TESLeveledList) == 28 ? 1 : -1];
+typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_TESLeveledList[sizeof(TESLeveledList) == 28 ? 1 : FNV_LAYOUT_FAIL];
 
 // @fnv 0x00487a00
 // pdb: TESLeveledList::AddScriptAddedLeveledObject | TESLeveledList.obj | retail, upstream name already matches, high

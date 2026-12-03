@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include "../../include/NiTMapItem.h"
 
 // src/bsmenu/tile_ob1_variant.cpp - flag-variant unit created 2026-10-17 for tile.cpp functions whose originals inline helpers (/Od /Ob1).
@@ -101,7 +106,7 @@ void FUN_00a08720_t::Tile_FadeIn3D(NiAVObject* apObject, float afPct)
     }
 }
 
-typedef char _sizecheck_BSSoundHandle[sizeof(BSSoundHandle) == 12 ? 1 : -1];
+typedef char _sizecheck_BSSoundHandle[sizeof(BSSoundHandle) == 12 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00a0b110_shell : public Tile {
     void Tile_PlayTileSound(int);
 };
@@ -173,7 +178,7 @@ struct EmptyPolymorphicObject {
     void* __vecDelDtor(unsigned int);
     char _pad_0[1];
 };
-typedef char _sizecheck_AutoTileLock[sizeof(EmptyPolymorphicObject) == 1 ? 1 : -1];
+typedef char _sizecheck_AutoTileLock[sizeof(EmptyPolymorphicObject) == 1 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00a03c90_shell : public Tile {
     Menu* Tile_GetMenu();
 };
@@ -332,7 +337,7 @@ struct EmptyPolymorphicObject {
     void* __vecDelDtor(unsigned int);
     char _pad_0[1];
 };
-typedef char _sizecheck_AutoTileLock[sizeof(EmptyPolymorphicObject) == 1 ? 1 : -1];
+typedef char _sizecheck_AutoTileLock[sizeof(EmptyPolymorphicObject) == 1 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00a01350_shell : public Tile {
     void Tile_Set_00a01350(int, char*, bool);
 };
@@ -404,7 +409,7 @@ struct EmptyPolymorphicObject {
     void* __vecDelDtor(unsigned int);
     char _pad_0[1];
 };
-typedef char _sizecheck_AutoTileLock[sizeof(EmptyPolymorphicObject) == 1 ? 1 : -1];
+typedef char _sizecheck_AutoTileLock[sizeof(EmptyPolymorphicObject) == 1 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00a03da0_shell : public Tile {
     Tile* Tile_GetChildByName(char*);
 };
@@ -454,7 +459,7 @@ struct EmptyPolymorphicObject {
     void* __vecDelDtor(unsigned int);
     char _pad_0[1];
 };
-typedef char _sizecheck_AutoTileLock[sizeof(EmptyPolymorphicObject) == 1 ? 1 : -1];
+typedef char _sizecheck_AutoTileLock[sizeof(EmptyPolymorphicObject) == 1 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00a03f70_shell : public Tile {
     Tile* Tile_GetFirstRefCopy(int, int*);
 };

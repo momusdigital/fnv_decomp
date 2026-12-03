@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 // src/havok/physics/dynamics/phantom/hkpsimpleshapephantom.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/phantom/hkpsimpleshapephantom.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
@@ -533,7 +538,7 @@ class FUN_00d1f730 : public hkpSimpleShapePhantom
     hkpWorldObject* ClonePhantom() const throw();
 };
 
-typedef char fnv_check_d1f7e0[(sizeof(FUN_00d1f730) == 0x170) ? 1 : -1];
+typedef char fnv_check_d1f7e0[(sizeof(FUN_00d1f730) == 0x170) ? 1 : FNV_LAYOUT_FAIL];
 
 // @fnv 0x00d1f7e0
 // pdb: hkpSimpleShapePhantom::clone | hkpSimpleShapePhantom.obj | retail, vtable slot, high

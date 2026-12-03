@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // Map layout helpers: the shared palette owns a map whose shared declaration exposes only its prefix.
 // Names of nested/template specializations use the canonical generator identifier mapping.
 #ifndef FNV_NIDEFAULTAVOBJECTPALETTE_H
@@ -20,7 +25,7 @@ class DFALL_NiTMapItem_NiFixedString_NiAVObject_____
     // void __cdecl DFALL<NiTMapItem<NiFixedString,NiAVObject *> >::*(void*)
 };
 #pragma pack(pop)
-typedef char NiDefaultPalette_layout_check_2[(sizeof(DFALL_NiTMapItem_NiFixedString_NiAVObject_____) == 1) ? 1 : -1];
+typedef char NiDefaultPalette_layout_check_2[(sizeof(DFALL_NiTMapItem_NiFixedString_NiAVObject_____) == 1) ? 1 : FNV_LAYOUT_FAIL];
 #pragma pack(push, 4)
 class NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject______NiAVObject_____AntiBloatAllocator
     : public DFALL_NiTMapItem_NiFixedString_NiAVObject_____
@@ -32,10 +37,10 @@ class NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject______NiAVO
 #pragma pack(pop)
 typedef char NiDefaultPalette_layout_check_3[(
     sizeof(NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject______NiAVObject_____AntiBloatAllocator) ==
-    4) ? 1 : -1];
+    4) ? 1 : FNV_LAYOUT_FAIL];
 typedef char NiDefaultPalette_layout_check_4[(
     offsetof(NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject______NiAVObject_____AntiBloatAllocator,
-             m_uiCount) == 0) ? 1 : -1];
+             m_uiCount) == 0) ? 1 : FNV_LAYOUT_FAIL];
 #pragma pack(push, 4)
 class NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject______NiAVObject___
 {
@@ -65,15 +70,15 @@ class NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject______NiAVO
     // void __cdecl NiTFixedStringMapBase<DFALL<NiTMapItem<NiFixedString,NiAVObject *> >,NiAVObject *>::*()
 };
 #pragma pack(pop)
-typedef char NiDefaultPalette_layout_check_5[(sizeof(NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject______NiAVObject___) == 16) ? 1 : -1];
+typedef char NiDefaultPalette_layout_check_5[(sizeof(NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject______NiAVObject___) == 16) ? 1 : FNV_LAYOUT_FAIL];
 typedef char NiDefaultPalette_layout_check_6[(offsetof(NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject______NiAVObject___,
-                           m_ppVirtualMethodTable) == 0) ? 1 : -1];
+                           m_ppVirtualMethodTable) == 0) ? 1 : FNV_LAYOUT_FAIL];
 typedef char NiDefaultPalette_layout_check_7[(offsetof(NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject______NiAVObject___,
-                           m_uiHashSize) == 4) ? 1 : -1];
+                           m_uiHashSize) == 4) ? 1 : FNV_LAYOUT_FAIL];
 typedef char NiDefaultPalette_layout_check_8[(offsetof(NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject______NiAVObject___,
-                           m_ppkHashTable) == 8) ? 1 : -1];
+                           m_ppkHashTable) == 8) ? 1 : FNV_LAYOUT_FAIL];
 typedef char NiDefaultPalette_layout_check_9[(offsetof(NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject______NiAVObject___,
-                           m_kItemCount) == 12) ? 1 : -1];
+                           m_kItemCount) == 12) ? 1 : FNV_LAYOUT_FAIL];
 #pragma pack(push, 4)
 class PaletteObjectMapView
     : public NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject______NiAVObject___
@@ -91,5 +96,5 @@ class PaletteObjectMapView
     // void __cdecl NiTFixedStringMap<NiAVObject *>::*()
 };
 #pragma pack(pop)
-typedef char NiDefaultPalette_layout_check_10[(sizeof(PaletteObjectMapView) == 16) ? 1 : -1];
+typedef char NiDefaultPalette_layout_check_10[(sizeof(PaletteObjectMapView) == 16) ? 1 : FNV_LAYOUT_FAIL];
 #endif

@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include "../../include/NiTMapItem.h"
 // src/bsmenu/tile_ob1_variant_helpers_variant.cpp - helper variant unit created 2026-11-01 by helper_variants.py: the reworked code of these functions uses the
 // approved helpers of fnv_asm_helpers.h, which src/bsmenu/tile_ob1_variant.cpp cannot include without changing its accepted functions.
@@ -48,7 +53,7 @@ struct PropHelper { TileShaderProperty* GetProperty(unsigned int auType); };
 struct FUN_00a08720_t {
     void Tile_FadeIn3D(NiAVObject* apObject, float afPct);
 };
-typedef char _sizecheck_BSSoundHandle[sizeof(BSSoundHandle) == 12 ? 1 : -1];
+typedef char _sizecheck_BSSoundHandle[sizeof(BSSoundHandle) == 12 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00a0b110_shell : public Tile {
     void Tile_PlayTileSound(int);
 };

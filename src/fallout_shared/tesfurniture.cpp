@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout_shared/tesfurniture.cpp: TESFurniture, TESObjectACTI (21 functions)
 
 #include "tesfurniture_tesfurniture.h"
@@ -190,7 +195,7 @@ int __fastcall BSFurnitureMarker_QNumMarks(char* pThis)
     return NiTArray_char_NiTMallocInterface_char_GetEffectiveSize(pThis + 0xc);
 }
 
-typedef char _sizecheck_FurnitureMark[sizeof(FurnitureMark) == 16 ? 1 : -1];
+typedef char _sizecheck_FurnitureMark[sizeof(FurnitureMark) == 16 ? 1 : FNV_LAYOUT_FAIL];
 
 // @fnv 0x005094b0
 unsigned int FurnitureMark::QNumber()

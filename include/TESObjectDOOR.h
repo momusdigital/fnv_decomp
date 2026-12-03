@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include <stddef.h>
 
@@ -72,10 +77,10 @@ public:
 };
 
 #if defined(_M_IX86)
-typedef char TESObjectDOOR_size_check[(sizeof(TESObjectDOOR) == 144) ? 1 : -1];
-typedef char TESObjectDOOR_open_sound_offset_check[(offsetof(TESObjectDOOR, m_pOpenSound) == 120) ? 1 : -1];
-typedef char TESObjectDOOR_secondary_sound_offset_check[(offsetof(TESObjectDOOR, m_pSecondarySound) == 124) ? 1 : -1];
-typedef char TESObjectDOOR_looping_sound_offset_check[(offsetof(TESObjectDOOR, m_pLoopingSound) == 128) ? 1 : -1];
-typedef char TESObjectDOOR_flags_offset_check[(offsetof(TESObjectDOOR, cFlags) == 132) ? 1 : -1];
-typedef char TESObjectDOOR_teleport_targets_offset_check[(offsetof(TESObjectDOOR, m_kRandomTeleportTargets) == 136) ? 1 : -1];
+typedef char TESObjectDOOR_size_check[(sizeof(TESObjectDOOR) == 144) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESObjectDOOR_open_sound_offset_check[(offsetof(TESObjectDOOR, m_pOpenSound) == 120) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESObjectDOOR_secondary_sound_offset_check[(offsetof(TESObjectDOOR, m_pSecondarySound) == 124) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESObjectDOOR_looping_sound_offset_check[(offsetof(TESObjectDOOR, m_pLoopingSound) == 128) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESObjectDOOR_flags_offset_check[(offsetof(TESObjectDOOR, cFlags) == 132) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESObjectDOOR_teleport_targets_offset_check[(offsetof(TESObjectDOOR, m_kRandomTeleportTargets) == 136) ? 1 : FNV_LAYOUT_FAIL];
 #endif

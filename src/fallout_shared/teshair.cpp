@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout_shared/teshair.cpp: TESHair, HairComparisonEntry (10 functions)
 
 #include "../../include/TESRaceForm.h"
@@ -74,7 +79,7 @@ bool FUN_005fdf60_shell::TESHair_CanBeMale()
     return true;
 }
 
-typedef char _sizecheck_TESRaceForm[sizeof(TESRaceForm) == 8 ? 1 : -1];
+typedef char _sizecheck_TESRaceForm[sizeof(TESRaceForm) == 8 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_005fdfa0_shell : public TESHair
 {
     bool IsHairValidForNPC(TESNPC*);

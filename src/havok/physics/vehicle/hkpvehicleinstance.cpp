@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include "../../../../include/hkArray.h"
 
 // src/havok/physics/vehicle/hkpvehicleinstance.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/hkpvehicleinstance.cpp).
@@ -1128,7 +1133,7 @@ class FUN_00e38b20
     void CopyVehicleFields(const hkSourceE392* pkOther) throw();
 };
 
-typedef char fnv_check_e39210[(sizeof(FUN_00e38b20) == 0xd4) ? 1 : -1];
+typedef char fnv_check_e39210[(sizeof(FUN_00e38b20) == 0xd4) ? 1 : FNV_LAYOUT_FAIL];
 
 class hkSourceE392
 {

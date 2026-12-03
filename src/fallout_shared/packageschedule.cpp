@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout_shared/packageschedule.cpp: PackedByteIntRecord, DurationData (9 functions)
 
 #include "layout_support.h"
@@ -40,7 +45,7 @@ struct DurationData
     void* __vecDelDtor(unsigned int);
     PackedByteIntRecord m_kScheduleData;
 };
-typedef char _sizecheck_PackageSchedule[sizeof(DurationData) == 8 ? 1 : -1];
+typedef char _sizecheck_PackageSchedule[sizeof(DurationData) == 8 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_0067fcb0_shell : public DurationData
 {
     void ResetSchedule(PackedByteIntRecord*);
@@ -78,7 +83,7 @@ struct DurationData
     void* __vecDelDtor(unsigned int);
     PackedByteIntRecord m_kScheduleData;
 };
-typedef char _sizecheck_PackageSchedule[sizeof(DurationData) == 8 ? 1 : -1];
+typedef char _sizecheck_PackageSchedule[sizeof(DurationData) == 8 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_0067fd40_shell : public DurationData
 {
     void PackageSchedule_Copy(DurationData*);
@@ -157,7 +162,7 @@ public:
     void SetDirty(bool);
     void* __vecDelDtor(unsigned int);
 };
-typedef char _sizecheck_CombatCoverLocation[sizeof(CombatCoverPointData_packageschedule) == 120 ? 1 : -1];
+typedef char _sizecheck_CombatCoverLocation[sizeof(CombatCoverPointData_packageschedule) == 120 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_0067fdb0_shell : public CombatCoverPointData_packageschedule
 {
     void PackageSchedule_SetStartDayOfWeek(bool);

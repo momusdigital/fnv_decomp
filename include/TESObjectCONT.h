@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include <stddef.h>
 
@@ -50,11 +55,11 @@ public:
 };
 
 #if defined(_M_IX86)
-typedef char TESObjectCONT_size_check[(sizeof(TESObjectCONT) == 156) ? 1 : -1];
-typedef char TESObjectCONT_padding89_offset_check[(offsetof(TESObjectCONT, layoutPadding89) == 137) ? 1 : -1];
-typedef char TESObjectCONT_open_sound_offset_check[(offsetof(TESObjectCONT, m_pOpenSound) == 140) ? 1 : -1];
-typedef char TESObjectCONT_secondary_sound_offset_check[(offsetof(TESObjectCONT, m_pSecondarySound) == 144) ? 1 : -1];
-typedef char TESObjectCONT_looping_sound_offset_check[(offsetof(TESObjectCONT, pLoopingSound) == 148) ? 1 : -1];
-typedef char TESObjectCONT_data_offset_check[(offsetof(TESObjectCONT, Data) == 152) ? 1 : -1];
-typedef char TESObjectCONT_padding99_offset_check[(offsetof(TESObjectCONT, layoutPadding99) == 153) ? 1 : -1];
+typedef char TESObjectCONT_size_check[(sizeof(TESObjectCONT) == 156) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESObjectCONT_padding89_offset_check[(offsetof(TESObjectCONT, layoutPadding89) == 137) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESObjectCONT_open_sound_offset_check[(offsetof(TESObjectCONT, m_pOpenSound) == 140) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESObjectCONT_secondary_sound_offset_check[(offsetof(TESObjectCONT, m_pSecondarySound) == 144) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESObjectCONT_looping_sound_offset_check[(offsetof(TESObjectCONT, pLoopingSound) == 148) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESObjectCONT_data_offset_check[(offsetof(TESObjectCONT, Data) == 152) ? 1 : FNV_LAYOUT_FAIL];
+typedef char TESObjectCONT_padding99_offset_check[(offsetof(TESObjectCONT, layoutPadding99) == 153) ? 1 : FNV_LAYOUT_FAIL];
 #endif

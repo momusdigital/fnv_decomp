@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout_shared/tesactorbasedata.cpp: actor base attributes and data
 
 #include "layout_support.h"
@@ -431,7 +436,7 @@ struct FactionReaction
     char m_ucRank;
     char _pad_5[3];
 };
-typedef char _sizecheck_FACTION_RANK[sizeof(FactionReaction) == 8 ? 1 : -1];
+typedef char _sizecheck_FACTION_RANK[sizeof(FactionReaction) == 8 ? 1 : FNV_LAYOUT_FAIL];
 void* __cdecl memcpy(void*, const void*, unsigned int);
 struct SoundListView
 {

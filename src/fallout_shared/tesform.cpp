@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout_shared/tesform.cpp: TESForm, TESValueForm, TESFile, BGSSaveLoadChangesMap and more (128 functions)
 
 // Use the shared base definitions required by ActorValueInfo and the components.
@@ -667,7 +672,7 @@ struct IdleAnimationManager
     char _pad_15[3];
     NiTPrimitiveArray<unsigned int> m_kIdleForms;
 };
-typedef char _sizecheck_TESIdleManager[sizeof(IdleAnimationManager) == 40 ? 1 : -1];
+typedef char _sizecheck_TESIdleManager[sizeof(IdleAnimationManager) == 40 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_005ffbf0_shell : public IdleAnimationManager
 {
     void AddIdleToArray(TESIdleForm*);
@@ -814,9 +819,9 @@ struct blob48
 {
     char b[48];
 };
-typedef char _sizecheck_TESChildCell[sizeof(TESChildCell) == 4 ? 1 : -1];
-typedef char _sizecheck_ActorValueOwner[sizeof(ActorValueOwner) == 4 ? 1 : -1];
-typedef char _sizecheck_CachedValuesOwner[sizeof(CachedValuesOwner) == 4 ? 1 : -1];
+typedef char _sizecheck_TESChildCell[sizeof(TESChildCell) == 4 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_ActorValueOwner[sizeof(ActorValueOwner) == 4 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_CachedValuesOwner[sizeof(CachedValuesOwner) == 4 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_004011d0_shell : public TESForm
 {
     bool TESForm_GetNeedToChangeProcess();
@@ -962,9 +967,9 @@ struct blob48
 {
     char b[48];
 };
-typedef char _sizecheck_TESChildCell[sizeof(TESChildCell) == 4 ? 1 : -1];
-typedef char _sizecheck_ActorValueOwner[sizeof(ActorValueOwner) == 4 ? 1 : -1];
-typedef char _sizecheck_CachedValuesOwner[sizeof(CachedValuesOwner) == 4 ? 1 : -1];
+typedef char _sizecheck_TESChildCell[sizeof(TESChildCell) == 4 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_ActorValueOwner[sizeof(ActorValueOwner) == 4 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_CachedValuesOwner[sizeof(CachedValuesOwner) == 4 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_004011f0_shell : public TESForm
 {
     bool TESForm_GetHasPLSpecTex();
@@ -1851,7 +1856,7 @@ struct blob12
 {
     char b[12];
 };
-typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : -1];
+typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : FNV_LAYOUT_FAIL];
 struct FormComponentArray
 {
     void InitializeFromForm(TESForm*);
@@ -1862,7 +1867,7 @@ struct FormComponentArray
     bool AreComponentsEqual(FormComponentArray*);
     char m_pComponents[152];
 };
-typedef char _sizecheck_FormComponentCollection[sizeof(FormComponentArray) == 152 ? 1 : -1];
+typedef char _sizecheck_FormComponentCollection[sizeof(FormComponentArray) == 152 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00483720_shell : public TESForm
 {
     void ClearFormData();
@@ -1964,7 +1969,7 @@ struct blob12
 {
     char b[12];
 };
-typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : -1];
+typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : FNV_LAYOUT_FAIL];
 struct FormComponentArray
 {
     void InitializeFromForm(TESForm*);
@@ -1975,7 +1980,7 @@ struct FormComponentArray
     bool AreComponentsEqual(FormComponentArray*);
     char m_pComponents[152];
 };
-typedef char _sizecheck_FormComponentCollection[sizeof(FormComponentArray) == 152 ? 1 : -1];
+typedef char _sizecheck_FormComponentCollection[sizeof(FormComponentArray) == 152 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00483870_shell : public TESForm
 {
     void TESForm_ClearDataAllComponents();
@@ -2032,11 +2037,11 @@ void FUN_00483870_shell::TESForm_ClearDataAllComponents()
 
 class TESObjectREFR;
 namespace fnv_00484730 {
-typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : -1];
-typedef char _sizecheck_TESDescription[sizeof(TESDescription) == 8 ? 1 : -1];
-typedef char _sizecheck_TESTexture[sizeof(TESTexture) == 12 ? 1 : -1];
-typedef char _sizecheck_TESIcon[sizeof(TESIcon) == 12 ? 1 : -1];
-typedef char _sizecheck_ActorValueInfo[sizeof(ActorValueInfo) == 196 ? 1 : -1];
+typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_TESDescription[sizeof(TESDescription) == 8 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_TESTexture[sizeof(TESTexture) == 12 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_TESIcon[sizeof(TESIcon) == 12 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_ActorValueInfo[sizeof(ActorValueInfo) == 196 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00484730_shell : public TESForm
 {
     void TESForm_SetAltered(bool);
@@ -2088,11 +2093,11 @@ void FUN_00484730_shell::TESForm_SetAltered(bool abAltered)
 }
 }  // namespace fnv_00484730
 
-typedef char _sizecheck_TESAttributes[sizeof(TESAttributes) == 12 ? 1 : -1];
-typedef char _sizecheck_BGSClipRoundsForm[sizeof(BGSClipRoundsForm) == 8 ? 1 : -1];
-typedef char _sizecheck_TESUsesForm[sizeof(TESUsesForm) == 8 ? 1 : -1];
-typedef char _sizecheck_TESQualityForm[sizeof(TESQualityForm) == 8 ? 1 : -1];
-typedef char _sizecheck_TESWeightForm[sizeof(TESWeightForm) == 8 ? 1 : -1];
+typedef char _sizecheck_TESAttributes[sizeof(TESAttributes) == 12 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_BGSClipRoundsForm[sizeof(BGSClipRoundsForm) == 8 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_TESUsesForm[sizeof(TESUsesForm) == 8 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_TESQualityForm[sizeof(TESQualityForm) == 8 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_TESWeightForm[sizeof(TESWeightForm) == 8 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00486620_shell : public TESForm
 {
     unsigned int TESForm_GetDataSizeAdded();

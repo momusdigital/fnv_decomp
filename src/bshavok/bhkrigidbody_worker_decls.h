@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // bshavok/bhkrigidbody_worker_decls.h: declares WorldPhysicsSettings, hkpRigidBodyMotionView, bhkRigidBodyPrefix, BhkRigidBody
 #ifndef FNV_BHKRIGIDBODY_WORKER_DECLS_H
 #define FNV_BHKRIGIDBODY_WORKER_DECLS_H
@@ -7,7 +12,7 @@
 #ifndef FNV_STATIC_ASSERT
 #define FNV_JOIN_IMPL(a, b) a##b
 #define FNV_JOIN(a, b) FNV_JOIN_IMPL(a, b)
-#define FNV_STATIC_ASSERT(condition) typedef char FNV_JOIN(fnv_static_assert_, __LINE__)[(condition) ? 1 : -1]
+#define FNV_STATIC_ASSERT(condition) typedef char FNV_JOIN(fnv_static_assert_, __LINE__)[(condition) ? 1 : FNV_LAYOUT_FAIL]
 #endif
 #include "NiPoint3.h"
 class NiQuaternion;

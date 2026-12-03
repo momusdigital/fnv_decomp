@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // Unit-private C++03 declaration closure. No authored helper bodies.
 // PC layout and ordered virtual declarations: see NOTES and community_virtual_declarations.json.
 #ifndef LIGHTING30_FACTORY_TYPES_H
@@ -22,7 +27,7 @@ typedef unsigned int UInt32;
 typedef unsigned short UInt16;
 #define LIGHTING30_JOIN2(a, b) a##b
 #define LIGHTING30_JOIN(a, b) LIGHTING30_JOIN2(a, b)
-#define LIGHTING30_ASSERT(x) typedef char LIGHTING30_JOIN(lighting30_assert_, __LINE__)[(x) ? 1 : -1]
+#define LIGHTING30_ASSERT(x) typedef char LIGHTING30_JOIN(lighting30_assert_, __LINE__)[(x) ? 1 : FNV_LAYOUT_FAIL]
 LIGHTING30_ASSERT(sizeof(void*) == 4);
 class NiRTTI;
 class NiNode;

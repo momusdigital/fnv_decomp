@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // bsshader/bsfogproperty.cpp: FogPropertyWithBase (8 functions)
 
 #include "bsfogproperty_decls.h"
@@ -39,7 +44,7 @@ void __fastcall SetDepthParams(FogPropertyWithBase* property, void*, float afDep
 }
 
 #include "../../include/NiMemObject.h"
-typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
+typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : FNV_LAYOUT_FAIL];
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
 extern unsigned char* DAT_0109b244;

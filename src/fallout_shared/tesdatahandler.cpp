@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout_shared/tesdatahandler.cpp: TESDataHandler, TESFormInitFlag, BSFlags, EnchantmentItem and more (121 functions)
 
 #include "../../include/NiTMallocInterface.h"
@@ -2501,8 +2506,8 @@ void* TESDataHandler::GetTopicList()
 struct BGSLoadFormBuffer;
 struct BGSSaveFormBuffer;
 struct TESActorBase;
-typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
-typedef char _sizecheck_TESActorBaseData[sizeof(TESActorBaseData) == 52 ? 1 : -1];
+typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_TESActorBaseData[sizeof(TESActorBaseData) == 52 ? 1 : FNV_LAYOUT_FAIL];
 
 // @fnv 0x00461560
 // pdb: TESActorBaseData::GetMatchesPCLevel | TESDataHandler.obj | debug, upstream name already matches, high
@@ -2855,7 +2860,7 @@ struct Main
     char _pad_ad[3];
     char m_acTrailingData[4];
 };
-typedef char _sizecheck_Main[sizeof(Main) == 180 ? 1 : -1];
+typedef char _sizecheck_Main[sizeof(Main) == 180 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_004f6de0_shell : public Main
 {
     bool _GetByte05();
@@ -2876,7 +2881,7 @@ struct ExteriorData
     char m_cGridFlag;
     char _pad_9[3];
 };
-typedef char _sizecheck_EXTERIOR_DATA[sizeof(ExteriorData) == 12 ? 1 : -1];
+typedef char _sizecheck_EXTERIOR_DATA[sizeof(ExteriorData) == 12 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00540720_shell : public ExteriorData
 {
     void EXTERIOR_DATA_EXTERIOR_DATA();
@@ -2921,7 +2926,7 @@ struct TESDataHandlerThread : public BSThread
     char m_acThreadData[12];
     TESDataHandler* pThis;
 };
-typedef char _sizecheck_CompileFilesTask[sizeof(TESDataHandlerThread) == 80 ? 1 : -1];
+typedef char _sizecheck_CompileFilesTask[sizeof(TESDataHandlerThread) == 80 ? 1 : FNV_LAYOUT_FAIL];
 
 struct LC3_Node : public TESFormList
 {

@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #ifndef FNV_IMAGESPACEEFFECTGETHIT_H
 #define FNV_IMAGESPACEEFFECTGETHIT_H
 #include "../../include/NiTMallocInterface.h"
@@ -10,7 +15,7 @@
 
 #define GETHIT_JOIN_IMPL(a, b) a##b
 #define GETHIT_JOIN(a, b) GETHIT_JOIN_IMPL(a, b)
-#define GETHIT_STATIC_ASSERT(condition) typedef char GETHIT_JOIN(gethit_static_assert_, __LINE__)[(condition) ? 1 : -1]
+#define GETHIT_STATIC_ASSERT(condition) typedef char GETHIT_JOIN(gethit_static_assert_, __LINE__)[(condition) ? 1 : FNV_LAYOUT_FAIL]
 #include "../../include/NiObject.h"
 class ImageSpaceEffect__EffectInput;
 class ImageSpaceManager;

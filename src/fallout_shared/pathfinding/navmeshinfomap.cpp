@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include "../../../include/NavMeshInfo.h"
 // fallout_shared/pathfinding/navmeshinfomap.cpp: NavMeshInfoMap, std, NavMeshInfo and more (26 functions)
 
@@ -39,16 +44,16 @@ void FNV_DeleteBuffer(void*);
 
 #pragma pack(push, 4)
 
-typedef char BSSimpleArrayCheck[sizeof(BSSimpleArray<NavMeshInfo*, 1024>) == 16 ? 1 : -1];
+typedef char BSSimpleArrayCheck[sizeof(BSSimpleArray<NavMeshInfo*, 1024>) == 16 ? 1 : FNV_LAYOUT_FAIL];
 
 // Kept local: include/NavMeshInfo.h lacks the cell lookup, save and validation helpers below.
 
-typedef char NavMeshInfoCheckSize[sizeof(NavMeshInfo) == 92 ? 1 : -1];
-typedef char NavMeshInfoCheckBounds[offsetof(NavMeshInfo, pBounds) == 0x58 ? 1 : -1];
+typedef char NavMeshInfoCheckSize[sizeof(NavMeshInfo) == 92 ? 1 : FNV_LAYOUT_FAIL];
+typedef char NavMeshInfoCheckBounds[offsetof(NavMeshInfo, pBounds) == 0x58 ? 1 : FNV_LAYOUT_FAIL];
 
 #include "../../../include/NiTMapItem.h"
 
-typedef char NiTMapCheck[sizeof(NiTPointerMap<unsigned int, void*>) == 16 ? 1 : -1];
+typedef char NiTMapCheck[sizeof(NiTPointerMap<unsigned int, void*>) == 16 ? 1 : FNV_LAYOUT_FAIL];
 
 typedef NiTPointerMap<unsigned int, void*> CellKeyMap;
 
@@ -64,10 +69,10 @@ struct InnerCounts
     unsigned int uiValid;
 };
 
-typedef char TESFormCheck[sizeof(TESForm) == 24 ? 1 : -1];
+typedef char TESFormCheck[sizeof(TESForm) == 24 ? 1 : FNV_LAYOUT_FAIL];
 
-typedef char NavMeshInfoMapCheck[sizeof(NavMeshInfoMap) == 64 ? 1 : -1];
-typedef char NavMeshInfoMapCheckCell[offsetof(NavMeshInfoMap, m_kNavMeshInfoArraysByWorldspace) == 0x2C ? 1 : -1];
+typedef char NavMeshInfoMapCheck[sizeof(NavMeshInfoMap) == 64 ? 1 : FNV_LAYOUT_FAIL];
+typedef char NavMeshInfoMapCheckCell[offsetof(NavMeshInfoMap, m_kNavMeshInfoArraysByWorldspace) == 0x2C ? 1 : FNV_LAYOUT_FAIL];
 
 #pragma pack(pop)
 

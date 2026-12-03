@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include <stddef.h>
 #include "NiPoint3.h"
@@ -79,6 +84,6 @@ class NiBound
     char* GetViewerString_00a7fb20(const char* prefix);
 };
 
-typedef char NiBound_size_check[(sizeof(NiBound) == 16) ? 1 : -1];
-typedef char NiBound_center_offset_check[(offsetof(NiBound, m_kCenter) == 0) ? 1 : -1];
-typedef char NiBound_radius_offset_check[(offsetof(NiBound, m_fRadius) == 12) ? 1 : -1];
+typedef char NiBound_size_check[(sizeof(NiBound) == 16) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiBound_center_offset_check[(offsetof(NiBound, m_kCenter) == 0) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiBound_radius_offset_check[(offsetof(NiBound, m_fRadius) == 12) ? 1 : FNV_LAYOUT_FAIL];

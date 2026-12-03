@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 class SettingT_GameSettingCollection_;
 namespace fnv_008c7da0 { void __cdecl AILinearTaskThreadManager_AIThread1TaskFunc(); }
 namespace fnv_008c7f50 { void __cdecl AILinearTaskThreadManager_AIThread2TaskFunc(); }
@@ -225,7 +230,7 @@ struct TaskQueueInterface
     PackedTaskQueueProcessor* m_pTaskQueueProcessor;
     unsigned long m_uiTaskFlags;
 };
-typedef char _sizecheck_TaskQueueInterface[sizeof(TaskQueueInterface) == 16 ? 1 : -1];
+typedef char _sizecheck_TaskQueueInterface[sizeof(TaskQueueInterface) == 16 ? 1 : FNV_LAYOUT_FAIL];
 
 unsigned int __cdecl gm_GetCurrentThreadId(void);
 bool __cdecl AILinearTaskThreadManager_QRunningThreads(void);

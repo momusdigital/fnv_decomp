@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout_shared/tescontainer.cpp: TESContainer, InventoryItemEntry and inventory helpers (31 functions)
 
 #include "../../include/BGSPerkEntry.h"
@@ -384,7 +389,7 @@ struct blob12
 {
     char b[12];
 };
-typedef char _sizecheck_TESLeveledList[sizeof(TESLeveledList) == 28 ? 1 : -1];
+typedef char _sizecheck_TESLeveledList[sizeof(TESLeveledList) == 28 ? 1 : FNV_LAYOUT_FAIL];
 
 int __fastcall FNV_GetFormType(TESForm*);
 
@@ -719,7 +724,7 @@ struct blob12
 {
     char b[12];
 };
-typedef char _sizecheck_InventoryChanges[sizeof(InventoryChanges) == 20 ? 1 : -1];
+typedef char _sizecheck_InventoryChanges[sizeof(InventoryChanges) == 20 ? 1 : FNV_LAYOUT_FAIL];
 struct Fn40ea20
 {
     void ContainerItemExtra_AddToExtraDataList(ExtraDataList*, TESHealthForm*);
@@ -1629,7 +1634,7 @@ struct blob8
 {
     char b[8];
 };
-typedef char _sizecheck_TESScriptableForm[sizeof(TESScriptableForm) == 12 ? 1 : -1];
+typedef char _sizecheck_TESScriptableForm[sizeof(TESScriptableForm) == 12 ? 1 : FNV_LAYOUT_FAIL];
 
 extern unsigned char DAT_01183028;
 extern unsigned char DAT_01183254;

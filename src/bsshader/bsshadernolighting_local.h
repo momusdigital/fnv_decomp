@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // Local unit header for bsshader/bsshadernolighting.cpp.
 #ifndef FNV_BSSHADERNOLIGHTING_LOCAL_H
 #define FNV_BSSHADERNOLIGHTING_LOCAL_H
@@ -16,7 +21,7 @@ template <> inline NiPointer<NiD3DPass>::~NiPointer();
 
 #define FNV_NOLIGHTING_ASSERT_JOIN_(a, b) a##b
 #define FNV_NOLIGHTING_ASSERT_JOIN(a, b) FNV_NOLIGHTING_ASSERT_JOIN_(a, b)
-#define FNV_NOLIGHTING_ASSERT(condition) typedef char FNV_NOLIGHTING_ASSERT_JOIN(nolighting_assert_, __LINE__)[(condition) ? 1 : -1]
+#define FNV_NOLIGHTING_ASSERT(condition) typedef char FNV_NOLIGHTING_ASSERT_JOIN(nolighting_assert_, __LINE__)[(condition) ? 1 : FNV_LAYOUT_FAIL]
 
 #include "../../include/BSShader.h"
 #include "../../include/BSShaderNoLightingProperty.h"

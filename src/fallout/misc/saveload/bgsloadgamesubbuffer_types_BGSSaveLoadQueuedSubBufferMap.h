@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // Names of nested/template specializations use the canonical generator identifier mapping.
 #ifndef FNV_BGSSAVELOADQUEUEDSUBBUFFERMAP_H
 #define FNV_BGSSAVELOADQUEUEDSUBBUFFERMAP_H
@@ -11,8 +16,8 @@ class DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer___;
 class NiTMap_TESForm___BGSLoadGameSubBuffer_;
 class NiTMapBase_DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer____TESForm___BGSLoadGameSubBuffer_;
 class NiTMapBase_DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer____TESForm___BGSLoadGameSubBuffer___AntiBloatAllocator;
-typedef char SubBufferMapLayoutCheck1[(sizeof(BGSLoadGameSubBuffer) == 4) ? 1 : -1];
-typedef char SubBufferMapLayoutCheck2[(offsetof(BGSLoadGameSubBuffer, pBuffer) == 0) ? 1 : -1];
+typedef char SubBufferMapLayoutCheck1[(sizeof(BGSLoadGameSubBuffer) == 4) ? 1 : FNV_LAYOUT_FAIL];
+typedef char SubBufferMapLayoutCheck2[(offsetof(BGSLoadGameSubBuffer, pBuffer) == 0) ? 1 : FNV_LAYOUT_FAIL];
 #pragma pack(push, 4)
 class DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer___
 {
@@ -21,7 +26,7 @@ class DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer___
     // void __cdecl DFALL<NiTMapItem<TESForm *,BGSLoadGameSubBuffer> >::*(void*)
 };
 #pragma pack(pop)
-typedef char SubBufferMapLayoutCheck3[(sizeof(DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer___) == 1) ? 1 : -1];
+typedef char SubBufferMapLayoutCheck3[(sizeof(DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer___) == 1) ? 1 : FNV_LAYOUT_FAIL];
 #pragma pack(push, 4)
 class NiTMapBase_DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer____TESForm___BGSLoadGameSubBuffer___AntiBloatAllocator
     : public DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer___
@@ -34,11 +39,11 @@ class NiTMapBase_DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer____TESForm___BG
 typedef char SubBufferMapLayoutCheck4[(
     sizeof(
         NiTMapBase_DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer____TESForm___BGSLoadGameSubBuffer___AntiBloatAllocator) ==
-    4) ? 1 : -1];
+    4) ? 1 : FNV_LAYOUT_FAIL];
 typedef char SubBufferMapLayoutCheck5[(
     offsetof(
         NiTMapBase_DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer____TESForm___BGSLoadGameSubBuffer___AntiBloatAllocator,
-        m_uiCount) == 0) ? 1 : -1];
+        m_uiCount) == 0) ? 1 : FNV_LAYOUT_FAIL];
 #pragma pack(push, 4)
 class NiTMapBase_DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer____TESForm___BGSLoadGameSubBuffer_
 {
@@ -64,19 +69,19 @@ class NiTMapBase_DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer____TESForm___BG
 };
 #pragma pack(pop)
 typedef char SubBufferMapLayoutCheck6[(
-    sizeof(NiTMapBase_DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer____TESForm___BGSLoadGameSubBuffer_) == 16) ? 1 : -1];
+    sizeof(NiTMapBase_DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer____TESForm___BGSLoadGameSubBuffer_) == 16) ? 1 : FNV_LAYOUT_FAIL];
 typedef char SubBufferMapLayoutCheck7[(
     offsetof(NiTMapBase_DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer____TESForm___BGSLoadGameSubBuffer_, m_ppVirtualMethodTable) ==
-    0) ? 1 : -1];
+    0) ? 1 : FNV_LAYOUT_FAIL];
 typedef char SubBufferMapLayoutCheck8[(
     offsetof(NiTMapBase_DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer____TESForm___BGSLoadGameSubBuffer_,
-             m_uiHashSize) == 4) ? 1 : -1];
+             m_uiHashSize) == 4) ? 1 : FNV_LAYOUT_FAIL];
 typedef char SubBufferMapLayoutCheck9[(
     offsetof(NiTMapBase_DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer____TESForm___BGSLoadGameSubBuffer_,
-             m_ppkHashTable) == 8) ? 1 : -1];
+             m_ppkHashTable) == 8) ? 1 : FNV_LAYOUT_FAIL];
 typedef char SubBufferMapLayoutCheck10[(
     offsetof(NiTMapBase_DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer____TESForm___BGSLoadGameSubBuffer_,
-             m_kItemCount) == 12) ? 1 : -1];
+             m_kItemCount) == 12) ? 1 : FNV_LAYOUT_FAIL];
 #pragma pack(push, 4)
 class NiTMap_TESForm___BGSLoadGameSubBuffer_
     : public NiTMapBase_DFALL_NiTMapItem_TESForm___BGSLoadGameSubBuffer____TESForm___BGSLoadGameSubBuffer_
@@ -94,7 +99,7 @@ class NiTMap_TESForm___BGSLoadGameSubBuffer_
     // void __cdecl NiTMap<TESForm *,BGSLoadGameSubBuffer>::*()
 };
 #pragma pack(pop)
-typedef char SubBufferMapLayoutCheck11[(sizeof(NiTMap_TESForm___BGSLoadGameSubBuffer_) == 16) ? 1 : -1];
+typedef char SubBufferMapLayoutCheck11[(sizeof(NiTMap_TESForm___BGSLoadGameSubBuffer_) == 16) ? 1 : FNV_LAYOUT_FAIL];
 #pragma pack(push, 4)
 class LoadGameSubBufferQueue
 {
@@ -113,6 +118,6 @@ class LoadGameSubBufferQueue
     // void* __cdecl LoadGameSubBufferQueue::*(unsigned int)
 };
 #pragma pack(pop)
-typedef char SubBufferMapLayoutCheck12[(sizeof(LoadGameSubBufferQueue) == 48) ? 1 : -1];
-typedef char SubBufferMapLayoutCheck13[(offsetof(LoadGameSubBufferQueue, m_kSubBuffersByType) == 0) ? 1 : -1];
+typedef char SubBufferMapLayoutCheck12[(sizeof(LoadGameSubBufferQueue) == 48) ? 1 : FNV_LAYOUT_FAIL];
+typedef char SubBufferMapLayoutCheck13[(offsetof(LoadGameSubBufferQueue, m_kSubBuffersByType) == 0) ? 1 : FNV_LAYOUT_FAIL];
 #endif

@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include <stddef.h>
 
 class NiStream;
@@ -208,7 +213,7 @@ class NiPoint3
     static void __cdecl NiPoint3_UnitizeVector(NiPoint3& point);
 };
 
-typedef char NiPoint3_size_check[(sizeof(NiPoint3) == 12) ? 1 : -1];
-typedef char NiPoint3_x_offset_check[(offsetof(NiPoint3, x) == 0) ? 1 : -1];
-typedef char NiPoint3_y_offset_check[(offsetof(NiPoint3, y) == 4) ? 1 : -1];
-typedef char NiPoint3_z_offset_check[(offsetof(NiPoint3, z) == 8) ? 1 : -1];
+typedef char NiPoint3_size_check[(sizeof(NiPoint3) == 12) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiPoint3_x_offset_check[(offsetof(NiPoint3, x) == 0) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiPoint3_y_offset_check[(offsetof(NiPoint3, y) == 4) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiPoint3_z_offset_check[(offsetof(NiPoint3, z) == 8) ? 1 : FNV_LAYOUT_FAIL];

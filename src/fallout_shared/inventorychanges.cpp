@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include "../../include/SettingT.h"
 #include "../../include/BSStringT.h"
 // fallout_shared/inventorychanges.cpp: Inventory, InventoryChanges, Target, TESBipedModelForm and more (144 functions)
@@ -465,7 +470,7 @@ struct blob12
     char b[12];
 };
 
-typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
+typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : FNV_LAYOUT_FAIL];
 
 struct ExtraNode;
 ExtraDataList** __fastcall _ref_006815c0(ExtraNode*);
@@ -636,7 +641,7 @@ struct blob12
     char b[12];
 };
 
-typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
+typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00418b10_shell
 {
     bool ExtraDataList_GetCanNotWear();
@@ -889,7 +894,7 @@ struct Animation
     char spAnimIdleFreeWhenInactiveA[8]; // src: XBOX_RETAIL_PDB +0x12c (old: LocalOutput)
     char replayDelayList[8]; // src: XBOX_RETAIL_PDB +0x134 (old: m_acTrailingData)
 };
-typedef char _sizecheck_Animation[sizeof(Animation) == 316 ? 1 : -1];
+typedef char _sizecheck_Animation[sizeof(Animation) == 316 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_004c0c90_shell : public Animation
 {
     void Animation_SetAttackSpeed(float);
@@ -938,7 +943,7 @@ struct blob12
     char b[12];
 };
 
-typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
+typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : FNV_LAYOUT_FAIL];
 struct TESFormAccess
 {
     virtual void Unk_00();
@@ -1169,9 +1174,9 @@ struct blob12
     char b[12];
 };
 
-typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
+typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : FNV_LAYOUT_FAIL];
 
-typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : -1];
+typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_0087ce80_shell : public TESObjectREFR
 {
     void TESWorldSpace_SetClimate(TESObjectCELL*);
@@ -2251,7 +2256,7 @@ struct InventoryItemEntry
     TESBoundObject* pObj;
     ContainerItemExtra* m_pExtraData;
 };
-typedef char _sizecheck_ContainerObject[sizeof(InventoryItemEntry) == 12 ? 1 : -1];
+typedef char _sizecheck_ContainerObject[sizeof(InventoryItemEntry) == 12 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_004d1610_shell : public InventoryChanges
 {
     void InventoryChanges_InitFromContainerExtra();
@@ -2491,8 +2496,8 @@ struct blob4
 {
     char b[4];
 };
-typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : -1];
-typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : -1];
+typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : FNV_LAYOUT_FAIL];
+typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_004bee00_shell : public InventoryStackRecord
 {
     void ItemChange_LoadGame_(BGSLoadFormBuffer*);

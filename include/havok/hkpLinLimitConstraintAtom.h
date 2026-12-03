@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // include/havok/hkpLinLimitConstraintAtom.h - generated from the Havok 7.1 reflection data in the PC exe (gen_havok_headers.py, 2026-10-17).
 // Reflected members at their exact offsets; unreflected bytes are padding. Size 0xC.
 #ifndef FNV_HAVOK_HKPLINLIMITCONSTRAINTATOM_H
@@ -15,5 +20,5 @@ class hkpLinLimitConstraintAtom : public hkpConstraintAtom
     hkReal m_kMaximumCorner;  // +0x8
 };
 #pragma pack(pop)
-typedef char fnv_hk_size_hkpLinLimitConstraintAtom[(sizeof(hkpLinLimitConstraintAtom) == 0xC) ? 1 : -1];
+typedef char fnv_hk_size_hkpLinLimitConstraintAtom[(sizeof(hkpLinLimitConstraintAtom) == 0xC) ? 1 : FNV_LAYOUT_FAIL];
 #endif

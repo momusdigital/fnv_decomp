@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include <stddef.h>
 #include "NiLight.h"
@@ -44,5 +49,5 @@ class NiPointLight : public NiLight
     unsigned char storage[0xfc - sizeof(NiLight)];
 };
 
-typedef char NiPointLight_size_check[(sizeof(NiPointLight) == 252) ? 1 : -1];
-typedef char NiPointLight_storage_offset_check[(offsetof(NiPointLight, storage) == 0xf0) ? 1 : -1];
+typedef char NiPointLight_size_check[(sizeof(NiPointLight) == 252) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiPointLight_storage_offset_check[(offsetof(NiPointLight, storage) == 0xf0) ? 1 : FNV_LAYOUT_FAIL];

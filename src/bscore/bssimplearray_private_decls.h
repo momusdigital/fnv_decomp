@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include "../../include/NiRect.h"
 #include "../../include/BSSimpleArray.h"
 // bscore/bssimplearray_private_decls.h: declares BSSimpleArrayPacketEffect, BSSimpleArrayPacketDebug, PacketNodeRecord, PathingGraphNode and more
@@ -51,7 +56,7 @@ class BSSimpleArrayPacketReserve
 #include <stddef.h>
 #define FNV_BSSA_JOIN_I(a, b) a##b
 #define FNV_BSSA_JOIN(a, b) FNV_BSSA_JOIN_I(a, b)
-#define FNV_BSSA_ASSERT(x) typedef char FNV_BSSA_JOIN(bssimplearray_assert_, __LINE__)[(x) ? 1 : -1]
+#define FNV_BSSA_ASSERT(x) typedef char FNV_BSSA_JOIN(bssimplearray_assert_, __LINE__)[(x) ? 1 : FNV_LAYOUT_FAIL]
 namespace Tile {
 class Value;
 }

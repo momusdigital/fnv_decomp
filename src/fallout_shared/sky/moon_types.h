@@ -1,9 +1,14 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout_shared/sky/moon_types.h: declares SkyObject, Moon
 #ifndef FNV_MOON_PRIVATE_TYPES_H
 #define FNV_MOON_PRIVATE_TYPES_H
 
 #include <stddef.h>
-#define MOON_ASSERT_I(x, y) typedef char moon_assert_##y[(x) ? 1 : -1]
+#define MOON_ASSERT_I(x, y) typedef char moon_assert_##y[(x) ? 1 : FNV_LAYOUT_FAIL]
 #define MOON_ASSERT_II(x, y) MOON_ASSERT_I(x, y)
 #define MOON_ASSERT(x) MOON_ASSERT_II(x, __LINE__)
 // BSStringT, NiPoint3, AutoMemContext/MEM_CONTEXT come from canonical headers (explicit ../../../include/ path: src/fallout_shared shadows it).

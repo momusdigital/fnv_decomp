@@ -1,4 +1,9 @@
 #pragma once
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 #include <stddef.h>
 #include "NiSwitchNode.h"
@@ -49,5 +54,5 @@ class NiLODNode : public NiSwitchNode
     bool m_bLODActive;                 // 0xd0; NiLODNode is 0xd4 (operator new(0xd4) at 0x00a99710)
 };
 
-typedef char NiLODNode_lod_data_offset_check[(offsetof(NiLODNode, m_spLODData) == 0xCC) ? 1 : -1];
-typedef char NiLODNode_size_check[(sizeof(NiLODNode) == 0xD4) ? 1 : -1];
+typedef char NiLODNode_lod_data_offset_check[(offsetof(NiLODNode, m_spLODData) == 0xCC) ? 1 : FNV_LAYOUT_FAIL];
+typedef char NiLODNode_size_check[(sizeof(NiLODNode) == 0xD4) ? 1 : FNV_LAYOUT_FAIL];

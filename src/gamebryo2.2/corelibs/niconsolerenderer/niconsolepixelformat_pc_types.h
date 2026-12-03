@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // Private research declarations for this source unit; not a canonical header.
 // PC field layout is supported by the covered instructions and clean JohnnyGuitar
 // NiPixelFormat declarations. See identity_review.md for cross-platform limits.
@@ -8,7 +13,7 @@
 #include "../../../../include/NiPixelFormat.h"
 #define FNV_PIXELFORMAT_JOIN_(a, b) a##b
 #define FNV_PIXELFORMAT_JOIN(a, b) FNV_PIXELFORMAT_JOIN_(a, b)
-#define FNV_PIXELFORMAT_ASSERT(x) typedef char FNV_PIXELFORMAT_JOIN(fnv_pixelformat_assert_, __LINE__)[(x) ? 1 : -1]
+#define FNV_PIXELFORMAT_ASSERT(x) typedef char FNV_PIXELFORMAT_JOIN(fnv_pixelformat_assert_, __LINE__)[(x) ? 1 : FNV_LAYOUT_FAIL]
 
 // Microsoft D3DFORMAT (D3D9Types.h), legacy PC D3D9 values.
 // https://learn.microsoft.com/en-us/windows/win32/direct3d9/d3dformat

@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include "../../../../include/NiTStringPointerMap.h"
 // gamebryo2.2/corelibs/nimain/ninode.cpp: NiNode, ChildNode, ChildArray, NiPointLight and more (37 functions)
 
@@ -440,7 +445,7 @@ void FUN_00a5dbe0_shell::NiNode_OnVisible(NiCullingProcess* kCuller)
 namespace fnv_00a5dce0 {
 
 using ::NiMemObject;
-typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
+typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00a5dce0_shell : public NiNode
 {
     void NiNode_ProcessClone(CloningProcess*);

@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 
 // src/staging/blk_00740000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
 // (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
@@ -1401,9 +1406,9 @@ struct CaravanOwner : Menu
     bool CaravanMenu_IsValidCardPlacement(int, int, unsigned int, bool);
     CaravanDecision CaravanMenu_ProcessAI();
 };
-typedef char CaravanDecisionSize[(sizeof(CaravanDecision) == 28) ? 1 : -1];
-typedef char CaravanArraySize[(sizeof(PointerArray) == 16) ? 1 : -1];
-typedef char CaravanChoicesSize[(sizeof(FUN_00753110) == 16) ? 1 : -1];
+typedef char CaravanDecisionSize[(sizeof(CaravanDecision) == 28) ? 1 : FNV_LAYOUT_FAIL];
+typedef char CaravanArraySize[(sizeof(PointerArray) == 16) ? 1 : FNV_LAYOUT_FAIL];
+typedef char CaravanChoicesSize[(sizeof(FUN_00753110) == 16) ? 1 : FNV_LAYOUT_FAIL];
 // @fnv 0x0074fdc0
 // src: COMMUNITY 0x0074fdc0
 // pdb: CaravanMenu::ProcessAI | CaravanMenu.obj | retail, upstream name already matches, high

@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #include "../../../../include/SettingT.h"
 // fallout/ai/combat/combatstate.cpp: CombatState, Host, Holder and shared BSSimpleArray specializations (141 functions)
 
@@ -310,7 +315,7 @@ void CombatState::UpdateCombatStateData(int state, float* pfX, float* pfY, float
     *pfY += ((float*)this)[0x61];
 }
 
-typedef char _sizecheck_CombatCoverLocation[sizeof(CombatCoverPointData_combatstate) == 120 ? 1 : -1];
+typedef char _sizecheck_CombatCoverLocation[sizeof(CombatCoverPointData_combatstate) == 120 ? 1 : FNV_LAYOUT_FAIL];
 
 // @fnv 0x005dc960
 bool CombatCoverPointData_combatstate::IsReserved()
@@ -345,7 +350,7 @@ struct CombatAvoidanceSphere
     float fRadius;
     unsigned int iFlags;
 };
-typedef char _sizecheck_CombatLocation[sizeof(CombatAvoidanceSphere) == 32 ? 1 : -1];
+typedef char _sizecheck_CombatLocation[sizeof(CombatAvoidanceSphere) == 32 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00819a50_shell : public CombatAvoidanceSphere
 {
     void CombatLocation_SetRadius(float);

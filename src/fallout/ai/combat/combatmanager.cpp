@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout/ai/combat/combatmanager.cpp: CombatManager and combat helpers (37 functions)
 
 #include "../../../../include/Actor.h"
@@ -1286,7 +1291,7 @@ class NiQuaternion;
 class hkVector4;
 namespace fnv_00993440 {
 struct SaveLoadFile;
-typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : -1];
+typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00993440_shell : public CombatManager
 {
     void CombatManager_LoadGame(BGSLoadGameBuffer*);

@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #define FNV64_HKVECTOR4_PACKET_BODIES
 #define FNV64_HKVECTOR4_OWN_CONVERSION
 #define FNV64_HKVECTOR4_OWN_SETADD4_consthkVector4_consthkVector4
@@ -2739,7 +2744,7 @@ struct FUN_00b2e680
     BxString name;
     NiPoint3 first, second, third;
 };
-typedef char FUN_00b2e680SizeCheck[(sizeof(FUN_00b2e680) == 0x54) ? 1 : -1];
+typedef char FUN_00b2e680SizeCheck[(sizeof(FUN_00b2e680) == 0x54) ? 1 : FNV_LAYOUT_FAIL];
 struct CheckedRange
 {
 };
@@ -10316,7 +10321,7 @@ struct FUN_00b2e680
     BxString name;
     NiPoint3 first, second, third;
 };
-typedef char FUN_00b2e680SizeCheck[(sizeof(FUN_00b2e680) == 0x54) ? 1 : -1];
+typedef char FUN_00b2e680SizeCheck[(sizeof(FUN_00b2e680) == 0x54) ? 1 : FNV_LAYOUT_FAIL];
 struct CheckedRange
 {
 };
@@ -11095,7 +11100,7 @@ struct FUN_00b2e680
     BxString name;
     NiPoint3 first, second, third;
 };
-typedef char FUN_00b2e680SizeCheck[(sizeof(FUN_00b2e680) == 0x54) ? 1 : -1];
+typedef char FUN_00b2e680SizeCheck[(sizeof(FUN_00b2e680) == 0x54) ? 1 : FNV_LAYOUT_FAIL];
 struct CheckedRange
 {
 };

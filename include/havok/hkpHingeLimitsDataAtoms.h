@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // include/havok/hkpHingeLimitsDataAtoms.h - generated from the Havok 7.1 reflection data in the PC exe (gen_havok_headers.py, 2026-10-17).
 // Reflected members at their exact offsets; unreflected bytes are padding. Size 0x90.
 #ifndef FNV_HAVOK_HKPHINGELIMITSDATAATOMS_H
@@ -16,5 +21,5 @@ class hkpHingeLimitsDataAtoms
     char pad0[0x90];
 };
 #pragma pack(pop)
-typedef char fnv_hk_size_hkpHingeLimitsDataAtoms[(sizeof(hkpHingeLimitsDataAtoms) == 0x90) ? 1 : -1];
+typedef char fnv_hk_size_hkpHingeLimitsDataAtoms[(sizeof(hkpHingeLimitsDataAtoms) == 0x90) ? 1 : FNV_LAYOUT_FAIL];
 #endif

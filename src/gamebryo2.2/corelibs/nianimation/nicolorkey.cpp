@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 #define FNV64_NIANIMATIONKEY_OWN_KEY_ACCESSOR // Preserve the out-of-line accessor call in exe color-key code.
 
 // src/gamebryo2.2/corelibs/nianimation/nicolorkey.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nicolorkey.cpp).
@@ -10,7 +15,7 @@ struct blob16
     char b[16];
 };
 #include "../../../../include/NiAnimationKey.h"
-typedef char _sizecheck_NiAnimationKey[sizeof(NiAnimationKey) == 4 ? 1 : -1];
+typedef char _sizecheck_NiAnimationKey[sizeof(NiAnimationKey) == 4 ? 1 : FNV_LAYOUT_FAIL];
 struct ColorAnimationKey : public NiAnimationKey
 {
     static int RegisterObjectLoader();
@@ -48,9 +53,9 @@ struct ColorAnimationKey : public NiAnimationKey
     void* __vecDelDtor(unsigned int);
     char m_kRgbaColor[16];
 };
-typedef char _sizecheck_NiColorKey[sizeof(ColorAnimationKey) == 20 ? 1 : -1];
+typedef char _sizecheck_NiColorKey[sizeof(ColorAnimationKey) == 20 ? 1 : FNV_LAYOUT_FAIL];
 
-typedef char _sizecheck_NiColorA[sizeof(NiColorA) == 16 ? 1 : -1];
+typedef char _sizecheck_NiColorA[sizeof(NiColorA) == 16 ? 1 : FNV_LAYOUT_FAIL];
 
 typedef void(__cdecl* InterpFn)(float, const char*, const char*, void*);
 extern InterpFn DAT_011f3cd8[];

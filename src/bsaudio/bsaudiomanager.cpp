@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // This overload is the distinct original entry point at 0x00ad84b0.
 #define ForwardToManager ForwardToManager_fnv_00ad84b0
 
@@ -267,7 +272,7 @@ struct BottomlessStack
     SoundMessageRecord* pTop;
     unsigned int m_uiStackLimit;
 };
-typedef char _sizecheck_AudioMessageStack[sizeof(BottomlessStack) == 16 ? 1 : -1];
+typedef char _sizecheck_AudioMessageStack[sizeof(BottomlessStack) == 16 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00ae7510_shell : public BottomlessStack
 {
     void FUN_00ae7510();

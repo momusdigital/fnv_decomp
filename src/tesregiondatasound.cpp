@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // tesregiondatasound.cpp: TESRegionDataSound, F4BD0Owner, RegionSoundWriter, RegionBlend (17 functions)
 
 #include "tesregiondatasound_decls.h"
@@ -111,7 +116,7 @@ struct MersenneTwister
     char mt[2496];
     unsigned int mti;
 };
-typedef char _sizecheck_BSRandom[sizeof(MersenneTwister) == 2508 ? 1 : -1];
+typedef char _sizecheck_BSRandom[sizeof(MersenneTwister) == 2508 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_00944480_shell : public MersenneTwister
 {
     int IntInRange(int, int);

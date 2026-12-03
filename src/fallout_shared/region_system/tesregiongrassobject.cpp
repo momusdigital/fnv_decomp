@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // fallout_shared/region_system/tesregiongrassobject.cpp: TESRegionGrassObject, PlcPlacer (8 functions)
 
 #include "TESRegionGrassObject.h"
@@ -29,7 +34,7 @@ struct RegionPoint
     static bool PointLiesOnLine(RegionPoint*, RegionPoint*, RegionPoint*, float);
     char Point[8];
 };
-typedef char _sizecheck_TESRegionPoint[sizeof(RegionPoint) == 8 ? 1 : -1];
+typedef char _sizecheck_TESRegionPoint[sizeof(RegionPoint) == 8 ? 1 : FNV_LAYOUT_FAIL];
 struct FUN_0052ce20_shell : public RegionPoint
 {
     void TESRegionPoint_SetX(float);

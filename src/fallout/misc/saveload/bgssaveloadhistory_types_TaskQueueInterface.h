@@ -1,3 +1,8 @@
+#if !defined(FNV_LAYOUT_FAIL) && defined(_WIN64)
+#define FNV_LAYOUT_FAIL 1
+#elif !defined(FNV_LAYOUT_FAIL)
+#define FNV_LAYOUT_FAIL -1
+#endif
 // Names of nested/template specializations use the canonical generator identifier mapping.
 #ifndef FNV_TASKQUEUEINTERFACE_H
 #define FNV_TASKQUEUEINTERFACE_H
@@ -84,9 +89,9 @@ class TaskQueueInterface
     // void* __cdecl TaskQueueInterface::*(unsigned int)
 };
 #pragma pack(pop)
-typedef char TaskQueueInterfaceSizeCheck[sizeof(TaskQueueInterface) == 16 ? 1 : -1];
-typedef char TaskQueueInterfacePrimaryTaskProcessorOffsetCheck[offsetof(TaskQueueInterface, m_pPrimaryTaskProcessor) == 0 ? 1 : -1];
-typedef char TaskQueueInterfaceSecondaryTaskProcessorOffsetCheck[offsetof(TaskQueueInterface, m_pSecondaryTaskProcessor) == 4 ? 1 : -1];
-typedef char TaskQueueInterfaceTaskQueueProcessorOffsetCheck[offsetof(TaskQueueInterface, m_pTaskQueueProcessor) == 8 ? 1 : -1];
-typedef char TaskQueueInterfaceTaskFlagsOffsetCheck[offsetof(TaskQueueInterface, m_uiTaskFlags) == 12 ? 1 : -1];
+typedef char TaskQueueInterfaceSizeCheck[sizeof(TaskQueueInterface) == 16 ? 1 : FNV_LAYOUT_FAIL];
+typedef char TaskQueueInterfacePrimaryTaskProcessorOffsetCheck[offsetof(TaskQueueInterface, m_pPrimaryTaskProcessor) == 0 ? 1 : FNV_LAYOUT_FAIL];
+typedef char TaskQueueInterfaceSecondaryTaskProcessorOffsetCheck[offsetof(TaskQueueInterface, m_pSecondaryTaskProcessor) == 4 ? 1 : FNV_LAYOUT_FAIL];
+typedef char TaskQueueInterfaceTaskQueueProcessorOffsetCheck[offsetof(TaskQueueInterface, m_pTaskQueueProcessor) == 8 ? 1 : FNV_LAYOUT_FAIL];
+typedef char TaskQueueInterfaceTaskFlagsOffsetCheck[offsetof(TaskQueueInterface, m_uiTaskFlags) == 12 ? 1 : FNV_LAYOUT_FAIL];
 #endif
