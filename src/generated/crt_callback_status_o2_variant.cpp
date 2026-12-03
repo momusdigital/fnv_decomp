@@ -7785,3 +7785,172 @@ int Object_ProcessAndReturnValue_00a2a720()
     DAT_011f3814 = Object_ConstructObject_00a2a620;
     return 1;
 }
+
+// ---- data these initializers set at startup: zero until they run, as in the original's .bss ----
+unsigned char DAT_011f3655;  // 0x011f3655
+char DAT_011f3656;  // 0x011f3656
+char DAT_011f3668;  // 0x011f3668
+bool FUN_00a28cb0_bRegistered;  // 0x011f3669
+char DAT_011f367c;  // 0x011f367c
+char DAT_011f367e;  // 0x011f367e
+unsigned char DAT_011f3693;  // 0x011f3693
+bool g_A2AD80Initialized;  // 0x011f3694
+unsigned char DAT_011f3696;  // 0x011f3696
+unsigned char DAT_011f3697;  // 0x011f3697
+unsigned char DAT_011f3698;  // 0x011f3698
+char DAT_011f369a;  // 0x011f369a
+unsigned char DAT_011f369c;  // 0x011f369c
+unsigned char DAT_011f3759;  // 0x011f3759
+unsigned char DAT_011f375a;  // 0x011f375a
+unsigned char DAT_011f375b;  // 0x011f375b
+unsigned char DAT_011f375d;  // 0x011f375d
+unsigned char DAT_011f375f;  // 0x011f375f
+char DAT_011f3760;  // 0x011f3760
+unsigned char g_A2AD80Flags;  // 0x011f3765
+char DAT_011f3766;  // 0x011f3766
+unsigned char DAT_011f3767;  // 0x011f3767
+unsigned char DAT_011f3768;  // 0x011f3768
+unsigned char DAT_011f3769;  // 0x011f3769
+unsigned char DAT_011f376a;  // 0x011f376a
+unsigned char DAT_011f376b;  // 0x011f376b
+char DAT_011f376f;  // 0x011f376f
+unsigned char DAT_011f377b;  // 0x011f377b
+void*DAT_011f3788;  // 0x011f3788
+void*DAT_011f378c;  // 0x011f378c
+S_00a2d360_Fn DAT_011f3794;  // 0x011f3794
+A2AD80Callback g_A2AD80Callback10;  // 0x011f37b4
+S_00a29110_Fn DAT_011f37b8;  // 0x011f37b8
+RuntimeCallback DAT_011f37bc;  // 0x011f37bc
+void*DAT_011f37c4;  // 0x011f37c4
+int DAT_011f37c8;  // 0x011f37c8
+int DAT_011f37cc;  // 0x011f37cc
+int DAT_011f37dc;  // 0x011f37dc
+void*DAT_011f380c;  // 0x011f380c
+void*DAT_011f3818;  // 0x011f3818
+void*DAT_011f381c;  // 0x011f381c
+S_00a2d360_Fn DAT_011f3824;  // 0x011f3824
+A2AD80Callback g_A2AD80Callback11;  // 0x011f3844
+S_00a29110_Fn DAT_011f3848;  // 0x011f3848
+RuntimeCallback DAT_011f384c;  // 0x011f384c
+void*DAT_011f3854;  // 0x011f3854
+int DAT_011f3858;  // 0x011f3858
+RuntimeCallbackFn DAT_011f386c;  // 0x011f386c
+void*DAT_011f389c;  // 0x011f389c
+void*DAT_011f38a8;  // 0x011f38a8
+void*DAT_011f38ac;  // 0x011f38ac
+S_00a2d360_Fn DAT_011f38b4;  // 0x011f38b4
+void*DAT_011f38b8;  // 0x011f38b8
+int DAT_011f38bc;  // 0x011f38bc
+void*DAT_011f38c0;  // 0x011f38c0
+A2AD80Callback g_A2AD80Callback7;  // 0x011f38d4
+S_00a29110_Fn DAT_011f38d8;  // 0x011f38d8
+RuntimeCallback DAT_011f38dc;  // 0x011f38dc
+void*DAT_011f38e4;  // 0x011f38e4
+RuntimeCallbackFn DAT_011f38fc;  // 0x011f38fc
+void*DAT_011f392c;  // 0x011f392c
+void*DAT_011f3938;  // 0x011f3938
+void*DAT_011f393c;  // 0x011f393c
+S_00a2d360_Fn DAT_011f3944;  // 0x011f3944
+void*DAT_011f3948;  // 0x011f3948
+int DAT_011f394c;  // 0x011f394c
+void*DAT_011f3950;  // 0x011f3950
+A2AD80Callback g_A2AD80Callback6;  // 0x011f3964
+S_00a29110_Fn DAT_011f3968;  // 0x011f3968
+RuntimeCallback DAT_011f396c;  // 0x011f396c
+void*DAT_011f3974;  // 0x011f3974
+RuntimeCallbackFn DAT_011f398c;  // 0x011f398c
+S_00a294f0_Fn DAT_011f39a8;  // 0x011f39a8
+void*DAT_011f39bc;  // 0x011f39bc
+void*DAT_011f39c8;  // 0x011f39c8
+void*DAT_011f39cc;  // 0x011f39cc
+S_00a2d360_Fn DAT_011f39d4;  // 0x011f39d4
+void*DAT_011f39d8;  // 0x011f39d8
+int DAT_011f39dc;  // 0x011f39dc
+void*DAT_011f39e0;  // 0x011f39e0
+A2AD80Callback g_A2AD80Callback5;  // 0x011f39f4
+S_00a29110_Fn DAT_011f39f8;  // 0x011f39f8
+RuntimeCallback DAT_011f39fc;  // 0x011f39fc
+void*DAT_011f3a04;  // 0x011f3a04
+RuntimeCallbackFn DAT_011f3a1c;  // 0x011f3a1c
+S_00a294f0_Fn DAT_011f3a38;  // 0x011f3a38
+void*DAT_011f3a4c;  // 0x011f3a4c
+void*DAT_011f3a58;  // 0x011f3a58
+void*DAT_011f3a5c;  // 0x011f3a5c
+S_00a2d360_Fn DAT_011f3a64;  // 0x011f3a64
+void*DAT_011f3a68;  // 0x011f3a68
+int DAT_011f3a6c;  // 0x011f3a6c
+void*DAT_011f3a70;  // 0x011f3a70
+A2AD80Callback g_A2AD80Callback4;  // 0x011f3a84
+S_00a29110_Fn DAT_011f3a88;  // 0x011f3a88
+RuntimeCallback DAT_011f3a8c;  // 0x011f3a8c
+void*DAT_011f3a94;  // 0x011f3a94
+RuntimeCallbackFn DAT_011f3aac;  // 0x011f3aac
+S_00a294f0_Fn DAT_011f3ac8;  // 0x011f3ac8
+void*DAT_011f3adc;  // 0x011f3adc
+void*DAT_011f3ae8;  // 0x011f3ae8
+void*DAT_011f3aec;  // 0x011f3aec
+S_00a2d360_Fn DAT_011f3af4;  // 0x011f3af4
+A2AD80Callback g_A2AD80Callback9;  // 0x011f3b14
+S_00a29110_Fn DAT_011f3b18;  // 0x011f3b18
+RuntimeCallback DAT_011f3b1c;  // 0x011f3b1c
+void*DAT_011f3b24;  // 0x011f3b24
+RuntimeCallbackFn DAT_011f3b3c;  // 0x011f3b3c
+void*DAT_011f3b6c;  // 0x011f3b6c
+int DAT_011f3b74;  // 0x011f3b74
+void*DAT_011f3b78;  // 0x011f3b78
+int DAT_011f3b7c;  // 0x011f3b7c
+int DAT_011f3b84;  // 0x011f3b84
+A2AD80Callback g_A2AD80Callback2;  // 0x011f3ba4
+int DAT_011f3ba8;  // 0x011f3ba8
+RuntimeCallback DAT_011f3bac;  // 0x011f3bac
+unsigned int DAT_011f3bb0;  // 0x011f3bb0
+int DAT_011f3bb4;  // 0x011f3bb4
+int DAT_011f3bb8;  // 0x011f3bb8
+int DAT_011f3bbc;  // 0x011f3bbc
+int DAT_011f3bcc;  // 0x011f3bcc
+int DAT_011f3bfc;  // 0x011f3bfc
+int DAT_011f3c04;  // 0x011f3c04
+void*DAT_011f3c08;  // 0x011f3c08
+int DAT_011f3c0c;  // 0x011f3c0c
+int DAT_011f3c14;  // 0x011f3c14
+A2AD80Callback g_A2AD80Callback1;  // 0x011f3c34
+int DAT_011f3c38;  // 0x011f3c38
+RuntimeCallback DAT_011f3c3c;  // 0x011f3c3c
+unsigned int DAT_011f3c40;  // 0x011f3c40
+int DAT_011f3c44;  // 0x011f3c44
+int DAT_011f3c48;  // 0x011f3c48
+int DAT_011f3c4c;  // 0x011f3c4c
+int DAT_011f3c5c;  // 0x011f3c5c
+int DAT_011f3c8c;  // 0x011f3c8c
+void*DAT_011f3c98;  // 0x011f3c98
+void*DAT_011f3c9c;  // 0x011f3c9c
+S_00a2d360_Fn DAT_011f3ca4;  // 0x011f3ca4
+A2AD80Callback g_A2AD80Callback8;  // 0x011f3cc4
+S_00a29110_Fn DAT_011f3cc8;  // 0x011f3cc8
+RuntimeCallback DAT_011f3ccc;  // 0x011f3ccc
+void*DAT_011f3cd4;  // 0x011f3cd4
+RuntimeCallbackFn DAT_011f3cec;  // 0x011f3cec
+void*DAT_011f3d1c;  // 0x011f3d1c
+int DAT_011f3d24;  // 0x011f3d24
+void*DAT_011f3d28;  // 0x011f3d28
+int DAT_011f3d2c;  // 0x011f3d2c
+int DAT_011f3d34;  // 0x011f3d34
+A2AD80Callback g_A2AD80Callback0;  // 0x011f3d54
+int DAT_011f3d58;  // 0x011f3d58
+RuntimeCallback DAT_011f3d5c;  // 0x011f3d5c
+unsigned int DAT_011f3d60;  // 0x011f3d60
+int DAT_011f3d64;  // 0x011f3d64
+int DAT_011f3d68;  // 0x011f3d68
+int DAT_011f3d6c;  // 0x011f3d6c
+int DAT_011f3d7c;  // 0x011f3d7c
+int DAT_011f3dac;  // 0x011f3dac
+void*DAT_011f3db8;  // 0x011f3db8
+void*DAT_011f3dbc;  // 0x011f3dbc
+S_00a2d360_Fn DAT_011f3dc4;  // 0x011f3dc4
+int DAT_011f3dcc;  // 0x011f3dcc
+void*DAT_011f3dd0;  // 0x011f3dd0
+A2AD80Callback g_A2AD80Callback3;  // 0x011f3de4
+S_00a29110_Fn DAT_011f3de8;  // 0x011f3de8
+RuntimeCallback DAT_011f3dec;  // 0x011f3dec
+void*DAT_011f3df4;  // 0x011f3df4
+void*DAT_011f3e3c;  // 0x011f3e3c
