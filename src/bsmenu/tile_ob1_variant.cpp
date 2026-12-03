@@ -3618,7 +3618,7 @@ if(0){} GetDebrisManager()->Leave();
 }
 }  // namespace fnv_00a01b00
 
-extern "C" unsigned int __cdecl strlen(const char*);
+extern "C" size_t __cdecl strlen(const char*);
 template <> inline unsigned int BSStringT<char>::Length() const {
     return sLen == 0xffff ? strlen(pString) : sLen;
 }
@@ -3668,7 +3668,7 @@ inline BSStringT<char>& AssignParsedText(BSStringT<char>& destination, const cha
 }
 
 namespace fnv_00a0a410 {
-extern "C" unsigned int __cdecl strlen(const char*);
+extern "C" size_t __cdecl strlen(const char*);
 extern "C" int __cdecl sscanf(const char*, const char*, ...);
 
 // src: XBOX_PDB 0x0044a670
@@ -4224,7 +4224,7 @@ extern const char str_01094ac0[];
 
 typedef unsigned int R_u32;
 
-extern "C" unsigned strlen(const char*);
+extern "C" size_t strlen(const char*);
 // src: XBOX_PDB 0x0044a670
 inline unsigned BSstrlen(const char* s){return strlen(s);}
 struct R_Val {

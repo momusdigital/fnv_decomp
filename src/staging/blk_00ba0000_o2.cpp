@@ -2794,7 +2794,7 @@ Obj_b10008* FUN_00ba82a0_cls::ParticleShaderProperty_CreateClone(int arCloneData
     return p;
 }
 
-extern "C" int __cdecl strncmp(const char*, const char*, unsigned int);
+extern "C" int __cdecl strncmp(const char*, const char*, size_t);
 
 extern NiRTTI g_GeomRTTI_S;
 extern NiRTTI g_ShaderPropRTTI_S;
