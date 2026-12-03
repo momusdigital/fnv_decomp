@@ -364,9 +364,10 @@ void NiTPointerMap<const char*, unsigned short>::DeleteItem(NiTMapItem<const cha
         *(unsigned int*)&g_011c5f80 = 0;
 }
 
+extern int DAT_0109bc3c;
 namespace fnv_00a63b30 {
 extern "C" void NiFree(void*);
-extern int DAT_0109bc3c;
+using ::DAT_0109bc3c;
 extern void* g_memoryManager;
 
 
@@ -387,9 +388,10 @@ void* __thiscall FUN_00a63b30_Class::FUN_00a63b30(bool abFree)
 }
 }  // namespace fnv_00a63b30
 
+extern int DAT_0109bd98;
 namespace fnv_00a652d0 {
 extern MemoryManager _g_memoryManager;
-extern int DAT_0109bd98;
+using ::DAT_0109bd98;
 void __cdecl ReleaseObjectArray(void*);
 struct FUN_00a652d0_class
 {
@@ -983,6 +985,7 @@ bool __thiscall FUN_00a61920_Class::BSTexMap_GetAt(int aiIndex, int apName, NiSh
     return found;
 }
 
+extern unsigned char DAT_011f4461;
 namespace fnv_00a61ad0 {
 // FUN_00a61ad0 candidate (b9725)
 struct TLSCtx_b9725
@@ -1172,7 +1175,7 @@ extern __declspec(thread) TLSCtx_b9725 g_tlsCtx_b9725;
 extern TLSHeap_b9725 DAT_011f6238;
 extern void* DAT_011f4468;
 extern void* BSTexturePalette_pTexMapA; // src: XBOX_RETAIL_PDB 0x011f4464 (old: DAT_011f4464)
-extern unsigned char DAT_011f4461;
+using ::DAT_011f4461;
 void* __cdecl ClearAndReset();
 void* __cdecl _fnv_zlib_memset(void* p, int c, unsigned int n);
 void __stdcall Init_b9725(void* p, unsigned int size, int count, void* cb);

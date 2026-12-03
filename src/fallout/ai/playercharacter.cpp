@@ -9538,6 +9538,7 @@ void TES_GetSelectivePurgeUnusedOnFastTravel()
     g_011c3c10.GetBoolValue();
 }
 
+extern bool DAT_011e0e34;
 namespace fnv_0093d500 {
 struct TransitionState
 {
@@ -9646,7 +9647,7 @@ struct TransitionActor
     TransitionNode* PlayerCharacter_Get3D_00950bb0(bool);
     void PlayerCharacter_ClearCellsIfTargetNotLoaded(void* apTarget, void* apWorldSpace);
 };
-extern bool DAT_011e0e34;
+using ::DAT_011e0e34;
 struct TransitionQueue
 {
     void ProcessLists_UpdateProcessLists();
@@ -11680,6 +11681,7 @@ void FUN_0093e510_class::ClearAndDestroy_Thunk()
     ((FUN_005272b0_class*)((char*)this + 0x1c))->ClearAndDestroy();
 }
 
+extern SettingT<GameSettingCollection> originalRuntimeFloatSetting1075;
 namespace fnv_0093e530 {
 // candidate FUN_0093e530
 
@@ -11701,7 +11703,7 @@ extern PlayerCharacter* _g_thePlayer;
 
 using ::SettingT;
 
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting1075;
+using ::originalRuntimeFloatSetting1075;
 
 void __cdecl Interface_SetGunScopeVisible(bool);
 void __cdecl CopyGlobalFloat();
@@ -19265,6 +19267,7 @@ void FUN_0094c8e0_shell::PlayerCharacter_SetSelectedSpell(MagicItem* apSelectedS
 }
 
 class GameSettingCollection;
+extern SettingT<GameSettingCollection> originalRuntimeFloatSetting815;
 namespace fnv_0094df80 {
 
 
@@ -19550,7 +19553,7 @@ extern unsigned char DAT_011a3b30;
 extern unsigned char DAT_011f1220;
 extern RecursiveSpinLock DAT_011f11a0;
 extern PlayerCharacter* g_thePlayer;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting815;
+using ::originalRuntimeFloatSetting815;
 extern TimeGlobal g_timeGlobal;
 extern TES* g_TES;
 
@@ -23798,12 +23801,13 @@ char FUN_00950090_Class::PlayerCharacter_IsVanityMode()
     return DAT_011e07b8;
 }
 
+extern bool DAT_011f21d0;
 namespace fnv_00950110 {
 extern bool DAT_011e07b8;
 extern float DAT_011e0b5c;
 extern NiPoint3 DAT_011e0808;
 extern void* DAT_011e07d0;
-extern bool DAT_011f21d0;
+using ::DAT_011f21d0;
 extern bool DAT_011f21d1;
 
 extern Setting DAT_011cd614;
@@ -26461,6 +26465,7 @@ void FUN_00951940_Class::PlayerCharacter_RecursiveReadyInventoryNode(NiNode* apN
 }
 }  // namespace fnv_00951940
 
+extern float DAT_011a3b38;
 namespace fnv_00951a10 {
 // FUN_00951a10 v01 - one-pass transcription from the packet/disassembly
 typedef bool(__thiscall* Fn22c)(void*, int);
@@ -27197,7 +27202,7 @@ struct ProcVtbl
     void* s57c;
     Fn580 fn580;
 };
-extern float DAT_011a3b38;
+using ::DAT_011a3b38;
 void Interface_SetGunScopeVisible(int);
 void* FixedStrings_QMagicNode();
 
@@ -27915,6 +27920,7 @@ afterChain:
 }
 }  // namespace fnv_00951a10
 
+extern float DAT_011e0770;
 namespace fnv_00952290 {
 struct BlendSetting
 {
@@ -27926,7 +27932,8 @@ struct Clock
     float Delta();
 };
 extern Clock g_timeGlobal;
-extern float DAT_011A3B68, DAT_011e0770;
+extern float DAT_011A3B68;
+using ::DAT_011e0770;
 struct Matrix
 {
     float xx, xy, xz, yx, yy, yz, zx, zy, zz;
@@ -28640,9 +28647,10 @@ void PlayerCharacter_SetGodMode(unsigned char abGodMode)
     DAT_011e07ba = abGodMode;
 }
 
+extern unsigned char DAT_011e07ba;
 namespace fnv_009526b0 {
 extern Setting g_011e0894;
-extern unsigned char DAT_011e07ba;
+using ::DAT_011e07ba;
 
 // @fnv 0x009526b0
 // src: XBOX_PDB 0x009526b0
@@ -28665,9 +28673,10 @@ void SetDemiGodMode(unsigned char value)
     DAT_011e07bb = value;
 }
 
+extern unsigned char DAT_011e07bb;
 namespace fnv_009526f0 {
 extern Setting g_011e0894;
-extern unsigned char DAT_011e07bb;
+using ::DAT_011e07bb;
 
 // @fnv 0x009526f0
 // src: COMMUNITY 0x009526f0
@@ -35778,6 +35787,10 @@ void Shell957::PlayerCharacter_FinishLoadGame(Buffer957* apLoadGameBuffer)
     last();
 }
 
+extern float DAT_011a3b34;
+extern float DAT_011e0768;
+extern float DAT_011e07dc;
+extern bool DAT_011f21d0;
 namespace fnv_0095c9c0 {
 struct ResetFlags
 {
@@ -35821,8 +35834,11 @@ struct ResetMember
     void CharacterProgression_Revert(ResetFlagState*);
 };
 extern unsigned DAT_011e0784, DAT_011e078c, DAT_011e0788;
-extern float DAT_011e07dc, DAT_011e0768, DAT_011a3b34;
-extern bool DAT_011e0780, DAT_011f21d0;
+using ::DAT_011a3b34;
+using ::DAT_011e0768;
+using ::DAT_011e07dc;
+extern bool DAT_011e0780;
+using ::DAT_011f21d0;
 extern ResetSetting DAT_0120315c, DAT_01203168;
 extern ResetList DAT_011e0ae8;
 extern ResetHandler* DAT_011c3f2c;

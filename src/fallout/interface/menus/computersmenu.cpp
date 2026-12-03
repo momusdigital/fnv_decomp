@@ -1692,6 +1692,7 @@ void FUN_0075aa50_cls::UpdateScrollItems()
     }
 }
 
+extern int DAT_011d934c;
 namespace fnv_00757b70 {
 struct Terminal;
 struct Ref
@@ -1714,7 +1715,7 @@ struct Colors
     bool Get(int, int*);
     void Set(int, Color const&);
 };
-extern int DAT_011d934c;
+using ::DAT_011d934c;
 extern ComputersMenu* gComputerMenu;
 struct KeyState
 {

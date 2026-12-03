@@ -21530,6 +21530,8 @@ FUN_00bcf7f0::FUN_00bcf7f0(ShaderRefObject* apShaderDecl, ShaderRefObject* apSki
 }
 }  // namespace fnv_00bcf7f0
 
+extern float DAT_011f9460;
+extern float DAT_011f9468;
 namespace fnv_00bdb4a0 {
 static __forceinline bool AlphaOrdered(float left, float right)
 {
@@ -21923,8 +21925,8 @@ extern unsigned int DAT_010a91d4;
 extern unsigned char DAT_011f91a7;
 extern unsigned char DAT_011f9422;
 extern float DAT_011f9458;
-extern float DAT_011f9460;
-extern float DAT_011f9468;
+using ::DAT_011f9460;
+using ::DAT_011f9468;
 extern int DAT_011f4998;
 extern int DAT_01200788;
 extern int DAT_012024c8;
@@ -22338,6 +22340,9 @@ void ShaderPassBuilder::BSShaderPPLightingProperty_GetRenderPasses_1x(SceneGeome
 }
 }  // namespace fnv_00bdb4a0
 
+extern float DAT_011f9460;
+extern float DAT_011f9468;
+extern float DAT_011fd890;
 namespace fnv_00bdf790 {
 
 struct PGeom;
@@ -23157,9 +23162,11 @@ extern unsigned char DAT_011f9427;
 extern int DAT_011f95e4;
 extern unsigned char DAT_011f91d8;
 extern int DAT_011f91c0;
-extern float DAT_011fd890;
+using ::DAT_011fd890;
 extern unsigned char DAT_011f91a7;
-extern float DAT_011f9468, DAT_011f9460, DAT_011f9458;
+extern float DAT_011f9458;
+using ::DAT_011f9460;
+using ::DAT_011f9468;
 extern unsigned int DAT_010a91d4;
 extern char DAT_011f9422, DAT_011ad80d;
 extern GlobalObjectO2_00a7b610 g_01200788, g_012024c8, g_012007a0;
@@ -24218,11 +24225,13 @@ FUN_00bd6f30::~FUN_00bd6f30()
 
 }
 
+extern int DAT_011ae61c;
+extern int DAT_01201f64;
 namespace fnv_00bc1d40 {
 #include <stdlib.h>
 
-extern int DAT_011ae61c;
-extern int DAT_01201f64;
+using ::DAT_011ae61c;
+using ::DAT_01201f64;
 void __cdecl BoltShader_GetSegmentIndices();
 __declspec(noinline) unsigned int __cdecl BoltShader_GetMaxSegments();
 

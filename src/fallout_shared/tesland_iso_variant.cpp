@@ -999,6 +999,7 @@ void Mgr_e74120::NiDX9Renderer_PerformPrecache()
     LeaveCriticalSection(&cs80);
 }
 
+extern unsigned int DAT_011f9ef4;
 namespace fnv_00b61370 {
 extern __declspec(thread) int g_iC8AD40AllocTag;
 struct CacheAllocationScope
@@ -1032,7 +1033,7 @@ struct CacheLock
 };
 extern CacheLock DAT_011c5f80;
 extern CacheListNode* DAT_011c5f58;
-extern unsigned int DAT_011f9ef4;
+using ::DAT_011f9ef4;
 struct CacheMemory
 {
     void MemoryManager_Deallocate(void*);

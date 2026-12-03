@@ -243,8 +243,9 @@ FUN_006e1070_Class* __thiscall FUN_006e1070_Class::BSSimpleArray_char_1024_ctor(
     return this;
 }
 
-namespace fnv_006e10a0 {
 extern int DAT_0106cf0c;
+namespace fnv_006e10a0 {
+using ::DAT_0106cf0c;
 struct GlobalObject_00869f00
 {
     void __thiscall Clear(bool a1);
@@ -617,12 +618,13 @@ void __thiscall GlobalObject_00869f00::UpdateState_006f25b0()
 }
 }  // namespace fnv_006f25b0
 
+extern int DAT_0106d828;
 namespace fnv_006f26d0 {
 struct GlobalObject_00869f00
 {
     void __thiscall Clear(bool a1);
 };
-extern int DAT_0106d828;
+using ::DAT_0106d828;
 struct FUN_006f26d0_Class
 {
     void __thiscall SetVtableAndProcessState_006f26d0();
@@ -637,8 +639,9 @@ void __thiscall FUN_006f26d0_Class::SetVtableAndProcessState_006f26d0()
 }
 }  // namespace fnv_006f26d0
 
-namespace fnv_006f27f0 {
 extern int DAT_0106d850;
+namespace fnv_006f27f0 {
+using ::DAT_0106d850;
 struct GlobalObject_00869f00
 {
     void Clear(bool);
@@ -654,8 +657,9 @@ void GlobalObject_00869f00::SetVtableAndProcessState_006f27f0()
 }
 }  // namespace fnv_006f27f0
 
-namespace fnv_006f2e00 {
 extern int DAT_0106d88c;
+namespace fnv_006f2e00 {
+using ::DAT_0106d88c;
 struct GlobalObject_00869f00
 {
     void Clear(bool a1);
@@ -703,12 +707,13 @@ AX* __thiscall FUN_006f30e0_Class::BSSimpleArray_PathSmoother_PathEdge_1024_BSSi
     return (AX*)this;
 }
 
+extern int DAT_0106d828;
 namespace fnv_006f3110 {
 struct AX
 {
     void __thiscall BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
 };
-extern int DAT_0106d828;
+using ::DAT_0106d828;
 struct FUN_006f3110_Class : AX
 {
     FUN_006f3110_Class* __thiscall BSSimpleArray_PathSmoother_UniqueVert_1024_BSSimpleArray_PathSmoother_UniqueVert_1024();
@@ -723,13 +728,14 @@ FUN_006f3110_Class* __thiscall FUN_006f3110_Class::BSSimpleArray_PathSmoother_Un
 }
 }  // namespace fnv_006f3110
 
+extern int DAT_0106d850;
 namespace fnv_006f3140 {
 struct AX
 {
     void __thiscall BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
 };
 
-extern int DAT_0106d850;
+using ::DAT_0106d850;
 
 struct FUN_006f3140_Class
 {
@@ -841,8 +847,9 @@ Dummy_0061bf20* __thiscall Dummy_0061bf20::SetVtableAndProcessState_006f4b10()
     return this;
 }
 
-namespace fnv_006f4b40 {
 extern int DAT_0106d974;
+namespace fnv_006f4b40 {
+using ::DAT_0106d974;
 struct GlobalObject_00869f00
 {
     void __thiscall Clear(bool);
@@ -1002,8 +1009,9 @@ FUN_006f9740_Class* FUN_006f9740_Class::BSSimpleArray_BGSDistantTreeBlock_Instan
     return this;
 }
 
-namespace fnv_006f9770 {
 extern int DAT_0106df78;
+namespace fnv_006f9770 {
+using ::DAT_0106df78;
 struct GlobalObject_00869f00
 {
     void __thiscall Clear(bool a1);
@@ -1033,8 +1041,9 @@ void* __thiscall FUN_006f9850_Class::Reallocate_Thunk(void* p, unsigned int coun
     return Reallocate(p, count * 32);
 }
 
-namespace fnv_006f9870 {
 extern int DAT_0106df8c;
+namespace fnv_006f9870 {
+using ::DAT_0106df8c;
 struct AX
 {
     void BSSimpleArray_float_1024_InitialSetup(unsigned int a, unsigned int b);
@@ -1055,8 +1064,9 @@ AX* __thiscall FUN_006f9870_Class::BSSimpleArray_BGSDistantTreeBlock_TreeGroup_1
 }
 }  // namespace fnv_006f9870
 
-namespace fnv_006f98a0 {
 extern int DAT_0106df8c;
+namespace fnv_006f98a0 {
+using ::DAT_0106df8c;
 struct GlobalObject_00869f00
 {
     void Clear(bool);
