@@ -57,7 +57,7 @@ void InitializeShaderBufferTables()
 {
     fnv_zlib_memset(DAT_011ffa30, -1, 0x3fc);
     fnv_zlib_memset(DAT_011ff9d8, 0, 0x54);
-    DAT_011ffa4c = 0;
+    g_uiB7DE0Level = 0;
     DAT_011ffa68 = 1;
     DAT_011ffa8c = 2;
     DAT_011ffd3c = 3;
