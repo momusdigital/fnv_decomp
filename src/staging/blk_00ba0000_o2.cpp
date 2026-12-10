@@ -16642,7 +16642,11 @@ struct PoolHeap
     void* Game_DoHeapAlloc(unsigned int size);
 };
 
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" PoolHeap DAT_011f6238 __asm__("_DAT_011f6238");
+#else
 extern "C" PoolHeap DAT_011f6238;
+#endif
 
 unsigned int __cdecl BSDistantTreeShader_GetMaxInstances();
 
@@ -18038,9 +18042,9 @@ extern bool DAT_011f941f;
 extern bool DAT_012005a0;
 extern Mgr* DAT_011f4748;
 extern TexMgr* DAT_011f91a8;
-extern float DAT_012003c8;
+extern float g_fBlurScale;
 extern float DAT_012003c4;
-extern float DAT_011adbd4;
+extern float g_fBlurOne;
 static __forceinline IST& GlobalTex()
 {
     return *(IST*)&ImageSpaceEffectHDR_spAdaptedLight;
@@ -18269,8 +18273,8 @@ void __thiscall Badb90This::ImageSpaceEffectHDR_Render(int apGeometry, int apRen
         int t = (int)m_6c->m_04 - 1;
         ClampUpper(t, 6);
         int ebx = ClampLower(t, 0);
-        DAT_012003c8 = m_6c->m_1c;
-        DAT_011adbd4 = m_6c->m_18;
+        g_fBlurScale = m_6c->m_1c;
+        g_fBlurOne = m_6c->m_18;
         DAT_012003c4 = (float)(ebx + 1);
         Node* holder = GlobalISM()->m_08->m_5c[ebx];
         holder->SetAccumulatorAt(0, &texC, 0);

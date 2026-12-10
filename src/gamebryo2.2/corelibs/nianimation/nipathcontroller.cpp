@@ -708,6 +708,7 @@ inline NiPoint3 NiPoint3::InlineCross(const NiPoint3& v) const
     NiPoint3 r(y * v.z - z * v.y, z * v.x - x * v.z, x * v.y - y * v.x);
     return r;
 }
+extern float DAT_01097304;
 namespace fnv_00a49e70 {
 // Refines the prior NiPathController draft, another contributor (2026-10-23).
 extern "C" double __cdecl atan(double);
@@ -758,7 +759,7 @@ struct PathMatrix
 };
 extern const PathMatrix DAT_011a9448;
 extern const NiPoint3 DAT_011a9484;
-extern float DAT_01097304;
+using ::DAT_01097304;
 void __cdecl ComputeFrenetFrame(float, const NiAnimationKey*, const NiAnimationKey*, int, NiPoint3*, NiPoint3*, NiPoint3*,
                                 float*);
 inline float& GetBankFactor()

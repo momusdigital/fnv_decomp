@@ -868,7 +868,11 @@ void SavedProcess::BaseProcess_SaveGameTES(unsigned int aiFlags, unsigned int pm
 
 namespace fnv_008d0bc0 {
 extern "C" char DAT_011de45c;
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" char DAT_010865e0 __asm__("_DAT_010865e0");
+#else
 extern "C" char DAT_010865e0;
+#endif
 extern "C" char DAT_01015718;
 extern "C" char DAT_010156a8;
 extern "C" char DAT_01015588;

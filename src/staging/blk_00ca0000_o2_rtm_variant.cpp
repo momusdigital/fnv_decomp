@@ -1728,7 +1728,7 @@ extern int g_target_00ca6600;
 void* bhkNiTriStripsShape_GetRTTI();
 extern int DAT_012680f8;
 extern int DAT_012686d0;
-extern int DAT_012682e4;
+extern int g_fnvDecompCounter;
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 struct OwnerBase
 {
@@ -1768,7 +1768,7 @@ struct SpawnedObject : public ChainB_cls
     virtual void unkD2();
     SpawnedObject()
     {
-        DAT_012682e4 += 1;
+        g_fnvDecompCounter += 1;
     }
 };
 SpawnedObject* bhkNiTriStripsShape_CreateObject();
@@ -1928,7 +1928,7 @@ extern __declspec(thread) int g_threadAllocationContext;
 void __cdecl bhkSerializable_CloneCritLock();
 void __cdecl bhkSerializable_CloneCritUnlock();
 extern int DAT_010c771c;
-extern int DAT_012682e4;
+extern int g_fnvDecompCounter;
 struct AllocationContextGuard
 {
     int previous;
@@ -1953,7 +1953,7 @@ struct FNVShape : S_00cb79d0_Base
         m_vptr = &DAT_010c44e4;
         ++DAT_012686d0;
         m_vptr = &DAT_010c771c;
-        ++DAT_012682e4;
+        ++g_fnvDecompCounter;
     }
 };
 struct FNVShapeHost
@@ -4392,7 +4392,7 @@ struct ThisCls046
     void bhkShapeCollection_GetViewerStrings(SArr046* apStrings);
     void AppendSubpartNames(SArr046* apStrings);
 };
-extern int DAT_01268340;
+extern int g_spawnCount;
 struct LinkedObject
 {
     int unk00[2];
@@ -12743,10 +12743,11 @@ void QuaternionLocal_00cb2ca0::hkQuaternion_decomposeRestAxis(const QuaternionVe
 
 #include <xmmintrin.h>
 }  // namespace fnv_00cb2ca0
+extern float DAT_011b1d3c;
 namespace fnv_00cb94a0 {
 #include <xmmintrin.h>
 extern "C" void _ReadWriteBarrier();
-extern float DAT_011b1d3c;
+using ::DAT_011b1d3c;
 extern float DAT_01015f5c;
 extern void* DAT_010c8a2c;
 class GlobalObjectO2_00a7b610;

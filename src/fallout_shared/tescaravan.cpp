@@ -716,7 +716,11 @@ FUN_0059b940::~FUN_0059b940()
     unk0C();
 }
 
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C" const char DAT_01183028[];
+#else
 extern const char DAT_01183028[];
+#endif
 extern const char DAT_0118643c[];
 
 struct Itc

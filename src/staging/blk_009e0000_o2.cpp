@@ -72,7 +72,11 @@ void __cdecl Object_UpdateFields_009fa040(int* a)
 }
 
 namespace fnv_009fa180 {
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" void* __cdecl DAT_00fdf1c0 __asm__("_DAT_00fdf1c0");
+#else
 extern "C" void* __cdecl DAT_00fdf1c0;
+#endif
 
 // @fnv 0x009fa180
 // src: GUESS 0x009fa180 (confidence: low)
@@ -399,10 +403,11 @@ int* __thiscall FUN_009fcee0_class::ProcessAndReturnValue_009fcee0(int aiValue, 
     return (int*)this;
 }
 
+extern int DAT_01093f14;
 namespace fnv_009fcf10 {
 int __stdcall Object_ProcessAndTransformResult_009f9980(int a, int b);
 void __stdcall GetObjectPointer(int a, int b);
-extern int DAT_01093f14;
+using ::DAT_01093f14;
 
 // @fnv 0x009fcf10
 // src: GUESS 0x009fcf10 (confidence: low)
@@ -834,9 +839,10 @@ int __thiscall FUN_009fcc20_class::Initialize(int a, int b, int c)
     return (int)this;
 }
 
+extern int DAT_011f3298;
 namespace fnv_009fce80 {
 extern int DAT_011f3294;
-extern int DAT_011f3298;
+using ::DAT_011f3298;
 extern int(__stdcall* DAT_00fdf1c4)(int*);
 extern void(__stdcall* DAT_00fdf0a8)(int);
 // @fnv 0x009fce80
@@ -1565,8 +1571,16 @@ int __stdcall Object_GetField10_009fa8a0(FUN_009fa8a0_cls* a1)
     return a1->m_10;
 }
 
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" int DAT_01093d28;
+#else
 extern "C" int DAT_01093d28;
+#endif
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" int DAT_01093cf8;
+#else
 extern "C" int DAT_01093cf8;
+#endif
 struct EntryObject
 {
     void* volatile vtable;

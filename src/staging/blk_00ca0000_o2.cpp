@@ -439,8 +439,9 @@ int __thiscall bhkCapsuleShape::InitializeCapsuleShape()
     return (int)this;
 }
 
-namespace fnv_00cbc550 {
 extern int DAT_01268118;
+namespace fnv_00cbc550 {
+using ::DAT_01268118;
 extern int DAT_01268154;
 extern int DAT_0126841c;
 extern int DAT_0102009c;
@@ -878,12 +879,13 @@ FUN_00ca9920_class* __thiscall FUN_00ca9920_class::FUN_00ca9920(int flags)
     return this;
 }
 
+extern int DAT_0126830c;
 namespace fnv_00ca99f0 {
 extern int _data_011c16bc;
 extern int DAT_0108febc;
 extern int DAT_010c81ac;
 extern int DAT_01268188;
-extern int DAT_0126830c;
+using ::DAT_0126830c;
 
 
 // Allocates and constructs a new bhkConstraint, returning the pointer.
@@ -3121,7 +3123,7 @@ void* bhkNiTriStripsShape_GetRTTI()
 
 extern int DAT_012680f8;
 extern int DAT_012686d0;
-extern int DAT_012682e4;
+extern int g_fnvDecompCounter;
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
@@ -3166,7 +3168,7 @@ struct SpawnedObject : public ChainB_cls
     virtual void unkD2();
     SpawnedObject()
     {
-        DAT_012682e4 += 1;
+        g_fnvDecompCounter += 1;
     }
 };
 
@@ -3614,7 +3616,7 @@ extern __declspec(thread) int g_threadAllocationContext;
 void __cdecl bhkSerializable_CloneCritLock();
 void __cdecl bhkSerializable_CloneCritUnlock();
 extern int DAT_010c771c;
-extern int DAT_012682e4;
+extern int g_fnvDecompCounter;
 
 struct AllocationContextGuard
 {
@@ -3647,7 +3649,7 @@ struct FNVShape : A51BF0Base
         m_vptr = &DAT_010c44e4;
         ++DAT_012686d0;
         m_vptr = &DAT_010c771c;
-        ++DAT_012682e4;
+        ++g_fnvDecompCounter;
     }
 };
 
@@ -9393,7 +9395,7 @@ struct CharacterCollectorStorage
     }
 };
 
-extern int DAT_01268340;
+extern int g_spawnCount;
 
 class FUN_00cabf50 : public bhkSerializable
 {
@@ -9411,7 +9413,7 @@ FUN_00cabf50::~FUN_00cabf50()
 {
     ((bhkSerializable*)this)->v37();
     bhkSerializable_Kill();
-    --DAT_01268340;
+    --g_spawnCount;
 }
 
 struct LinkedObject

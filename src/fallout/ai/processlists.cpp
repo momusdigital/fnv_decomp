@@ -1344,6 +1344,7 @@ void FUN_0096b050_shell::UpdateLowProcesses(float afDelta, bool abSleeping)
     delete TempList;
 }
 
+extern bool DAT_011e0e34;
 namespace fnv_0096bcd0 {
 
 struct ExtraFollowerList
@@ -1395,7 +1396,7 @@ struct TimeGlobal
 extern Calendar g_calendar;
 extern TimeGlobal g_timeGlobal;
 extern PlayerCharacter* g_thePlayer;
-extern bool DAT_011e0e34;
+using ::DAT_011e0e34;
 extern float _DAT_010162c0;
 void __cdecl HighProcess_ClearWanderStarted();
 
@@ -4627,7 +4628,7 @@ struct Settings970d50
     bool FUN_00867d60();
 };
 extern Settings970d50 DAT_011de7b8;
-extern float DAT_011e0358;
+extern float g_f5920GameTime;
 extern int DAT_011e035c;
 extern int DAT_011a39c4;
 extern bool DAT_011e0360;
@@ -4645,7 +4646,7 @@ struct Lists970d50 : ProcessLists
 void Lists970d50::ProcessLists_InitPackageLocations()
 {
     MobileObject* object = 0;
-    DAT_011e0358 = DAT_011de7b8.FUN_00867da0();
+    g_f5920GameTime = DAT_011de7b8.FUN_00867da0();
     DAT_011e035c = DAT_011de7b8.Calendar_GetYear();
     DAT_011a39c4 = DAT_011de7b8.FUN_00867d20();
     DAT_011e0360 = DAT_011de7b8.FUN_00867d60();
@@ -7179,7 +7180,11 @@ struct RandomData
     int Calendar_GetYear();
 };
 extern "C" SingletonData DAT_011e0e80;
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" RandomData DAT_011de7b8 __asm__("_DAT_011de7b8");
+#else
 extern "C" RandomData DAT_011de7b8;
+#endif
 float __cdecl CombatTimer_GetTimer();
 struct FUN_009eb500
 {
@@ -8263,7 +8268,11 @@ struct DetectionLists
     void ProcessLists_InsertActorCloseToPlayer(ActorEntity*);
     void ProcessLists_RunDetectionForAllActors();
 };
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C" DetectionLists DAT_011e0e80;
+#else
 extern DetectionLists DAT_011e0e80;
+#endif
 // @fnv 0x0096c330
 // src: XBOX_RETAIL_PDB 0x0096c330
 // pdb: ProcessLists::RunDetectionForAllActors | ProcessLists.obj | retail, call graph (shared callers), high
@@ -8392,7 +8401,7 @@ void FUN_0096d810_shell::ProcessLists_UpdateProcessLists()
     if (m_fProcessUpdateTimer >= DAT_01012060)
         m_fProcessUpdateTimer -= DAT_011f6394.FUN_0084d030();
 
-    DAT_011e0358 = DAT_011de7b8.FUN_00867da0();
+    g_f5920GameTime = DAT_011de7b8.FUN_00867da0();
     DAT_011e035c = DAT_011de7b8.Calendar_GetYear();
     DAT_011a39c4 = DAT_011de7b8.FUN_00867d20();
     DAT_011e0360 = DAT_011de7b8.FUN_00867d60();
@@ -11125,8 +11134,16 @@ void ProcessLists::UpdateTheCrimeList()
 }
 
 namespace fnv_0096dcb0 {
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" char DAT_011dea3c __asm__("_DAT_011dea3c");
+#else
 extern "C" char DAT_011dea3c;
+#endif
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" char DAT_011de7b8 __asm__("_DAT_011de7b8");
+#else
 extern "C" char DAT_011de7b8;
+#endif
 struct State96
 {
     int FUN_0041ca90();

@@ -398,7 +398,11 @@ void* __thiscall FUN_0044d6c0_class::std_bad_alloc_bad_alloc(void** p)
     return this;
 }
 
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" void* DAT_010176f8;
+#else
 extern "C" void* DAT_010176f8;
+#endif
 
 struct FUN_0044d6f0_This
 {
@@ -2417,9 +2421,10 @@ void __cdecl bhkNiCollisionObject_SetDebugDisplayCallback(int value)
     DAT_01267b64 = value;
 }
 
+extern int DAT_010178bc;
 namespace fnv_004505f0 {
 
-extern int DAT_010178bc;
+using ::DAT_010178bc;
 // The constructor assigns its original vtable explicitly.
 struct __declspec(novtable) FUN_004505f0 : NiNode
 {
