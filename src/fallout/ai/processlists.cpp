@@ -978,7 +978,11 @@ struct MuzzleFlash
     TESObjectWEAP* pWeaponSource; // src: XBOX_RETAIL_PDB +0x18 (old: m_pFiringWeapon)
     TESObjectREFR* pParentReference; // src: XBOX_RETAIL_PDB +0x1c (old: m_pParentRef)
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 981
 typedef char _sizecheck_MuzzleFlash[sizeof(MuzzleFlash) == 32 ? 1 : -1];
+#endif
+#line 982
 struct FUN_00978890_shell : public ProcessLists
 {
     void UpdateMuzzleFlashes(float);
@@ -2377,7 +2381,11 @@ struct Animation
     char spAnimIdleFreeWhenInactiveA[8]; // src: XBOX_RETAIL_PDB +0x12c (old: LocalOutput)
     char replayDelayList[8]; // src: XBOX_RETAIL_PDB +0x134 (old: m_acTrailingData)
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 2380
 typedef char _sizecheck_Animation[sizeof(Animation) == 316 ? 1 : -1];
+#endif
+#line 2381
 struct IndexedTaskData
 {
     static void TaskFunc(void*);
@@ -2386,7 +2394,11 @@ struct IndexedTaskData
     unsigned int iSize;
     unsigned int iIndex;
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 2389
 typedef char _sizecheck_BSParallelArrayTask[sizeof(IndexedTaskData) == 16 ? 1 : -1];
+#endif
+#line 2390
 struct FUN_0096c970_shell : public ProcessLists
 {
     void ProcessLists_ParallelUpdateAnimationScenegraph();

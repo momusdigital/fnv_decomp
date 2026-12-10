@@ -200,8 +200,12 @@ TESCreature::TESCreature()
 
 struct BGSImpactDataSet;
 struct QueuedFile;
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 203
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 typedef char _sizecheck_BGSPreloadable[sizeof(BGSPreloadable) == 4 ? 1 : -1];
+#endif
+#line 205
 
 // @fnv 0x005f8bb0
 void TESCreature::SetImpactDataSet(BGSImpactDataSet* apSet)

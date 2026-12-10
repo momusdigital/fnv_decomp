@@ -767,7 +767,11 @@ struct blob16
     char b[16];
 };
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 770
 typedef char _sizecheck_ImageSpaceManager[sizeof(ImageSpaceManager) == 796 ? 1 : -1];
+#endif
+#line 771
 struct FUN_007123f0_shell : public ImageSpaceManager
 {
     void ImageSpaceManager_SetMenuBGBlendValue(float);
@@ -1660,7 +1664,11 @@ struct blob8
     char b[8];
 };
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 1663
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
+#endif
+#line 1664
 struct FUN_00718ab0_shell : public InterfaceManager
 {
     TESImageSpaceModifier* InterfaceManager_GetCurrentImagespaceMod();
@@ -3926,9 +3934,17 @@ struct blob64
 
 typedef char _sizecheck_NiPoint3[sizeof(NiPoint3) == 12 ? 1 : -1];
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 3929
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
+#endif
+#line 3930
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 3931
 typedef char _sizecheck_TESChildCell[sizeof(TESChildCell) == 4 ? 1 : -1];
+#endif
+#line 3932
 struct CFilter
 {
     bool QLinkedGroup();
@@ -4346,9 +4362,17 @@ struct Animation
     char LocalOutput[8];
     char m_acTrailingData[8];
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 4349
 typedef char _sizecheck_Animation[sizeof(Animation) == 316 ? 1 : -1];
+#endif
+#line 4350
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 4351
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
+#endif
+#line 4352
 struct FUN_0070ee80_shell : public InterfaceManager
 {
     void UpdatePipboyWaiver();
@@ -4929,7 +4953,11 @@ class TileMenu;
 namespace fnv_00717f80 {
 struct MenuValueDescriptor;
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 4932
 typedef char _sizecheck_ListBoxBase[sizeof(ListBoxBase) == 4 ? 1 : -1];
+#endif
+#line 4933
 struct FUN_00717f80_shell : public InterfaceManager
 {
     bool HandleMenuGamepadInput(Menu*, int, float);

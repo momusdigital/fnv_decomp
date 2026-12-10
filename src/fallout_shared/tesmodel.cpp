@@ -11,7 +11,11 @@
 
 struct BSFileEntry;
 struct FileFormCollection;
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 14
 typedef char _sizecheck_TESTextureList[sizeof(FileEntryList) == 8 ? 1 : -1];
+#endif
+#line 15
 
 // @fnv 0x00488ff0
 // pdb: TESTextureList::~TESTextureList | TESModel.obj | debug, call graph, medium
@@ -126,8 +130,12 @@ struct TESHealthForm;
 struct TESNPC;
 struct TESObjectREFR;
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 129
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 typedef char _sizecheck_TESLeveledList[sizeof(TESLeveledList) == 28 ? 1 : -1];
+#endif
+#line 131
 
 // @fnv 0x00487a00
 // pdb: TESLeveledList::AddScriptAddedLeveledObject | TESLeveledList.obj | retail, upstream name already matches, high

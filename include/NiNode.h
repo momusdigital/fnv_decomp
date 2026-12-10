@@ -151,5 +151,9 @@ class NiNode : public NiAVObject
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
 };
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 154
 typedef char NiNode_size_check[(sizeof(NiNode) == 172) ? 1 : -1];
+#endif
+#line 155
 typedef char NiNode_children_offset_check[(offsetof(NiNode, m_kChildren) == 0x9c) ? 1 : -1];

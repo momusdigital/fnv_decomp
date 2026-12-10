@@ -199,7 +199,11 @@ struct ChangeData
     unsigned int iFlags;
     void* pBuffer;
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 202
 typedef char _sizecheck_ChangeData[sizeof(ChangeData) == 8 ? 1 : -1];
+#endif
+#line 203
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 struct Chg00855220
@@ -885,7 +889,11 @@ struct ChangeData
     unsigned int iFlags;
     void* pBuffer;
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 888
 typedef char _sizecheck_ChangeData[sizeof(ChangeData) == 8 ? 1 : -1];
+#endif
+#line 889
 struct FUN_00858730_shell : public TESSaveLoadGame
 {
     bool TESSaveLoadGame_LoadForm(TESForm*);

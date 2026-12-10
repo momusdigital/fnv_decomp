@@ -105,12 +105,20 @@ extern "C"
     int __cdecl sprintf_s(char*, unsigned int, const char*, ...);
 }
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 108
 FNV_STATIC_ASSERT(sizeof(MemoryBlockHeader) == 8);
+#endif
+#line 109
 FNV_STATIC_ASSERT(offsetof(MemoryBlockHeader, m_uiSizeAndFlags) == 4);
 FNV_STATIC_ASSERT(offsetof(AbstractHeap, pBlockTail) == 0x3c);
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 111
 FNV_STATIC_ASSERT(sizeof(HeapFreeBlock) == 16);
 FNV_STATIC_ASSERT(sizeof(HeapFreeList) == 8);
 FNV_STATIC_ASSERT(sizeof(HeapBlockList) == 8);
+#endif
+#line 114
 FNV_STATIC_ASSERT(offsetof(AbstractHeap, pSmallFreeList) == 0x44);
 FNV_STATIC_ASSERT(offsetof(AbstractHeap, LargeFreeList) == 0x2048);
 FNV_STATIC_ASSERT(offsetof(AbstractHeap, pSubBuckets) == 0x2058);

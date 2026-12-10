@@ -2739,7 +2739,11 @@ struct FUN_00b2e680
     BxString name;
     NiPoint3 first, second, third;
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 2742
 typedef char FUN_00b2e680SizeCheck[(sizeof(FUN_00b2e680) == 0x54) ? 1 : -1];
+#endif
+#line 2743
 struct CheckedRange
 {
 };
@@ -10316,7 +10320,11 @@ struct FUN_00b2e680
     BxString name;
     NiPoint3 first, second, third;
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 10319
 typedef char FUN_00b2e680SizeCheck[(sizeof(FUN_00b2e680) == 0x54) ? 1 : -1];
+#endif
+#line 10320
 struct CheckedRange
 {
 };
@@ -11095,7 +11103,11 @@ struct FUN_00b2e680
     BxString name;
     NiPoint3 first, second, third;
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 11098
 typedef char FUN_00b2e680SizeCheck[(sizeof(FUN_00b2e680) == 0x54) ? 1 : -1];
+#endif
+#line 11099
 struct CheckedRange
 {
 };

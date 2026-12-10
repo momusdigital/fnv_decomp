@@ -197,7 +197,11 @@ struct MenuValueDescriptor
     unsigned int m_uiValueId;
     char* m_pName;
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 200
 typedef char _sizecheck_XMLStorage[sizeof(MenuValueDescriptor) == 8 ? 1 : -1];
+#endif
+#line 201
 
 class ScrapHeapBuffer;
 struct EmptyStruct
@@ -866,7 +870,11 @@ float Menu_GetMaxDepth()
     return fmaxdepth + 2.0;
 }
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 869
 typedef char _sizecheck_NiFixedString[sizeof(NiFixedString) == 4 ? 1 : -1];
+#endif
+#line 870
 
 
 int __cdecl FUN_00ec6da0(char const*, char const*);

@@ -3977,8 +3977,12 @@ struct UITile {
     UITile* Tile_GetChildByName(const char* pcName);
 };
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 3980
 enum { TilePathLayout = 1 / (sizeof(UITile) == 0x2c) };
 enum { TileChildrenLayout = 1 / (sizeof(TileChildren) == 0xc) };
+#endif
+#line 3982
 
 int Tile_TextToTraitAndParam(const char* pcPath, char* pcName);
 int FUN_00ec68e4(const char* pcA, const char* pcB);

@@ -96,7 +96,11 @@ extern PlayerCharacterView* g_thePlayer;
 extern TESTopicInfo* DAT_011d9518;
 
 TESTopicInfo* FindFollowupTopicInfo(TESTopicInfo*, bool*, void*, PlayerCharacterView*, bool, bool);
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 99
 FNV_STATIC_ASSERT(sizeof(MenuTopic) == 0x2C);
+#endif
+#line 100
 
 InterfaceManager* InterfaceManager_GetSingleton();
 int DialogMenu_GetClassStatic();

@@ -77,9 +77,17 @@ class BSBatchRenderer__GeometryGroup
     ~BSBatchRenderer__GeometryGroup();
 };
 #pragma pack(pop)
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 80
 FNV_STATIC_ASSERT(sizeof(BSBatchRenderer__PassGroup) == 104);
+#endif
+#line 81
 FNV_STATIC_ASSERT(sizeof(BSBatchRenderer__RenderPassInfo) == 8);
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 82
 FNV_STATIC_ASSERT(sizeof(BSBatchRenderer__RenderPass) == 12);
 FNV_STATIC_ASSERT(sizeof(BSBatchRenderer__PassList) == 20);
 FNV_STATIC_ASSERT(sizeof(BSBatchRenderer__GeometryGroup) == 36);
+#endif
+#line 85
 #endif

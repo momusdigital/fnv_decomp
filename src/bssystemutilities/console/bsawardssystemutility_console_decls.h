@@ -54,8 +54,12 @@ class IdleSystem
     }
 };
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 57
 FNV_STATIC_ASSERT(sizeof(DownloadableContentManager) == 36);
 FNV_STATIC_ASSERT(sizeof(IdleSystem) == 8);
+#endif
+#line 59
 
 extern DownloadableContentManager* DAT_011f7244;
 extern IdleSystem* DAT_011f7178;

@@ -1057,7 +1057,11 @@ struct SkySound
     unsigned int auiFormId;
     unsigned int uiData;
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 1060
 typedef char _sizecheck_SkySound[sizeof(SkySound) == 28 ? 1 : -1];
+#endif
+#line 1061
 
 struct SkySoundObj
 {

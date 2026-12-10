@@ -23,8 +23,12 @@ class CameraPathManager
   protected:
     static BGSCameraPath* ms_pDefaultCameraPath;
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 26
 FNV_STATIC_ASSERT(sizeof(NiFormArray) == 24);
 FNV_STATIC_ASSERT(sizeof(NiTPrimitiveArray<BGSCameraPath*>) == 16);
 FNV_STATIC_ASSERT(sizeof(CameraPathManager) == 40);
+#endif
+#line 29
 FNV_STATIC_ASSERT(offsetof(CameraPathManager, m_kCameraPathList) == 24);
 #endif

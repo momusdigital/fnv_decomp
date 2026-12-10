@@ -331,7 +331,11 @@ struct WorldRayCastOutput : public ShapeRayCastOutput
     void* m_pRootCollidable;
     char _pad_54[12];
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 334
 typedef char _sizecheck_hkpWorldRayCastOutput[sizeof(WorldRayCastOutput) == 96 ? 1 : -1];
+#endif
+#line 335
 struct BhkPickData : public WorldRayCastInput, public WorldRayCastOutput
 {
     hkpRigidBody* GethkRigidBody();
@@ -366,7 +370,11 @@ struct BhkPickData : public WorldRayCastInput, public WorldRayCastOutput
     bool m_bPickFailed;
     char _pad_ad[3];
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 369
 typedef char _sizecheck_bhkPickData[sizeof(BhkPickData) == 176 ? 1 : -1];
+#endif
+#line 370
 struct FUN_004a3eb0_shell : public BhkPickData
 {
     void bhkPickData_SetTo(void*);
@@ -955,8 +963,12 @@ struct blob12
 {
     char b[12];
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 958
 typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : -1];
 typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : -1];
+#endif
+#line 960
 struct FUN_00932d60_shell : public MobileObject
 {
     void MobileObject_FinishLoadGame(BGSLoadFormBuffer*);
@@ -3755,8 +3767,12 @@ struct blob12
 {
     char b[12];
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 3758
 typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : -1];
 typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : -1];
+#endif
+#line 3760
 struct FUN_00932a00_shell : public MobileObject
 {
     void MobileObject_LoadGame(BGSLoadFormBuffer*);
@@ -4161,8 +4177,12 @@ struct blob12
 {
     char b[12];
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 4164
 typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : -1];
 typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : -1];
+#endif
+#line 4166
 struct FUN_00932b70_shell : public MobileObject
 {
     void MobileObject_InitLoadGame(BGSLoadFormBuffer*);
@@ -4753,7 +4773,11 @@ struct TESTopicInfoData;
 struct TESFile;
 struct TESQuest;
 struct TopicInfoData;
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 4756
 typedef char _sizecheck_TESTopicInfo[sizeof(TESTopicInfo) == 80 ? 1 : -1];
+#endif
+#line 4757
 struct FUN_00934250_shell : public MobileObject
 {
     void MobileObject_StopCurrentDialogue();
@@ -9316,9 +9340,17 @@ BSSoundHandle Owner277::PlaySoundAtOwner(int aiID, bool abFlag, unsigned int aui
 }
 
 namespace fnv_009320e0 {
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 9319
 FNV_STATIC_ASSERT(sizeof(HighProcess) == 0x46c);
+#endif
+#line 9320
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 9321
 FNV_STATIC_ASSERT(sizeof(MiddleHighProcess) == 0x25c);
+#endif
+#line 9322
 
 class FUN_0092c950 : public BaseProcess
 {
@@ -9363,7 +9395,11 @@ class FUN_0092c950 : public BaseProcess
     int unk_mlp_036;
     int unk_mlp_037;
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 9366
 FNV_STATIC_ASSERT(sizeof(FUN_0092c950) == 0xc8);
+#endif
+#line 9367
 
 // The shared class omits its out-of-line constructor; this extension supplies only that declaration.
 class MobileObjectLowProcess : public LowProcess

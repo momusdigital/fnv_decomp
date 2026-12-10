@@ -107,10 +107,14 @@ bool __cdecl CleanPath(const char* apInPath, char* output, unsigned int aiOutSiz
 
 // Shared PC file-stream hierarchy.
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 110
 typedef char _sizecheck_NiFile[sizeof(NiFile) == 0x30 ? 1 : -1];
 typedef char _sizecheck_BSFile[sizeof(BSFile) == 0x158 ? 1 : -1];
 typedef char _sizecheck_ArchiveFile[sizeof(ArchiveFile) == 0x160 ? 1 : -1];
 typedef char _sizecheck_CompressedArchiveFile[sizeof(CompressedArchiveFile) == 0x178 ? 1 : -1];
+#endif
+#line 114
 
 // @fnv 0x00afbfa0
 // pdb: ArchiveFile::SetEndianSwap | Archive.obj | debug, upstream name already matches, high
@@ -532,7 +536,11 @@ struct ZlibStream
     unsigned long m_ulAdler32Checksum;
     unsigned long reserved;
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 535
 typedef char _sizecheck_z_stream_s[sizeof(ZlibStream) == 56 ? 1 : -1];
+#endif
+#line 536
 struct FUN_00afbfe0_shell : public CompressedArchiveFile
 {
     void DestroyCompressedArchiveFile();

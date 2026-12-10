@@ -394,9 +394,13 @@ struct blob48
 {
     char b[48];
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 397
 typedef char _sizecheck_TESSaveLoadGame[sizeof(TESSaveLoadGame) == 456 ? 1 : -1];
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 typedef char _sizecheck_TESChildCell[sizeof(TESChildCell) == 4 ? 1 : -1];
+#endif
+#line 400
 
 // @fnv 0x008d0370
 bool BaseProcess::SetCurrentAmmunition(InventoryStackRecord* apForm)

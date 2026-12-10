@@ -267,7 +267,11 @@ struct BottomlessStack
     SoundMessageRecord* pTop;
     unsigned int m_uiStackLimit;
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 270
 typedef char _sizecheck_AudioMessageStack[sizeof(BottomlessStack) == 16 ? 1 : -1];
+#endif
+#line 271
 struct FUN_00ae7510_shell : public BottomlessStack
 {
     void FUN_00ae7510();

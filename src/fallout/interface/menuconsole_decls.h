@@ -46,7 +46,11 @@ extern SettingT_GameSettingCollection_ DAT_011d8d38;
 extern bool DAT_011d8ce4;
 
 #include "../../../include/COMPILER_NAME.h"
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 49
 FNV_STATIC_ASSERT(sizeof(Script) == 0x54);
+#endif
+#line 50
 Tile* FindNamedTile(Tile*, const char*);
 Menu* FindMenuById(int);
 
@@ -64,6 +68,10 @@ void* DynamicCastByRTTI(void*, NiNode*);
 extern unsigned char DAT_011f4428;
 const char* GetName_00700300(Tile*);
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 67
 FNV_STATIC_ASSERT(sizeof(BSFile) == 0x158);
+#endif
+#line 68
 FNV_STATIC_ASSERT(sizeof(NiFrustum) == 28);
 #endif

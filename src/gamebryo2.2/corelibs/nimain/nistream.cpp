@@ -1624,7 +1624,11 @@ bool NiStream::SaveObjectSizeTable(unsigned int uiStartOffset)
 
 namespace fnv_00a63ee0 {
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 1627
 typedef char _sizecheck_NiFixedString[sizeof(NiFixedString) == 4 ? 1 : -1];
+#endif
+#line 1628
 // NiStream.h does not declare the fixed-string table writer at 0x00a63ee0.
 struct FUN_00a63ee0_shell : public NiStream
 {

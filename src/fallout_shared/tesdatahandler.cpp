@@ -2501,8 +2501,12 @@ void* TESDataHandler::GetTopicList()
 struct BGSLoadFormBuffer;
 struct BGSSaveFormBuffer;
 struct TESActorBase;
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 2504
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 typedef char _sizecheck_TESActorBaseData[sizeof(TESActorBaseData) == 52 ? 1 : -1];
+#endif
+#line 2506
 
 // @fnv 0x00461560
 // pdb: TESActorBaseData::GetMatchesPCLevel | TESDataHandler.obj | debug, upstream name already matches, high
@@ -2855,7 +2859,11 @@ struct Main
     char _pad_ad[3];
     char m_acTrailingData[4];
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 2858
 typedef char _sizecheck_Main[sizeof(Main) == 180 ? 1 : -1];
+#endif
+#line 2859
 struct FUN_004f6de0_shell : public Main
 {
     bool _GetByte05();
@@ -2921,7 +2929,11 @@ struct TESDataHandlerThread : public BSThread
     char m_acThreadData[12];
     TESDataHandler* pThis;
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 2924
 typedef char _sizecheck_CompileFilesTask[sizeof(TESDataHandlerThread) == 80 ? 1 : -1];
+#endif
+#line 2925
 
 struct LC3_Node : public TESFormList
 {

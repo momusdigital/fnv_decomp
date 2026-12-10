@@ -34,7 +34,11 @@ class SaveLoadFile
     void SeekSet(int);
 };
 #pragma pack(pop)
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 37
 FNV_STATIC_ASSERT(sizeof(SaveLoadFile) == 272);
+#endif
+#line 38
 FNV_STATIC_ASSERT(offsetof(SaveLoadFile, m_cFileName) == 0);
 FNV_STATIC_ASSERT(offsetof(SaveLoadFile, pFile) == 260);
 FNV_STATIC_ASSERT(offsetof(SaveLoadFile, m_uiBufferSize) == 264);

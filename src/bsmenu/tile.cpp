@@ -564,7 +564,11 @@ struct MenuValueDescriptor {
     unsigned int m_uiValueId;
     char* m_pName;
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 567
 typedef char _sizecheck_MenuValueDescriptor[sizeof(MenuValueDescriptor) == 8 ? 1 : -1];
+#endif
+#line 568
 
 extern MemoryManager g_memoryManager;
 // 0x00a0be10 frees the +4 buffer of an eight-byte XML record (XmlFile in tile_ob1_variant), not an XMLStorage class.

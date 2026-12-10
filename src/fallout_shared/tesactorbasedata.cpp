@@ -431,7 +431,11 @@ struct FactionReaction
     char m_ucRank;
     char _pad_5[3];
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 434
 typedef char _sizecheck_FACTION_RANK[sizeof(FactionReaction) == 8 ? 1 : -1];
+#endif
+#line 435
 void* __cdecl memcpy(void*, const void*, unsigned int);
 struct SoundListView
 {

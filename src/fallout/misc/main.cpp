@@ -1351,7 +1351,11 @@ struct blob16
 {
     char b[16];
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 1354
 typedef char _sizecheck_ImageSpaceManager[sizeof(ImageSpaceManager) == 796 ? 1 : -1];
+#endif
+#line 1355
 struct FUN_00874b50_shell : public Main
 {
     void TESMain_DrawWorld_RestartRenderTexture(BSRenderedTexture*, bool, unsigned int);
@@ -1391,7 +1395,11 @@ struct blob16
     char b[16];
 };
 using ::ImageSpaceManager;
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 1394
 typedef char _sizecheck_ImageSpaceManager[sizeof(ImageSpaceManager) == 796 ? 1 : -1];
+#endif
+#line 1395
 struct FUN_00874b90_shell : public Main
 {
     void TESMain_DrawWorld_CopyMenuBG(ImageSpaceManager*, ::NiRenderer*, bool, BSRenderedTexture*);
@@ -3366,7 +3374,11 @@ struct blob16
     char b[16];
 };
 using ::ImageSpaceManager;
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 3369
 typedef char _sizecheck_ImageSpaceManager[sizeof(ImageSpaceManager) == 796 ? 1 : -1];
+#endif
+#line 3370
 struct FUN_00876850_shell : public Main
 {
     void TESMain_DrawWorld_End(BSRenderedTexture*, ImageSpaceManager*, ::NiRenderer*, Sun*);

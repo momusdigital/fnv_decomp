@@ -44,7 +44,11 @@ class TimeGlobal
 };
 
 typedef char VATSPlayerTimerOffsetCheck[offsetof(PlayerCharacter, fVATSTimer) == 0xE18 ? 1 : -1];
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 47
 typedef char VATSPlayerSizeCheck[sizeof(PlayerCharacter) == 0xE50 ? 1 : -1];
+#endif
+#line 48
 
 class CameraPathManager
 {
@@ -110,7 +114,11 @@ class VATS
     void SetValue(int);
     void EvaluateCommand(VATSCommand*);
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 113
 typedef char VATSSizeCheck[sizeof(VATS) == 0x48 ? 1 : -1];
+#endif
+#line 114
 typedef char VATSModeOffsetCheck[offsetof(VATS, eMode) == 8 ? 1 : -1];
 typedef char VATSCameraOffsetCheck[offsetof(VATS, pCamera) == 0x10 ? 1 : -1];
 
@@ -169,7 +177,11 @@ float VATS::GetModeTimeMultiplier()
 }
 
 class HitData;
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 172
 typedef char _sizecheck_VATS_COMMAND[sizeof(VATSCommand) == 40 ? 1 : -1];
+#endif
+#line 173
 
 extern PlayerCharacter* DAT_011f21f0;
 
@@ -423,7 +435,11 @@ class HitData
     void ClearData_009b4dc0();
     void SetFlag(int flag, bool val);
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 426
 typedef char HitDataSizeCheck[sizeof(HitData) == 0x64 ? 1 : -1];
+#endif
+#line 427
 
 void __cdecl SetContextInfo(HitData*, VATSCommand*);
 

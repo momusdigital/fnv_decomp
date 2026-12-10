@@ -217,7 +217,11 @@ class NiAVObject : public NiObjectNET
     NiTransform m_kWorld;
 };
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 220
 typedef char NiAVObject_size_check[(sizeof(NiAVObject) == 156) ? 1 : -1];
+#endif
+#line 221
 typedef char NiAVObject_parent_offset_check[(offsetof(NiAVObject, m_pkParent) == 0x18) ? 1 : -1];
 typedef char NiAVObject_collision_offset_check[(offsetof(NiAVObject, m_spCollisionObject) == 0x1c) ? 1 : -1];
 typedef char NiAVObject_bound_offset_check[(offsetof(NiAVObject, m_kWorldBound) == 0x20) ? 1 : -1];

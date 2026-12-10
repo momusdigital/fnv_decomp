@@ -49,7 +49,11 @@ typedef unsigned short UInt16;
 #define LIGHTING30_JOIN2(a, b) a##b
 #define LIGHTING30_JOIN(a, b) LIGHTING30_JOIN2(a, b)
 #define LIGHTING30_ASSERT(x) typedef char LIGHTING30_JOIN(lighting30_assert_, __LINE__)[(x) ? 1 : -1]
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 52
 LIGHTING30_ASSERT(sizeof(void*) == 4);
+#endif
+#line 53
 class NiRTTI;
 class NiNode;
 class BSFadeNode;
@@ -99,6 +103,8 @@ template <class T> class NiTPrimitiveArray;
 
 class BSShaderProperty;
 #include "../../include/NiMemObject.h"
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 102
 LIGHTING30_ASSERT(sizeof(NiRefObject) == 8);
 LIGHTING30_ASSERT(sizeof(NiObject) == 8);
 LIGHTING30_ASSERT(sizeof(NiShader) == 0x14);
@@ -107,6 +113,8 @@ LIGHTING30_ASSERT(sizeof(NiD3DShader) == 0x3c);
 LIGHTING30_ASSERT(sizeof(NiD3DDefaultShader) == 0x5c);
 LIGHTING30_ASSERT(sizeof(BSShader) == 0x6c);
 LIGHTING30_ASSERT(sizeof(NiD3DShaderDeclaration) == 0x2c);
+#endif
+#line 110
 struct _D3DVERTEXELEMENT9;
 class NiD3DVertexDeclaration : public NiD3DShaderDeclaration
 {
@@ -115,7 +123,11 @@ class NiD3DVertexDeclaration : public NiD3DShaderDeclaration
     LPDIRECT3DVERTEXDECLARATION9 m_pkD3DVertexDeclaration;
     static NiD3DVertexDeclaration* Create(GraphicsRenderer*, UInt32, UInt32);
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 118
 LIGHTING30_ASSERT(sizeof(NiD3DVertexDeclaration) == 0x34);
+#endif
+#line 119
 // pdb: class Lighting30Shader, size 0xa4, bases: BSShader, 14 members
 class Lighting30Shader : public BSShader
 {
@@ -146,7 +158,11 @@ class Lighting30Shader : public BSShader
     static BSShader* CreateShader();
     static void InvalidateShaderConstants();
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 149
 LIGHTING30_ASSERT(sizeof(Lighting30Shader) == 0xa4);
+#endif
+#line 150
 LIGHTING30_ASSERT(offsetof(Lighting30Shader, m_spFillColorConstantMap) == 0x6c);
 LIGHTING30_ASSERT(offsetof(Lighting30Shader, m_spSecondPassConstantMap) == 0x78);
 LIGHTING30_ASSERT(offsetof(Lighting30Shader, m_pVertexDeclaration1) == 0x7c);

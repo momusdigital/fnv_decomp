@@ -39,16 +39,28 @@ void FNV_DeleteBuffer(void*);
 
 #pragma pack(push, 4)
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 42
 typedef char BSSimpleArrayCheck[sizeof(BSSimpleArray<NavMeshInfo*, 1024>) == 16 ? 1 : -1];
+#endif
+#line 43
 
 // Kept local: include/NavMeshInfo.h lacks the cell lookup, save and validation helpers below.
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 46
 typedef char NavMeshInfoCheckSize[sizeof(NavMeshInfo) == 92 ? 1 : -1];
+#endif
+#line 47
 typedef char NavMeshInfoCheckBounds[offsetof(NavMeshInfo, pBounds) == 0x58 ? 1 : -1];
 
 #include "../../../include/NiTMapItem.h"
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 51
 typedef char NiTMapCheck[sizeof(NiTPointerMap<unsigned int, void*>) == 16 ? 1 : -1];
+#endif
+#line 52
 
 typedef NiTPointerMap<unsigned int, void*> CellKeyMap;
 
@@ -64,9 +76,17 @@ struct InnerCounts
     unsigned int uiValid;
 };
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 67
 typedef char TESFormCheck[sizeof(TESForm) == 24 ? 1 : -1];
+#endif
+#line 68
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 69
 typedef char NavMeshInfoMapCheck[sizeof(NavMeshInfoMap) == 64 ? 1 : -1];
+#endif
+#line 70
 typedef char NavMeshInfoMapCheckCell[offsetof(NavMeshInfoMap, m_kNavMeshInfoArraysByWorldspace) == 0x2C ? 1 : -1];
 
 #pragma pack(pop)

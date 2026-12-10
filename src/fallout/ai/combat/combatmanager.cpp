@@ -1286,7 +1286,11 @@ class NiQuaternion;
 class hkVector4;
 namespace fnv_00993440 {
 struct SaveLoadFile;
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 1289
 typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : -1];
+#endif
+#line 1290
 struct FUN_00993440_shell : public CombatManager
 {
     void CombatManager_LoadGame(BGSLoadGameBuffer*);

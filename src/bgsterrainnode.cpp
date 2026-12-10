@@ -59,7 +59,11 @@ int Warning(const char* aFormat, ...);
 
 extern "C" void* memset(void* pDestination, int cValue, unsigned int uSize);
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 62
 FNV_STATIC_ASSERT(sizeof(BGSTerrainNode) == 96);
+#endif
+#line 63
 FNV_STATIC_ASSERT(offsetof(BGSTerrainNode, pManager) == 0);
 FNV_STATIC_ASSERT(offsetof(BGSTerrainNode, iLevel) == 4);
 FNV_STATIC_ASSERT(offsetof(BGSTerrainNode, m_sX) == 8);

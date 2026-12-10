@@ -18,7 +18,11 @@ class ReferenceIntersectionData
     NiPoint3 Intersect;              // +0x4, 12 bytes
     NiPoint3 Normal;                 // +0x10, 12 bytes
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 21
 FNV_STATIC_ASSERT(sizeof(ReferenceIntersectionData) == 28);
+#endif
+#line 22
 FNV_STATIC_ASSERT(offsetof(ReferenceIntersectionData, m_pHitReference) == 0);
 FNV_STATIC_ASSERT(offsetof(ReferenceIntersectionData, Intersect) == 4);
 FNV_STATIC_ASSERT(offsetof(ReferenceIntersectionData, Normal) == 16);
@@ -33,7 +37,11 @@ class FactionReaction
     TESFaction* pFaction;
     char m_ucRank;
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 36
 FNV_STATIC_ASSERT(sizeof(FactionReaction) == 8);
+#endif
+#line 37
 FNV_STATIC_ASSERT(offsetof(FactionReaction, pFaction) == 0);
 FNV_STATIC_ASSERT(offsetof(FactionReaction, m_ucRank) == 4);
 void* __cdecl operator new(unsigned int size);

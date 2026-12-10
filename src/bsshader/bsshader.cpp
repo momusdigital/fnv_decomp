@@ -695,7 +695,11 @@ struct IUnknown
     virtual unsigned long AddRef();
     virtual unsigned long Release();
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 698
 typedef char _sizecheck_IUnknown[sizeof(IUnknown) == 4 ? 1 : -1];
+#endif
+#line 699
 // pdb: structure ID3DXBuffer, size 0x4, bases: IUnknown, 0 members
 struct ID3DXBuffer : public IUnknown
 {
@@ -705,7 +709,11 @@ struct ID3DXBuffer : public IUnknown
     virtual unsigned long AddRef();
     virtual unsigned long Release();
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 708
 typedef char _sizecheck_ID3DXBuffer[sizeof(ID3DXBuffer) == 4 ? 1 : -1];
+#endif
+#line 709
 // pdb: structure ID3DXConstantTable, size 0x4, bases: ID3DXBuffer, 0 members
 struct ID3DXConstantTable : public ID3DXBuffer
 {
@@ -737,7 +745,11 @@ struct ID3DXConstantTable : public ID3DXBuffer
     virtual void* GetBufferPointer();
     virtual unsigned long GetBufferSize();
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 740
 typedef char _sizecheck_ID3DXConstantTable[sizeof(ID3DXConstantTable) == 4 ? 1 : -1];
+#endif
+#line 741
 struct ShaderBufferRecord
 {
     char* QName();
@@ -750,9 +762,13 @@ struct ShaderBufferRecord
     char _pad_105[3];
 };
 typedef char _sizecheck_ShaderBufferEntry[sizeof(ShaderBufferRecord) == 264 ? 1 : -1];
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 753
 typedef char _sizecheck_NiGPUProgram[sizeof(NiGPUProgram) == 12 ? 1 : -1];
 typedef char _sizecheck_NiD3DShaderProgram[sizeof(NiD3DShaderProgram) == 44 ? 1 : -1];
 typedef char _sizecheck_NiD3DPixelShader[sizeof(NiD3DPixelShader) == 48 ? 1 : -1];
+#endif
+#line 756
 
 int FUN_00ec8a19(const char*, const char*, unsigned int);
 int FUN_00ecda70(_iobuf*);

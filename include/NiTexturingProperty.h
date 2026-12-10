@@ -161,6 +161,10 @@ class NiTexturingProperty::ShaderMap : public Map
 
     unsigned int m_uiID;
 };
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 164
 typedef char NiTexturingProperty_Map_size_check[(sizeof(NiTexturingProperty::Map) == 0x10) ? 1 : -1];
 typedef char NiTexturingProperty_BumpMap_size_check[(sizeof(NiTexturingProperty::BumpMap) == 0x28) ? 1 : -1];
 typedef char NiTexturingProperty_ParallaxMap_size_check[(sizeof(NiTexturingProperty::ParallaxMap) == 0x14) ? 1 : -1];
+#endif
+#line 167

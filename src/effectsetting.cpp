@@ -18,7 +18,11 @@
 #include "../include/TES.h"
 #include "../include/TESFile.h"
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 21
 FNV_STATIC_ASSERT(sizeof(EffectSetting__EffectSettingData) == 72);
+#endif
+#line 22
 FNV_STATIC_ASSERT(offsetof(EffectSetting__EffectSettingData, iFlags) == 0);
 FNV_STATIC_ASSERT(offsetof(EffectSetting__EffectSettingData, m_fBaseCost) == 4);
 FNV_STATIC_ASSERT(offsetof(EffectSetting__EffectSettingData, m_pAssociatedForm) == 8);
@@ -37,7 +41,11 @@ FNV_STATIC_ASSERT(offsetof(EffectSetting__EffectSettingData, m_fEnchantmentFacto
 FNV_STATIC_ASSERT(offsetof(EffectSetting__EffectSettingData, m_fBarterFactor) == 60);
 FNV_STATIC_ASSERT(offsetof(EffectSetting__EffectSettingData, m_eEffectTypeItem) == 64);
 FNV_STATIC_ASSERT(offsetof(EffectSetting__EffectSettingData, m_iAssociatedActorValue) == 68);
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 40
 FNV_STATIC_ASSERT(sizeof(EffectSetting) == 176);
+#endif
+#line 41
 FNV_STATIC_ASSERT(offsetof(EffectSetting, m_pEffectSettingCallback) == 80);
 FNV_STATIC_ASSERT(offsetof(EffectSetting, m_pPredicateData) == 84);
 FNV_STATIC_ASSERT(offsetof(EffectSetting, data) == 88);

@@ -93,7 +93,11 @@ extern CountingSemaphore* g_pRequestAvailableSemaphore;
 extern CountingSemaphore* g_pShutdownCompleteSemaphore;
 extern RecursiveLock* g_pRequestQueueLock;
 extern BSList<OEI::IO::IORequest*>* g_pIORequestQueue;
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 96
 FNV_STATIC_ASSERT(sizeof(OEI::IO::IORequest) == 0x1c);
+#endif
+#line 97
 FNV_STATIC_ASSERT(offsetof(OEI::IO::IORequest, m_eRequestType) == 4);
 FNV_STATIC_ASSERT(offsetof(OEI::IO::IORequest, result) == 0x18);
 #endif

@@ -110,7 +110,11 @@ class BSAudioDefinition
     }
 };
 #pragma pack(pop)
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 113
 FNV_STATIC_ASSERT(sizeof(BSAudioDefinition) == 572);
+#endif
+#line 114
 FNV_STATIC_ASSERT(offsetof(BSAudioDefinition, pName) == 0);
 FNV_STATIC_ASSERT(offsetof(BSAudioDefinition, Name) == 4);
 FNV_STATIC_ASSERT(offsetof(BSAudioDefinition, pFileName) == 264);
@@ -165,7 +169,11 @@ class BSSoundInfo
     }
 };
 #pragma pack(pop)
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 168
 FNV_STATIC_ASSERT(sizeof(BSSoundInfo) == 596);
+#endif
+#line 169
 FNV_STATIC_ASSERT(offsetof(BSSoundInfo, m_uiSoundID) == 0);
 FNV_STATIC_ASSERT(offsetof(BSSoundInfo, m_fSoundVolume) == 4);
 FNV_STATIC_ASSERT(offsetof(BSSoundInfo, m_fFadeDuration) == 8);

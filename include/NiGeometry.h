@@ -122,7 +122,11 @@ class NiGeometry : public NiAVObject
     NiShader* m_spShader;
 };
 
+#ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
+#line 125
 typedef char NiGeometry_size_check[(sizeof(NiGeometry) == 196) ? 1 : -1];
+#endif
+#line 126
 typedef char NiGeometry_property_state_offset_check[(offsetof(NiGeometry, m_PropertyState) == 0x9C) ? 1 : -1];
 typedef char NiGeometry_model_data_offset_check[(offsetof(NiGeometry, m_spModelData) == 0xB8) ? 1 : -1];
 typedef char NiGeometry_skin_instance_offset_check[(offsetof(NiGeometry, m_spSkinInstance) == 0xBC) ? 1 : -1];
