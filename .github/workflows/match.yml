@@ -47,6 +47,7 @@ jobs:
       contents: read
       pull-requests: read
     outputs:
+      tools: ${{ steps.tools.outputs.sha }}
       base: ${{ steps.refs.outputs.base }}
       head: ${{ steps.refs.outputs.head }}
       build: ${{ steps.plan.outputs.build }}
@@ -55,11 +56,17 @@ jobs:
       compilers: ${{ steps.plan.outputs.compilers }}
       all_compilers: ${{ steps.plan.outputs.all_compilers }}
     steps:
+      # main's tip, not the event's commit: a run started again (the auto-merge bot does) keeps its event, and must
+      # still use main's current tools. The other jobs check out the same commit (the tools output).
       - name: Check out the check (main's tools, never the change's)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event_name == 'pull_request_target' && 'main' || github.sha }}
           path: check
           persist-credentials: false
+      - name: Tools commit
+        id: tools
+        run: echo "sha=$(git -C check rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Fetch the change
         id: refs
         env:
@@ -70,8 +77,9 @@ jobs:
           INPUT_BASE: ${{ inputs.base }}
           INPUT_HEAD: ${{ inputs.head }}
         run: |
-          check/.github/ci/fetch.sh resolve work | tee -a "$GITHUB_OUTPUT"
-          . <(grep -E '^(base|head)=' "$GITHUB_OUTPUT" | tail -2)
+          check/.github/ci/fetch.sh resolve work > refs.txt
+          cat refs.txt | tee -a "$GITHUB_OUTPUT"
+          . ./refs.txt
           git -C work worktree add -q --detach ../base "$base"
           git -C work worktree add -q --detach ../head "$head"
       - name: Plan
@@ -107,6 +115,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.plan.outputs.tools }}
           path: check
           persist-credentials: false
       - name: Look for the unpacked compiler
@@ -140,6 +149,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.plan.outputs.tools }}
           path: check
           persist-credentials: false
       - name: Restore the compiler (sp1)
@@ -188,6 +198,7 @@ jobs:
         env:
           BASE: ${{ needs.plan.outputs.base }}
           HEAD: ${{ needs.plan.outputs.head }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           check/.github/ci/fetch.sh get work "$BASE" "$HEAD"
           git -C work worktree add -q --detach ../base "$BASE"
@@ -228,5 +239,52 @@ jobs:
           if [ "$PLAN" != success ]; then say "## Not verified: the change could not be fetched or planned (see the plan job)"; exit 1; fi
           if [ "${PROBLEMS:-0}" != 0 ]; then say "## Not verified: this change needs a maintainer (see the plan job)"; exit 1; fi
           if [ "$PLANNED" != true ]; then say "## Identical to main: nothing in this change can alter a function"; exit 0; fi
-          if [ "$BUILD" = success ]; then say "## Identical to main: every affected function compiles exactly as on main"; exit 0; fi
+          if [ "$BUILD" = success ]; then say "## Identical to main: every affected function and data item compiles exactly as on main"; exit 0; fi
           say "## Not verified: see the build jobs (compilers: $COMPILERS, build: $BUILD)"; exit 1
+      # what this verdict is about, for the auto-merge bot: it merges only when base is still main's tip
+      - name: Record the commits
+        if: always()
+        env:
+          BASE: ${{ needs.plan.outputs.base }}
+          HEAD: ${{ needs.plan.outputs.head }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          printf '{"base": "%s", "head": "%s", "pr_head": "%s", "pr": "%s"}\n' "$BASE" "$HEAD" "$PR_HEAD" "$PR_NUMBER" > commits.json
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: commits
+          path: commits.json
+          retention-days: 7
+
+  # Beside identity: the change makes the source better by the burndown's measures, nothing worse, and adds nothing
+  # this repository does not take (tools/ci/gate.py). Not required for merging by hand; the auto-merge bot
+  # (.github/workflows/automerge.yml) merges a pull request only when both match and gate pass.
+  gate:
+    needs: plan
+    # pull requests only: the maintainer's own pushes to main (tools, workflows) need not move a counter
+    if: needs.plan.result == 'success' && github.event_name == 'pull_request_target'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the check (main's tools, never the change's)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.plan.outputs.tools }}
+          path: check
+          persist-credentials: false
+      - name: Fetch both commits
+        env:
+          BASE: ${{ needs.plan.outputs.base }}
+          HEAD: ${{ needs.plan.outputs.head }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          check/.github/ci/fetch.sh get work "$BASE" "$HEAD"
+          git -C work worktree add -q --detach ../base "$BASE"
+          git -C work worktree add -q --detach ../head "$HEAD"
+      - name: Better, and nothing worse
+        run: |
+          python3 -I check/tools/ci/gate.py base head $TRUSTED --summary summary.md || status=$?
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+          exit "${status:-0}"

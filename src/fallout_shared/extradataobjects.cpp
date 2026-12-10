@@ -2169,7 +2169,7 @@ ExtraPackageStartLocation::ExtraPackageStartLocation(TESWorldSpace* apWorld, TES
     *reinterpret_cast<float*>(&unk1C) = afzrotation;
 }
 
-extern "C" int memcmp(const void*, const void*, unsigned int);
+extern "C" int memcmp(const void*, const void*, size_t);
 
 // @fnv 0x00432770
 // src: XBOX_PDB 0x00432770
@@ -2188,8 +2188,9 @@ bool ExtraPackageStartLocation::Compare_00432770(BSExtraData* apCompare)
     return false;
 }
 
-namespace fnv_004327e0 {
 extern int DAT_01015938;
+namespace fnv_004327e0 {
+using ::DAT_01015938;
 
 class BE
 {
@@ -4222,7 +4223,7 @@ struct FUN_004342b0_shell
     void LoadItemsFromArchive(void* archive);
 };
 Results_004342b0* __cdecl FUN_00ec43fb(void*, int, void*, void*, int);
-extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
+extern "C" void* __cdecl memcpy(void*, const void*, size_t);
 
 // @fnv 0x004342b0
 // pdb: ExtraDecalRefs::Copy | ExtraDataObjects.obj | retail, call graph, high
@@ -5045,7 +5046,7 @@ struct FUN_004331c0_rec
 {
     unsigned int key;
     unsigned char flag;
-    static void* __cdecl operator new(unsigned int);
+    static void* __cdecl operator new(size_t);
 };
 
 class FUN_005ae3d0_cls

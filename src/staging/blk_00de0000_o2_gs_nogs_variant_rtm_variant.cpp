@@ -1245,7 +1245,7 @@ class DFB550Object
 void Runtime_DestroySubobject_00dfb550(DFB550Object* pkObject);
 extern int hkaWaveletCompressedAnimationClass; // src: XBOX_RETAIL_PDB 0x0126ad90 (old: DAT_0126ad90/g_0126ad90)
 int* __cdecl Object_GetGlobalObjectAddress_00dfb560();
-inline void* operator new(unsigned int, void* pvWhere) throw()
+inline void* operator new(size_t, void* pvWhere) throw()
 {
     return pvWhere;
 }
@@ -2295,7 +2295,7 @@ class DFF2E0Object
   public:
     DFF2E0Object(DFF2E0FinishFlag flag);
 
-    static void* operator new(unsigned int, void* p)
+    static void* operator new(size_t, void* p)
     {
         return p;
     }
@@ -2331,7 +2331,7 @@ class DFF520Object
   public:
     DFF520Object(DFF520FinishFlag flag);
 
-    static void* operator new(unsigned int, void* p)
+    static void* operator new(size_t, void* p)
     {
         return p;
     }
@@ -3246,7 +3246,11 @@ extern "C" const char str_010c41f8[];
 int __cdecl hkKdTreeAabbQueryUtils_queryAabbIterative_00d1b930(void* processor, WorkItem* aabbIn, unsigned int* hitsOut, int maxHits);
 void __cdecl hkCpuKdTreeAabbJob(ExecutionContext* jobQueue, WorkQueue* nextJobOut);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" unsigned long DAT_0126835c;
+#else
 extern "C" unsigned long DAT_0126835c;
+#endif
 inline hkMonitorStream& hkMonitorStream::getInstance()
 {
     return *(hkMonitorStream*)TlsGetValue(DAT_0126835c);

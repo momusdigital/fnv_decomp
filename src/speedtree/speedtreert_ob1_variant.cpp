@@ -1,3 +1,6 @@
+#ifdef __clang__   // the placement new this file declares inside namespaces, for clang
+#include <new>
+#endif
 #include "../../include/MemoryManager.h"
 // LocalVec3: unit-local copy of the former shared stand-in Vec3. Same layout as NiPoint3; this unit defines inline bodies for both NiPoint3 and the stand-in in different forms (constructor/temporary, operand order), so one NiPoint3 cannot carry both.
 #include "../../include/NiPoint3.h"
@@ -1261,11 +1264,11 @@ float* FUN_00b0b830_Class::CIndexedGeometry_GetVertexWindWeights()
 }
 
 extern MemoryManager DAT_011f6238;
-inline void* operator new(unsigned int n)
+inline void* operator new(size_t n)
 {
     return DAT_011f6238.Allocate(n);
 }
-inline void* operator new[](unsigned int n)
+inline void* operator new[](size_t n)
 {
     return DAT_011f6238.Allocate(n);
 }
@@ -2001,7 +2004,7 @@ void __cdecl CSpeedTreeRT_SetError(const char* pError);
 extern MemoryManager g_kMemoryB05210;
 struct SpeedTreeRTB05210
 {
-    static void* operator new(unsigned int uiSize)
+    static void* operator new(size_t uiSize)
     {
         return g_kMemoryB05210.Allocate(uiSize);
     }
@@ -2213,7 +2216,8 @@ struct TreeHeapQ
     void MemoryManager_Deallocate(void*);
 };
 extern TreeHeapQ DAT_011f6238;
-inline void* operator new[](unsigned n)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* operator new[](size_t n)
 {
     return DAT_011f6238.Game_DoHeapAlloc(n);
 }
@@ -2221,6 +2225,7 @@ inline void operator delete[](void* p)
 {
     DAT_011f6238.MemoryManager_Deallocate(p);
 }
+#endif
 struct SpdLoadQ
 {
     bool CSpeedTreeRT_LoadTree_00b059e0(const char*, int);
@@ -2307,7 +2312,9 @@ inline void __cdecl std_char_traits_char_assign(char& destination, const char& s
 }
 
 void __cdecl FUN_00ec7c56();
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void*);
+#endif
 struct Alloc59;
 
 struct Global59
@@ -4067,7 +4074,9 @@ inline typename _Traits::char_type* copy_s(typename _Traits::char_type* _First1,
 }
 }
 
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void*);
+#endif
 template <class _Ty> class allocator
 {
   public:
@@ -5166,7 +5175,9 @@ inline typename _Traits::char_type* copy_s(typename _Traits::char_type* _First1,
 }
 }
 
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void*);
+#endif
 template <class _Ty> class allocator
 {
   public:
@@ -5246,15 +5257,19 @@ class ExceptionB07
 
 extern MemoryManager g_kMemoryManagerB07;
 
-inline void* operator new[](unsigned int uiSize)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* operator new[](size_t uiSize)
 {
     return g_kMemoryManagerB07.Allocate(uiSize);
 }
+#endif
 
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 inline void operator delete[](void* pvMem)
 {
     g_kMemoryManagerB07.Deallocate(pvMem);
 }
+#endif
 
 class WindMatrixB07
 {
@@ -6088,7 +6103,9 @@ inline typename _Traits::char_type* copy_s(typename _Traits::char_type* _First1,
 }
 }
 
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void*);
+#endif
 template <class _Ty> class allocator
 {
   public:
@@ -6623,7 +6640,7 @@ void* __cdecl memcpy(void*, const void*, unsigned int);
 void* __cdecl memmove(void*, const void*, unsigned int);
 int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
 int __cdecl memmove_s(void*, unsigned int, const void*, unsigned int);
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 void __cdecl operator delete(void*);
 struct SpdCharTraits
 {
@@ -7036,10 +7053,10 @@ void SpdWindReader::CSpeedTreeRT_ParseWindInfo(SpdParser* pFile)
     } while (nToken != 0x2af9);
 }
 
-extern "C" unsigned int __cdecl strlen(const char* pcString);
+extern "C" size_t __cdecl strlen(const char* pcString);
 extern "C" int __cdecl memcpy_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
 extern "C" int __cdecl memmove_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
-void* __cdecl operator new(unsigned int uiSize);
+void* __cdecl operator new(size_t uiSize);
 void __cdecl FUN_00ec7c56();
 namespace std {
 class bad_alloc
@@ -7329,10 +7346,12 @@ FUN_00b09ef0::FUN_00b09ef0(String strFilename) : String(strFilename)
 {}
 
 namespace fnv_00b09f90 {
-extern "C" unsigned int __cdecl strlen(const char* pcString);
+extern "C" size_t __cdecl strlen(const char* pcString);
 extern "C" int __cdecl memcpy_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
 extern "C" int __cdecl memmove_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
-void* __cdecl operator new(unsigned int uiSize);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t uiSize);
+#endif
 void __cdecl FUN_00ec7c56();
 namespace std {
 class bad_alloc
@@ -9807,10 +9826,12 @@ struct Pool
     void* Game_DoHeapAlloc(unsigned n);
 };
 extern Pool DAT_011f6238;
-inline void* __cdecl operator new[](unsigned n)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* __cdecl operator new[](size_t n)
 {
     return DAT_011f6238.Game_DoHeapAlloc(n);
 }
+#endif
 struct SpdTreeQ
 {
     int ai[9];
@@ -9861,7 +9882,7 @@ class Track_b0cd
   public:
     Track_b0cd();
     void CProjectedShadow_Parse(int cFile);
-    static void* operator new(unsigned int uiSize)
+    static void* operator new(size_t uiSize)
     {
         return g_kPoolB0CD.Game_DoHeapAlloc(uiSize);
     }
@@ -10801,7 +10822,7 @@ ElemEBB0& FUN_00b0ebb0_Iterator::ProcessEntries_00b0ebb0() const
 }
 }  // namespace fnv_00b0ebb0
 
-inline void* operator new(unsigned int, void* p)
+inline void* operator new(size_t, void* p)
 {
     return p;
 }
@@ -11131,14 +11152,16 @@ bool FUN_00b06180_Reader::ProcessAndTransformResult_00b06180()
 }  // namespace fnv_00b06180
 
 namespace fnv_00b06090 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void* _Ptr) throw();
+#endif
 namespace bufb060 {
 void FUN_00ec7c56();
 template <class T> inline void GvDestroyOne(T* _Ptr)
 {
     _Ptr->~T();
 }
-extern "C" unsigned int __cdecl strlen(const char* _Str);
+extern "C" size_t __cdecl strlen(const char* _Str);
 int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
@@ -12042,10 +12065,12 @@ struct HeapQ
     void* Game_DoHeapAlloc(size_t n);
 };
 extern HeapQ DAT_011f6238;
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 inline void* operator new[](size_t n)
 {
     return DAT_011f6238.Game_DoHeapAlloc(n);
 }
+#endif
 struct FUN_0044a4c0
 {
     int iAl;
@@ -12287,7 +12312,7 @@ struct FUN_00b0dfb0
         Init();
     }
     void Init();
-    static void* operator new(unsigned n)
+    static void* operator new(size_t n)
     {
         int aiA[41];
         aiA[0] = 0;
@@ -12535,14 +12560,16 @@ void Tree::CSpeedTreeRT_ParseSupplementalTexCoordInfo(Parser* pFile)
 }  // namespace fnv_00b0d810
 
 namespace fnv_00b0dfb0 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void* _Ptr) throw();
+#endif
 namespace vct0dfb0 {
 void FUN_00ec7c56();
 template <class T> inline void GvDestroyOne(T* _Ptr)
 {
     _Ptr->~T();
 }
-extern "C" unsigned int __cdecl strlen(const char* _Str);
+extern "C" size_t __cdecl strlen(const char* _Str);
 int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
@@ -14713,7 +14740,7 @@ struct InnerQ
 struct FUN_00b036d0;
 struct WrapQ
 {
-    static void* operator new(unsigned int n, MemoryManager& h)
+    static void* operator new(size_t n, MemoryManager& h)
     {
         return h.Allocate(n);
     }
@@ -14855,7 +14882,9 @@ inline typename _Traits::char_type* copy_s(typename _Traits::char_type* _First1,
 }
 }
 
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void*);
+#endif
 template <class _Ty> class allocator
 {
   public:
@@ -14967,10 +14996,12 @@ class ExceptionB07
 
 extern MemoryManager g_kMemoryManagerD04;
 
-inline void* operator new[](unsigned int uiSize)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* operator new[](size_t uiSize)
 {
     return g_kMemoryManagerD04.Allocate(uiSize);
 }
+#endif
 
 stdb07::string __cdecl IdvFormatString(const char* pField, ...);
 void __cdecl CSpeedTreeRT_SetError(const char* pError);

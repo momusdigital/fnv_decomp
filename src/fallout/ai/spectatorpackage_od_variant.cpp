@@ -230,8 +230,9 @@ void* FUN_009f8ae0Class::BSSimpleArray_SpectatorThreatInfo_1024_ctor(int aiReser
     return this;
 }
 
-namespace fnv_009f8b10 {
 extern int DAT_01093980;
+namespace fnv_009f8b10 {
+using ::DAT_01093980;
 // 0x01093980 is the threat-array vtable; 0x009f8d00 clears its 0x34-byte records.
 struct ThreatRecordArray
 {
@@ -1835,7 +1836,7 @@ struct FUN_006e3850
     unsigned int capacity;
     unsigned int count;
     unsigned int flags;
-    static __forceinline void* __cdecl operator new(unsigned int bytes)
+    static __forceinline void* __cdecl operator new(size_t bytes)
     {
         return Object_DispatchCommandFour(bytes);
     }
@@ -2079,7 +2080,7 @@ void Package8020::SpectatorPackage_Update(Actor* pOwner)
     FUN_004534f0(pOwner);
 }
 
-void* __cdecl operator new(unsigned int, void*);
+void* __cdecl operator new(size_t, void*);
 void __cdecl operator delete(void*, void*);
 
 struct Elem

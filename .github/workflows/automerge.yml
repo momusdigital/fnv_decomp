@@ -1,0 +1,41 @@
+# The auto-merge bot: merges a pull request into main when match (every function and data item identical) and gate
+# (better, nothing worse, nothing this repository does not take) both pass against main's current tip. See
+# tools/ci/automerge.py for the rules. Label a pull request `hold` to keep the bot off it.
+name: automerge
+
+on:
+  workflow_run:
+    workflows: [match]
+    types: [completed]
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: automerge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    # a fork with Actions enabled must not run this
+    if: github.repository == 'NoahBPeterson/fnv_recomp'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - name: Check out main's tools
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Merge what passes
+        env:
+          # a token of the owner's (optional): merges and re-runs made with it start workflows as a person's would
+          GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN || github.token }}
+        # one run carries the queue on (start a check again, wait for it, merge, the next one): the events that start
+        # the bot are not to be relied on (a fork runs no schedule, and a run's completion can go unreported)
+        run: python3 -I tools/ci/automerge.py --repo "$GITHUB_REPOSITORY" --loop 320

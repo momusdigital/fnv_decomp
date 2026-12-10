@@ -27,7 +27,7 @@ __declspec(nothrow) inline hkStringPtr::~hkStringPtr()
 
 
 
-inline void* operator new(unsigned int, void* p)
+inline void* operator new(size_t, void* p)
 {
     return p;
 }
@@ -932,7 +932,11 @@ void* __thiscall FUN_00e2e9e0_class::hkMemoryResourceHandle_ctor()
     return this;
 }
 
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C" int DAT_010eb2c4;
+#else
 extern int DAT_010eb2c4;
+#endif
 // The shared string header has no const-char constructor; retain its call here.
 void __cdecl hkStringPtr_ctor(hkStringPtr*, const char*);
 
@@ -1035,7 +1039,7 @@ struct Resource_e2ef
     unsigned short m_sReferenceCount;
     int unk08;
     Container_e2ef* m_parent;
-    static void* operator new(unsigned int nbytes) throw()
+    static void* operator new(size_t nbytes) throw()
     {
         Resource_e2ef* p = (Resource_e2ef*)ResourceHeap(*hkMemoryRouter_getInstance()).AllocateMemoryBlock(nbytes);
         p->m_usMemSizeAndFlags = (unsigned short)nbytes;

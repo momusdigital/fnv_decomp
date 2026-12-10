@@ -1,0 +1,84 @@
+# Build the progress site (tools/site/build.py: the burndown counts, their history, contributor points and where the
+# work is) and publish it with GitHub Pages. Counts only, no game code (see the builder's docstring). Pages must be set
+# to "Source: GitHub Actions" in the repository settings.
+# Merges made by the auto-merge bot use GITHUB_TOKEN, which does not start push workflows: the bot runs
+# `gh workflow run site.yml` after merging, and a daily run catches anything missed.
+name: site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "41 5 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # a fork with Actions enabled would run this too
+    if: github.repository == 'NoahBPeterson/fnv_recomp'
+    name: Build the site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0            # the history and the per-merge deltas are counted from git
+          persist-credentials: false
+      - name: List merged pull requests (for contributor points)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr list --repo "$GITHUB_REPOSITORY" --state merged --limit 1000 \
+            --json number,author,mergedAt,mergeCommit,title,body > "$RUNNER_TEMP/prs.json"
+      # what each merge changed never changes, and each blob's counts never change: both files are kept between runs
+      # (a new key per run saves the updated files; the newest is restored). Each file carries a version key and is
+      # recounted from git when it does not match.
+      - name: Restore the per-merge deltas and per-blob counts
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ runner.temp }}/credit.json
+            obj/burndown/blob_cache.json
+          key: site-counts-${{ github.run_id }}
+          restore-keys: site-counts-
+      - name: Build
+        run: |
+          python3 -I tools/site/build.py --out _site --repo "$GITHUB_REPOSITORY" --prs "$RUNNER_TEMP/prs.json" \
+            --credit-cache "$RUNNER_TEMP/credit.json" --jobs "$(nproc)"
+      - name: Save the per-merge deltas and per-blob counts
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ runner.temp }}/credit.json
+            obj/burndown/blob_cache.json
+          key: site-counts-${{ github.run_id }}
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        with:
+          path: _site
+
+  deploy:
+    if: github.repository == 'NoahBPeterson/fnv_recomp'
+    name: Publish to GitHub Pages
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

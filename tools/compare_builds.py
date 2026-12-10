@@ -23,7 +23,7 @@ compiles to fails.
                                       for tools/verified_eh.json, after a full build of HEAD_SHA against the game
 
 The rules (plan): only src/, include/, build/units.json and *.md files may change. With --trusted (a push to main, or
-a pull request opened by the repository owner) .github/, tools/ and LICENSE may change as well: this check cannot
+a pull request opened by the repository owner) .github/, tools/, LICENSE and .gitignore may change as well: this check cannot
 vouch for them, the owner verifies them with a full build_and_match.py run, and main is built against the game after every
 change. In build/units.json units pair up by source (and their order among units with the same source): units may be
 added, removed or reordered, change their compiler or their options (only those in FLAGS), bind names to addresses
@@ -38,12 +38,19 @@ verified_eh.json, EH code the owner has built against the game (the game places 
 check does not follow). Each function is listed once per unit, and its fold aliases must compile to exactly its code. Anything else
 (build/image_check.json, patches/, a symlink, a source outside src/ and third_party/) needs a maintainer.
 
+Data is held to the same standard: every item of a unit's data sections (from one symbol to the next, relocations
+resolved as for functions) that a name in build/units.json is bound to must be one of main's copies at that address,
+and the unit's other data (string literals, statics nothing binds) must be the same multiset as at main. A data item
+main does not define is accepted only when it is exactly the game's: same size and SHA-256 as in
+tools/ci/data_fingerprints.json (hashes only), or all zeros where the game holds zeros; otherwise it needs a maintainer.
+
 A file whose change is only in comments and whitespace inside lines (nothing else moves) cannot change any function,
 so its includers are not rebuilt; __LINE__ is used only to name static-assert typedefs, and a change that adds a new
 __LINE__ use is rebuilt in full. The compilers come from FNV_MSVC9_ROOT etc. as for build_and_match.py. Object files
 stay in a temporary folder and are deleted; results hold addresses and counts only.
 """
 import argparse
+import bisect
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -260,7 +267,7 @@ def plan(base, head, shard_size, max_shards, trusted=False):
     changed = sorted(k for k in set(fa) | set(fb) if fa.get(k) != fb.get(k))
     problems = []
     for f in changed:
-        if trusted and (f.startswith(('.github/', 'tools/')) or f == 'LICENSE'):
+        if trusted and (f.startswith(('.github/', 'tools/')) or f in ('LICENSE', '.gitignore')):
             continue   # the owner's own change: verified against the game (LICENSE is not code), not by this check
         if not (f.startswith(('src/', 'include/')) or f == RECIPE or (f.endswith('.md') and not f.startswith('.github/'))):
             problems.append('%s: outside what this check can vouch for (src/, include/, build/units.json, *.md)' % f)
@@ -473,7 +480,98 @@ def fingerprint(obj, unit, names, unwind=None):
     if unit.get('eh_tails'):
         out['eh'] = digest([section_digest(i, eh_names) for i in range(1, len(coff.sections))
                             if coff.sections[i]['name'].startswith(('.text$x', '.xdata'))])
+    out['data'] = data_items(coff, eh_names, target)
     return out
+
+
+def data_items(coff, names, target):
+    """What the object's data is, as the game would hold it: every item in a data section (initialised or not, from one
+    symbol to the next), with its relocations resolved as functions' are. An item a name in build/units.json is bound to
+    is keyed by that address: [digest, size, SHA-256 of its bytes once every relocation is an address (None if one is
+    not), whether those bytes are all zero]; the rest (string literals, statics nothing binds) are digests, compared as
+    a multiset per unit."""
+    bound, anon, by_section = {}, [], {}
+    for s in coff.symbols.values():
+        if s['section'] > 0 and not s['name'].startswith('.'):
+            by_section.setdefault(s['section'], []).append(s)
+    for i in range(1, len(coff.sections)):
+        sec = coff.sections[i]
+        name = sec['name']
+        if sec['flags'] & 0x20 or not sec['flags'] & 0xC0 or name.startswith(DATA_SKIP):
+            continue        # code, sections that hold no data (linker info), debug and EH sections (checked elsewhere)
+        syms = by_section.get(i, [])
+        starts = sorted({s['value'] for s in syms} | {0})
+        for k, start in enumerate(starts):
+            end = starts[k + 1] if k + 1 < len(starts) else len(sec['data'])
+            if end <= start:
+                continue
+            here = [s['name'] for s in syms if s['value'] == start]
+            address = next((names[n] for n in here if n in names), None)
+            relocs = [(o - start, kind, coff.symbols[ix]) for o, ix, kind in sec['relocs'] if start <= o < end]
+            resolved = [target(sym, names) for _o, _k, sym in relocs]
+            data, rest = linked(sec['data'][start:end], relocs, lambda sym, addend: target(sym, names, addend), address)
+            item = digest(name.split('$')[0], data, rest, [r for r in resolved if r[0] != 'address'])
+            if address is None:
+                anon.append(item)
+                continue
+            exact = None if any(r[0] != 'address' for r in resolved) or rest else hashlib.sha256(data).hexdigest()
+            bound.setdefault('0x%08x' % address, []).append([item, end - start, exact, not any(data)])
+    # a tentative definition in C (`int g;`) is a common symbol: no section, its size in value
+    for s in coff.symbols.values():
+        if s['section'] == 0 and s['value'] and s['storage'] == 2 and s['name'] in names:
+            bound.setdefault('0x%08x' % names[s['name']], []).append(
+                [digest('common', s['value']), s['value'], hashlib.sha256(bytes(s['value'])).hexdigest(), True])
+    return dict(bound=bound, anon=sorted(anon))
+
+
+DATA_SKIP = ('.debug', '.drectve', '.xdata', '.pdata', '.sxdata', '.text', '.voltbl', '.chks64', '.gfids', '.giats')
+DATA_FINGERPRINTS = Path(__file__).resolve().parent / 'ci' / 'data_fingerprints.json'
+
+
+def data_fingerprints():
+    """The game's data, for new definitions (tools/ci/make_data_fingerprints.py, made once from the executable; hashes
+    and ranges only): ({address: {size: first 16 hex digits of SHA-256}}, sorted [(first, end)] of the ranges the game
+    holds as zeros). Read from main's tools. Absent: every new definition needs a maintainer."""
+    try:
+        d = json.loads(DATA_FINGERPRINTS.read_text())
+    except (OSError, ValueError):
+        return {}, []
+    return ({int(k, 16): {int(n): h for n, h in v.items()} for k, v in d.get('items', {}).items()},
+            sorted((int(lo, 16), int(lo, 16) + n) for lo, n in d.get('zero', [])))
+
+
+def compare_data(da, db, copies, fingerprints):
+    """What is wrong with a unit's data at head: a bound item whose bytes are not one of main's copies (a new item:
+    not the game's, see new_data_ok), a bound item main defined here that no unit of the change defines, or unbound
+    items (string literals, statics) that are not the same multiset as main's. A list of short descriptions."""
+    da, db = da or dict(bound={}, anon=[]), db or dict(bound={}, anon=[])
+    out = []
+    for address, items in sorted(db['bound'].items()):
+        # several names may stand for one address (a COMDAT copy, a name per view of it): each must hold main's bytes
+        for it in items:
+            if address in copies['base']:
+                if it[0] not in copies['base'][address]:
+                    out.append('%s: its value changed' % address)
+            elif not new_data_ok(int(address, 16), it, fingerprints):
+                out.append('%s: a new definition the check cannot match to the game' % address)
+    for address in sorted(set(da['bound']) - set(db['bound'])):
+        if address not in copies['head']:
+            out.append('%s: no longer defined' % address)
+    if Counter(da['anon']) != Counter(db['anon']):
+        gone, new = Counter(da['anon']) - Counter(db['anon']), Counter(db['anon']) - Counter(da['anon'])
+        out.append('string literals or unnamed data changed (%d gone, %d new)' % (sum(gone.values()), sum(new.values())))
+    return out
+
+
+def new_data_ok(address, entry, fingerprints):
+    """A data item the change defines and main did not: accepted when it is exactly the game's (a size the fingerprints
+    list at its address, and the same hash), or all zeros inside one range the game holds as zeros."""
+    _digest, size, exact, zero = entry
+    items, zero_ranges = fingerprints
+    if exact is not None and items.get(address, {}).get(size) == exact[:16]:
+        return True
+    i = bisect.bisect_right(zero_ranges, (address, float('inf'))) - 1
+    return zero and i >= 0 and zero_ranges[i][0] <= address and address + size <= zero_ranges[i][1]
 
 
 def digest(*parts):
@@ -497,7 +595,8 @@ def build_side(repo, sha, indices, jobs, scratch):
         if error:
             return i, dict(error=error)
         try:
-            return i, dict(functions=fingerprint(obj, unit, names, unwind))
+            fp = fingerprint(obj, unit, names, unwind)
+            return i, dict(data=fp.pop('data'), functions=fp)
         except Exception as e:   # an object the comparison cannot read: report it
             return i, dict(error='cannot read the object: %s' % e)
         finally:
@@ -531,6 +630,12 @@ def shard(repo, base_sha, head_sha, plan_data, n, jobs):
             for address, fp in built.get(e[side], {}).get('functions', {}).items():
                 if address != 'eh':
                     copies[side].setdefault(address, {})[i] = fp
+    # every compiled copy of each bound data item, by address, as for functions: data may move between units
+    data_copies, fingerprints = {'base': {}, 'head': {}}, data_fingerprints()
+    for i, e in zip(ids, entries):
+        for side, built in (('base', base), ('head', head)):
+            for address, items in (built.get(e[side], {}).get('data') or {}).get('bound', {}).items():
+                data_copies[side].setdefault(address, set()).update(it[0] for it in items)
     rows = []
     for i, e in zip(ids, entries):
         a, b = base.get(e['base'], {}), head.get(e['head'], {})
@@ -554,11 +659,13 @@ def shard(repo, base_sha, head_sha, plan_data, n, jobs):
                 if set(copies['base'].get(k, {})) != set(copies['head'].get(k, {})) and \
                         any(fp[3] for side in copies.values() for fp in side.get(k, {}).values()):
                     moved_eh.append(k)
+            data_differs = compare_data(a.get('data'), b.get('data'), data_copies, fingerprints)
             # EH code the owner built against the game (tools/verified_eh.json) is accepted as it is
             eh_differs = e['base'] is not None and e['head'] is not None and fa.get('eh') != fb.get('eh') and \
                 fb.get('eh') not in verified.get(e['source'], ())
-            row.update(status='identical' if not differ and not moved_eh and not eh_differs else 'differs',
-                       differ=differ, eh_differs=eh_differs, moved_eh=moved_eh,
+            row.update(status='identical' if not differ and not moved_eh and not eh_differs and not data_differs
+                       else 'differs',
+                       differ=differ, eh_differs=eh_differs, moved_eh=moved_eh, data_differs=data_differs,
                        same_bytes=[k for k in differ if k in fb and fb[k][1] in
                                    {fp[1] for fp in copies['base'].get(k, {}).values()}],
                        unbound=sorted({n for k in differ for n in fb.get(k, [0, 0, []])[2]})[:20])
@@ -630,7 +737,7 @@ def report(plan_data, results, shard=None):
         lines += ['', '### Not built', '', '%d affected units have no result (a build job failed).' % len(missing)]
     if foreign:
         lines += ['', '%d result files were built for another plan or other commits and are not counted.' % len(foreign)]
-    for status, title in (('differs', 'Functions that compile differently'), ('does-not-compile', 'Does not compile'),
+    for status, title in (('differs', 'Functions or data that compile differently'), ('does-not-compile', 'Does not compile'),
                           ('base-failed', 'main itself failed to build (a problem with the check, not the change)')):
         if by.get(status):
             lines += ['', '### %s' % title, '']
@@ -642,9 +749,13 @@ def report(plan_data, results, shard=None):
                     if r.get('moved_eh'):
                         lines.append('- `%s`: these functions use EH code and moved to another unit; they have to stay in '
                                      'the unit that lists their EH tails: %s' % (r['source'], ', '.join(r['moved_eh'][:12])))
-                        if not r['differ'] and not r['eh_differs']:
+                        if not r['differ'] and not r['eh_differs'] and not r.get('data_differs'):
                             continue
-                    lines.append('- `%s`: %s' % (r['source'], what))
+                    if what:
+                        lines.append('- `%s`: %s' % (r['source'], what))
+                    if r.get('data_differs'):
+                        lines.append('- `%s`: its data: %s' % (r['source'], '; '.join(r['data_differs'][:8]) +
+                                     (' and %d more' % (len(r['data_differs']) - 8) if len(r['data_differs']) > 8 else '')))
                     if r.get('same_bytes'):
                         lines.append('  - the code bytes are the same in %d of these; only what they refer to changed'
                                      % len(r['same_bytes']))

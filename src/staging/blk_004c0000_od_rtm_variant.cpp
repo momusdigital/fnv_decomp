@@ -398,7 +398,7 @@ struct GlobalObject_0045cfe0
 };
 extern GlobalObject_0045cfe0 g_011c7100;
 void __cdecl TESRenderer_GetNPatchSegments();
-extern float DAT_0118945c;
+extern float g_fGRGamma;
 extern float DAT_011ad83c;
 extern char DAT_011c6fb8;
 extern double _gModifierZero;
@@ -512,7 +512,7 @@ struct FUN_004d5a90_Class
     int m_i4;
     float GetNegativeMagnitude();
 };
-extern "C" int __cdecl sprintf_s(char* destination, unsigned int size, const char* format, ...);
+extern "C" int __cdecl sprintf_s(char* destination, size_t size, const char* format, ...);
 extern const char DAT_01020d58[];
 struct FUN_0040c150
 {
@@ -1049,13 +1049,13 @@ struct FUN_0066b0d0_Helper
     void FUN_0066b0d0(int);
 };
 void Object_ProcessEntries_004def20();
-void* __cdecl operator new(unsigned int uiSize);
+void* __cdecl operator new(size_t uiSize);
 void __cdecl operator delete(void* pvMem);
 class C4DF040Object
 {
   public:
-    static void* operator new(unsigned int uiSize);
-    static void operator delete(void* pvMem, unsigned int);
+    static void* operator new(size_t uiSize);
+    static void operator delete(void* pvMem, size_t);
 };
 class C4DF040Point3
 {

@@ -1037,7 +1037,11 @@ struct InvShell
     void InventoryChanges_InitScripts();
     bool InventoryChanges_IsEmpty();
 };
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" char DAT_011ddf38 __asm__("_DAT_011ddf38");
+#else
 extern "C" char DAT_011ddf38;
+#endif
 StateShell* GetPathManager();
 void* TESActorBaseData_CreateTemplateActorBase(void*, void*);
 InvShell* FUN_004bf220(RefShell*);
@@ -1298,7 +1302,9 @@ class FactionReaction
     char m_ucRank;
 };
 
-void* __cdecl operator new(unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t);
+#endif
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 void __cdecl FNV_Warning(const char*, ...);
 

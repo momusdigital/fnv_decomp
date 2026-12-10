@@ -168,8 +168,9 @@ void RagdollInstance::hkaRagdollInstance_commonInit(const ObjectArrayLocalForm<R
             m_ppConstraints[i]->FUN_00c90510();
 }
 
-namespace fnv_00ce2600 {
 extern int DAT_010cb830;
+namespace fnv_00ce2600 {
+using ::DAT_010cb830;
 extern int DAT_0102e388;
 struct FnvRefObject
 {
@@ -760,7 +761,11 @@ template <class T> struct InitArray : ObjectArrayLocalForm<T>
         this->m_iCapacityState = 0x80000000;
     }
 };
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" int DAT_010cb830;
+#else
 extern "C" int DAT_010cb830;
+#endif
 
 struct FUN_00ce2510
 {

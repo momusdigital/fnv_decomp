@@ -349,6 +349,7 @@ void* MM::FUN_00cb30a0(unsigned int f)
     return this;
 }
 
+extern int DAT_012683c0;
 namespace fnv_00cb3860 {
 extern int DAT_010302bc;
 extern int DAT_01030394;
@@ -356,7 +357,7 @@ extern int DAT_010c879c;
 extern int DAT_0126810c;
 extern unsigned int DAT_012681bc;
 extern int DAT_012681fc;
-extern int DAT_012683c0;
+using ::DAT_012683c0;
 extern const void* vftable_bhkLiquidAction;
 struct FUN_00cb3860
 {
@@ -464,7 +465,7 @@ FUN_00c9fde0::FUN_00c9fde0()
 
 struct A51BF0Base
 {
-    static void* __cdecl operator new(unsigned int size);
+    static void* __cdecl operator new(size_t size);
 };
 
 extern int DAT_01030864;
@@ -1096,7 +1097,7 @@ struct TlsGuard_t
     }
 };
 
-inline void* operator new(unsigned int n)
+inline void* operator new(size_t n)
 {
     return Object_DispatchCommandFour(n);
 }
@@ -1767,7 +1768,7 @@ struct FUN_00cf2cb0
 {
     int unk0;
     unsigned short length;
-    static void* operator new(unsigned int count)
+    static void* operator new(size_t count)
     {
         Pool* pool = hkMemoryRouter_getInstance();
         FUN_00cf2cb0* p = (FUN_00cf2cb0*)pool->allocator->Allocate(224);
@@ -2516,7 +2517,7 @@ class CA0840Output
     CA0840Output() : m_pkTarget(0), m_fValue(DAT_010c72bc)
     {}
 
-    static void* operator new(unsigned int uiSize)
+    static void* operator new(size_t uiSize)
     {
         return g_memoryManager.Allocate(uiSize);
     }
@@ -2611,7 +2612,7 @@ struct FUN_00cb3860
         memory[-1] = offset;
         return memory;
     }
-    static void* operator new(unsigned int)
+    static void* operator new(size_t)
     {
         return align((unsigned char*)DAT_011f6238.Game_DoHeapAlloc(0x50));
     }
@@ -5204,7 +5205,7 @@ struct FUN_0094dbb0
     unsigned int unk0C;
     unsigned int unk10;
     FUN_0094dbb0();
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         return Object_DispatchCommandFour(size);
     }
@@ -6023,7 +6024,7 @@ struct S00ca0900_Shape
 {
     unsigned int unk00;
     unsigned short m_usMemSizeAndFlags;
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         Pool* pool = hkMemoryRouter_getInstance();
         S00ca0900_Shape* p = (S00ca0900_Shape*)pool->allocator->Allocate(0x20);
@@ -6207,7 +6208,7 @@ struct S00cb39d0_S_00cb3860
     S00cb39d0_S_00cb3860();
 };
 
-void* __cdecl operator new(unsigned int size, S00cb39d0_S_00aa3e40& manager, unsigned int allocationSize)
+void* __cdecl operator new(size_t size, S00cb39d0_S_00aa3e40& manager, unsigned int allocationSize)
 {
     unsigned char* ptr = static_cast<unsigned char*>(manager.Game_DoHeapAlloc(allocationSize));
     unsigned int address = reinterpret_cast<unsigned int>(ptr);

@@ -999,12 +999,15 @@ NiPixelData* __fastcall ReadDDSPixelData(NiDDSReader* reader, int, NiBinaryStrea
     return apPixelData;
 }
 
-namespace fnv_00a8dce0 {
-extern void(__stdcall* DAT_00fdf05c)(void*);
-extern void(__stdcall* DAT_00fdf100)(void*);
 extern int DAT_010a2484;
 extern const NiPixelFormat DAT_011aa180;
 extern const NiPixelFormat DAT_011aa1c8;
+namespace fnv_00a8dce0 {
+extern void(__stdcall* DAT_00fdf05c)(void*);
+extern void(__stdcall* DAT_00fdf100)(void*);
+using ::DAT_010a2484;
+using ::DAT_011aa180;
+using ::DAT_011aa1c8;
 extern const NiPixelFormat DAT_011aa210;
 extern const NiPixelFormat DAT_011aa258;
 extern const NiPixelFormat DAT_011aa2a0;

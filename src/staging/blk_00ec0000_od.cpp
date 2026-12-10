@@ -2536,7 +2536,7 @@ struct PlaybackMessage
     long cursorY;
 };
 
-extern "C" __declspec(dllimport) int __stdcall PeekMessageA(PlaybackMessage*, void*, unsigned int, unsigned int,
+extern "C" __declspec(dllimport) int __stdcall PeekMessageA(PlaybackMessage*, void*, size_t, size_t,
                                                             unsigned int);
 extern "C" __declspec(dllimport) int __stdcall TranslateMessage(const PlaybackMessage*);
 extern "C" __declspec(dllimport) long __stdcall DispatchMessageA(const PlaybackMessage*);

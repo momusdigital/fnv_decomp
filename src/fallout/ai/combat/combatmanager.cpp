@@ -97,7 +97,7 @@ void CombatManager::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     pThreatMap->ProcessAllProjectiles(apLoadGameBuffer);
 }
 
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 
 extern TESWorldSpace* BGSSaveLoadGlobalDataWorldspacePtr;
 
@@ -382,6 +382,7 @@ class TESPatrolPackageData;
 class TESTopic;
 class TESUseWeaponPackageData;
 class Tile;
+extern float DAT_0108d9b0;
 namespace fnv_00992d90 {
 struct CombatPlan;
 struct CombatBehavior;
@@ -418,7 +419,7 @@ struct FUN_00435de0_ctor
 float __cdecl CombatTimer_GetTimer();
 
 extern double _gModifierZero;
-extern float DAT_0108d9b0;
+using ::DAT_0108d9b0;
 extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting486;
 extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting485;
 extern SettingT_GameSettingCollection_ g_011ce72c;
@@ -1680,7 +1681,7 @@ bool ThreatManager::IsThreatWithinLimits(ThreatActor* apAttacker, ThreatActor* a
 
 extern "C" void* __cdecl memset(void* dest, int c, unsigned int count);
 
-extern int DAT_011f1590;
+extern int g_iCombatControllerCount;
 
 
 class SubClass_997600
@@ -1837,8 +1838,8 @@ class SubClass_997600
 CombatController::CombatController(Actor* apAttacker, int apCombatGroup, TESPackage* apCurrentPackage)
     : unkE8(static_cast<AnimIdle*>(0)), spCellDebugGeometry(static_cast<AnimIdle*>(0))
 {
-    float val = (DAT_011f1590 % 10) * (double)0.1f;
-    DAT_011f1590++;
+    float val = (g_iCombatControllerCount % 10) * (double)0.1f;
+    g_iCombatControllerCount++;
     this->unk80 = reinterpret_cast<ActorCombatGroup*>(apCombatGroup);
     this->unk84 = 0;
     this->unk88 = 0;

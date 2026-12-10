@@ -1253,7 +1253,7 @@ struct QueryLocal
 {
     unsigned int handle;
     QueryLocal();
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         return g_memoryManager.Allocate(size);
     }
@@ -3204,6 +3204,7 @@ void SunQueryAccum::PollQuery(unsigned int uiSlot)
     }
 }
 
+extern bool DAT_011f9fc2;
 namespace fnv_00b64570 {
 struct RenderFrustum
 {
@@ -3628,7 +3629,7 @@ struct CountView
 void __cdecl FUN_00b98380(int, int);
 void __cdecl FUN_00b6b790();
 void __cdecl BSRenderedTexture_StartOffscreen(int, NiRenderTargetGroup*);
-extern bool DAT_011f9fc2;
+using ::DAT_011f9fc2;
 struct LightingShaderView
 {
     void DebugShader_SetTextureToRender(NiRefObject*);
@@ -3742,7 +3743,7 @@ struct LocalCriticalSection
     ~LocalCriticalSection();
 };
 
-inline void* operator new[](unsigned n)
+inline void* operator new[](size_t n)
 {
     return g_memoryManager.Allocate(n);
 }
@@ -3823,7 +3824,7 @@ struct RefPtr
 struct FUN_00bd9120
 {
     void* state;
-    static void* operator new(unsigned n)
+    static void* operator new(size_t n)
     {
         return g_memoryManager.Allocate(n);
     }

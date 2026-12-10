@@ -1,3 +1,6 @@
+#ifdef __clang__   // the placement new this file declares inside namespaces, for clang
+#include <new>
+#endif
 extern int DAT_010a2970;
 
 #include "../../include/NiTMapItem.h"
@@ -573,8 +576,16 @@ struct FUN_00aa7300_Obj
     void MemoryPool_CheckFreeBlocks();
 };
 void MemoryPool_CheckPools(void);
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" void(__stdcall* DAT_00fdf05c)(void*);
+#else
 extern "C" void(__stdcall* DAT_00fdf05c)(void*);
+#endif
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" void(__stdcall* DAT_00fdf100)(void*);
+#else
 extern "C" void(__stdcall* DAT_00fdf100)(void*);
+#endif
 extern "C" void(__stdcall* DAT_00fdf1b4)(void*, int, int);
 extern "C" void(__stdcall* DAT_00fdf1c0)(void*);
 extern "C" void* DAT_011f6bfc;
@@ -1888,7 +1899,7 @@ struct VectorBadAlloc
     bool ownsMessage;
     VectorBadAlloc(const char*);
 };
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 // src: GUESS 0x0065f9e0 (confidence: medium)
 extern "C" inline ShortPoint* __cdecl Object_AllocateElementStorage_0065f9e0(unsigned int _Count, int)
 {
@@ -2741,7 +2752,7 @@ void* __thiscall S00aa8950_Obj::FUN_00aa8950(unsigned int flags)
     return this;
 }
 
-extern "C" unsigned int __cdecl strlen(const char*);
+extern "C" size_t __cdecl strlen(const char*);
 void* __cdecl std_allocator_SIdvLeafTexture_allocator_SIdvLeafTexture(unsigned int, int);
 
 namespace FnvControlStd {
@@ -2939,7 +2950,7 @@ FUN_00aaaa80::~FUN_00aaaa80()
 namespace fnv_00aaab90 {
 extern MemoryManager DAT_011f6238;
 extern "C" int __cdecl fclose(void*);
-extern "C" unsigned int __cdecl strlen(const char*);
+extern "C" size_t __cdecl strlen(const char*);
 extern "C" const char DAT_01011584[];
 char* __cdecl std_Traits_helper_copy_s_std_char_traits_char(char*, unsigned int, const char*, unsigned int);
 void* __cdecl std_allocator_SIdvLeafTexture_allocator_SIdvLeafTexture(unsigned int, int);
@@ -5213,7 +5224,7 @@ inline void Dead13()
     int a[13];
 }
 void __cdecl ReportAssertionViolation(const char* fname, int line);
-extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
+extern "C" void* __cdecl memcpy(void*, const void*, size_t);
 struct FGValueQ
 {
     float* data;
@@ -5444,7 +5455,7 @@ inline _OutIt _Copy_optS(_InIt _First, _InIt _Last, _OutIt _Dest, random_access_
                _Range_checked_iterator_tagS());
     return _Result;
 }
-extern "C" int __cdecl memmove_s(void* _Dst, unsigned int _DstSize, const void* _Src, unsigned int _MaxCount);
+extern "C" int __cdecl memmove_s(void* _Dst, size_t _DstSize, const void* _Src, size_t _MaxCount);
 template <class _InIt, class _OutIt, class _InOutItCat>
 inline _OutIt _Copy_optS(_InIt _First, _InIt _Last, _OutIt _Dest, _InOutItCat, _Scalar_ptr_iterator_tagS,
                          _Range_checked_iterator_tagS)
@@ -5764,8 +5775,10 @@ struct PoolX
     void MemoryManager_Deallocate(void* apMem);
 };
 extern "C" PoolX g_pool_011f6238;
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 inline void operator delete(void*, void*)
 {}
+#endif
 struct FUN_00aaec10
 {
     char b[0x3c];
@@ -6874,8 +6887,10 @@ void Ab0a30Owner::std_vector_FffModeGS_std_allocator_FffModeGS_resize(int a0)
 namespace fnv_00ab0a80 {
 void* __cdecl std_allocator_SIdvLeafTexture_allocator_SIdvLeafTexture(unsigned int, int);
 void __cdecl FUN_0064df10(void*, unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 inline void __cdecl operator delete(void*, void*)
 {}
+#endif
 struct AuxCont;
 struct ContainerBase
 {
@@ -7184,8 +7199,10 @@ struct FUN_0065ecd0_class
         sub.FUN_0065fb10(o.sub);
     }
 };
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 inline void operator delete(void*, void*)
 {}
+#endif
 // @fnv 0x00ab2490
 // src: GUESS 0x00ab2490 (confidence: low)
 void Runtime_AllocateStorage_00ab2490(FUN_0065ecd0_class* first, unsigned int count, const FUN_0065ecd0_class& val)
@@ -7425,7 +7442,7 @@ struct AllocationFailure : AllocationExceptionBase
     AllocationFailure(const char* _Message) throw() : AllocationExceptionBase(_Message)
     {}
 };
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 extern "C" inline char* __cdecl AllocateChecked(unsigned int _Count, int)
 {
     if (_Count <= 0)
@@ -9158,8 +9175,8 @@ void FUN_00ab9dc0_Vector::ProcessState_00ab9dc0()
 
 extern unsigned int DAT_010173f0;
 void __cdecl FUN_00ec7c56();
-extern "C" unsigned int __cdecl strlen(const char*);
-extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
+extern "C" size_t __cdecl strlen(const char*);
+extern "C" void* __cdecl memcpy(void*, const void*, size_t);
 void __cdecl operator delete(void*);
 template <class T> struct StdAllocator
 {
@@ -9643,8 +9660,10 @@ FUN_00aba060_It& FUN_00aba060_It::ProcessAndReturnValue_00aba060()
 
 namespace fnv_00aba0d0 {
 void* __cdecl std_allocator_SIdvLeafTexture_allocator_SIdvLeafTexture(unsigned int count, int hint);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 inline void __cdecl operator delete(void*, void*)
 {}
+#endif
 struct AbaAux
 {
     explicit AbaAux(const void* container) : container(container)
@@ -11719,7 +11738,9 @@ struct AllocationError
     int ownsMessage;
     AllocationError(const char* = 0);
 };
-void* __cdecl operator new(unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t);
+#endif
 // src: GUESS 0x0065e310 (confidence: medium)
 inline Vec3Item* __cdecl Array_AllocateElements12Checked(unsigned int _Count, int)
 {
@@ -12534,7 +12555,7 @@ inline _OutIt _Copy_optS(_InIt _First, _InIt _Last, _OutIt _Dest, random_access_
                _Range_checked_iterator_tagS());
     return _Result;
 }
-extern "C" int __cdecl memmove_s(void* _Dst, unsigned int _DstSize, const void* _Src, unsigned int _MaxCount);
+extern "C" int __cdecl memmove_s(void* _Dst, size_t _DstSize, const void* _Src, size_t _MaxCount);
 template <class _InIt, class _OutIt, class _InOutItCat>
 inline _OutIt _Copy_optS(_InIt _First, _InIt _Last, _OutIt _Dest, _InOutItCat, _Scalar_ptr_iterator_tagS,
                          _Range_checked_iterator_tagS)
@@ -13030,7 +13051,7 @@ inline _OutIt _Copy_optS(_InIt _First, _InIt _Last, _OutIt _Dest, random_access_
                _Range_checked_iterator_tagS());
     return _Result;
 }
-extern "C" int __cdecl memmove_s(void* _Dst, unsigned int _DstSize, const void* _Src, unsigned int _MaxCount);
+extern "C" int __cdecl memmove_s(void* _Dst, size_t _DstSize, const void* _Src, size_t _MaxCount);
 template <class _InIt, class _OutIt, class _InOutItCat>
 inline _OutIt _Copy_optS(_InIt _First, _InIt _Last, _OutIt _Dest, _InOutItCat, _Scalar_ptr_iterator_tagS,
                          _Range_checked_iterator_tagS)
@@ -13418,7 +13439,7 @@ inline _OutIt _Copy_optS(_InIt _First, _InIt _Last, _OutIt _Dest, random_access_
                _Range_checked_iterator_tagS());
     return _Result;
 }
-extern "C" int __cdecl memmove_s(void* _Dst, unsigned int _DstSize, const void* _Src, unsigned int _MaxCount);
+extern "C" int __cdecl memmove_s(void* _Dst, size_t _DstSize, const void* _Src, size_t _MaxCount);
 template <class _InIt, class _OutIt, class _InOutItCat>
 inline _OutIt _Copy_optS(_InIt _First, _InIt _Last, _OutIt _Dest, _InOutItCat, _Scalar_ptr_iterator_tagS,
                          _Range_checked_iterator_tagS)
@@ -17886,9 +17907,11 @@ S_0065eb90* __cdecl Object_ProcessAndReturnValue_00ab4520(S_0065eb90* _First, S_
 namespace fnv_00ab5ec0 {
 extern unsigned int DAT_010173f0;
 void __cdecl FUN_00ec7c56();
-extern "C" unsigned int __cdecl strlen(const char*);
-extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
+extern "C" size_t __cdecl strlen(const char*);
+extern "C" void* __cdecl memcpy(void*, const void*, size_t);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void*);
+#endif
 template <class T> struct StdAllocator
 {
     StdAllocator() throw()
@@ -19070,7 +19093,9 @@ struct FnvBadAlloc : FnvException
     virtual ~FnvBadAlloc() throw()
     {}
 };
-extern void* __cdecl operator new(unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+extern void* __cdecl operator new(size_t);
+#endif
 
 // src: GUESS 0x0064e430 (confidence: high)
 template <class T> inline T* __cdecl Array_AllocateElements16Checked(unsigned int count, T*)
@@ -19310,11 +19335,11 @@ void FnvBlockVector::InsertFilledElements_00abd2e0(FnvBlockIterator _Where, unsi
 }
 }  // namespace fnv_00abd2e0
 
-__forceinline void* operator new(unsigned int size)
+__forceinline void* operator new(size_t size)
 {
     return g_memoryManager.Allocate(size);
 }
-__forceinline void* operator new[](unsigned int size)
+__forceinline void* operator new[](size_t size)
 {
     return g_memoryManager.Allocate(size);
 }
@@ -19428,11 +19453,23 @@ struct GlobalObject_00aa8410
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
 };
 namespace IoTaskGlobals {
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" IOSemaphore* DAT_011f6bf8 __asm__("_DAT_011f6bf8");
+#else
 extern "C" IOSemaphore* DAT_011f6bf8;
+#endif
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" IOThread* DAT_011f6bf0 __asm__("_DAT_011f6bf0");
+#else
 extern "C" IOThread* DAT_011f6bf0;
+#endif
 }
 namespace IoTaskGlobals {
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" GlobalObject_0078d3b0* DAT_011f6c08 __asm__("_DAT_011f6c08");
+#else
 extern "C" GlobalObject_0078d3b0* DAT_011f6c08;
+#endif
 }
 // @fnv 0x00aa7eb0
 // src: COMMUNITY 0x00aa7eb0
@@ -19542,8 +19579,8 @@ void ReworkModel::ProcessEntries_00aad140(int idx, ReworkPair* bases)
 }
 
 void __cdecl operator delete(void*);
-extern "C" int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
-extern "C" int __cdecl memmove_s(void*, unsigned int, const void*, unsigned int);
+extern "C" int __cdecl memcpy_s(void*, size_t, const void*, size_t);
+extern "C" int __cdecl memmove_s(void*, size_t, const void*, size_t);
 struct SecureTraitsTag
 {
 };
@@ -20259,7 +20296,7 @@ inline SecureTag secure_category()
     SecureTag category;
     return category;
 }
-extern "C" int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
+extern "C" int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 inline char* secure_copy(char* dest, unsigned int size, const char* source, unsigned int count, SecureTag)
 {
     memcpy_s(dest, size, source, count);
@@ -20794,7 +20831,7 @@ void WordInsert::WordVector::InsertFilledElements_00abc320(Iterator _Where, unsi
     }
 }
 
-extern "C" int __cdecl memcpy_s(void* _Dst, unsigned int _DstSize, const void* _Src, unsigned int _MaxCount);
+extern "C" int __cdecl memcpy_s(void* _Dst, size_t _DstSize, const void* _Src, size_t _MaxCount);
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 void __cdecl FUN_00ec7c56();
 double __cdecl FUN_00ec6940(double);
@@ -21535,9 +21572,9 @@ extern unsigned int DAT_010173f0;
 extern char DAT_010a2d3c;
 extern void* DAT_010a2c38;
 void FUN_00ec7c56();
-extern "C" unsigned int __cdecl strlen(const char*);
-extern "C" int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
-extern "C" int __cdecl memmove_s(void*, unsigned int, const void*, unsigned int);
+extern "C" size_t __cdecl strlen(const char*);
+extern "C" int __cdecl memcpy_s(void*, size_t, const void*, size_t);
+extern "C" int __cdecl memmove_s(void*, size_t, const void*, size_t);
 extern MemoryManager DAT_011f6238;
 void* __cdecl std_allocator_SIdvLeafTexture_allocator_SIdvLeafTexture(unsigned int, int);
 inline void __cdecl GameFree(void* p)

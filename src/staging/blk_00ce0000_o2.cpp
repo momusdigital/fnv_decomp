@@ -846,7 +846,11 @@ void __cdecl hkMultiThreadCheck_staticInit()
 }
 }  // namespace fnv_00cf6b10
 
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C" int DAT_01268794;
+#else
 extern int DAT_01268794;
+#endif
 
 extern "C" __declspec(dllimport) void __stdcall FUN_00fdf05c(int value);
 extern "C" __declspec(dllimport) void __stdcall FUN_00fdf100(int value);
@@ -962,7 +966,7 @@ extern MemoryManager _g_memoryManager;
 class CF4840Saver
 {
   public:
-    void* operator new(unsigned int size)
+    void* operator new(size_t size)
     {
         return _g_memoryManager.Allocate(size);
     }
@@ -2683,7 +2687,7 @@ __forceinline hkMemoryAllocator& SelectionHeap(hkMemoryRouter& router) throw()
     return *router.m_heap;
 }
 
-inline void* __cdecl operator new(unsigned int, void* p)
+inline void* __cdecl operator new(size_t, void* p)
 {
     return p;
 }

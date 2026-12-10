@@ -6,9 +6,9 @@
 #include "dialogmenu_decls.h"
 class MediaSet;
 
-void* operator new(unsigned int) throw();
+void* operator new(size_t) throw();
 void operator delete(void*) throw();
-extern "C" int sprintf_s(char*, unsigned int, const char*, ...);
+extern "C" int sprintf_s(char*, size_t, const char*, ...);
 // pdb: class TaskQueueInterface, size 0x10 (here 0x1), 4 members
 class TaskQueueInterface
 {
@@ -104,14 +104,14 @@ bool Cmd_Default_Execute();
 
 class INISettingCollection;
 extern SettingT<INISettingCollection> DAT_011d8934;
-extern SettingT<GameSettingCollection> DAT_011d46fc;
+extern SettingT<GameSettingCollection> originalRuntimeFloatSetting1222;
 extern float DAT_011a008c;
 extern LocalDialogMenu* DAT_011d9510;
 extern int DAT_011d9508;
 
 FNV_STATIC_ASSERT(offsetof(InterfaceManager, kTutorialManager) == 0x4D4);
 
-extern SettingT<GameSettingCollection> DAT_011d3ee0, DAT_011d243c, DAT_011d318c;
+extern SettingT<GameSettingCollection> DAT_011d3ee0, originalRuntimeFloatSetting1220, originalRuntimeFloatSetting1223;
 extern float DAT_011d951c;
 extern unsigned int DAT_011d9594;
 extern bool DAT_011f21d0, DAT_011f21d1;

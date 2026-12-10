@@ -188,7 +188,7 @@ inline unsigned char NiPixelFormat::GetBitsPerPixel()
     return reinterpret_cast<const unsigned char*>(&unk00)[1];
 }
 
-inline void* __cdecl operator new(unsigned int, void* p) throw()
+inline void* __cdecl operator new(size_t, void* p) throw()
 {
     return p;
 }
@@ -218,7 +218,7 @@ unsigned char FUN_00e7cdf0_shell::NiDX9DepthStencilBufferData_HasValidDepthBuffe
 
 void __cdecl ReleaseStorage_00e7d1b0();
 
-void __cdecl operator delete(void* p, unsigned int size);
+void __cdecl operator delete(void* p, size_t size);
 
 struct FUN_00e7d230_cls
 {
@@ -900,18 +900,18 @@ void __thiscall NiD3DShader::UpdateFields_00e7c540()
     FUN_00e806c0();
 }
 
-extern int DAT_0126f590;
+extern int g_nLastId;
 
-// If DAT_0126f590 is set, calls the virtual function at offset 0x9c on p with 0 and clears DAT_0126f590 on success; returns 1 or 0.
+// If g_nLastId is set, calls the virtual function at offset 0x9c on p with 0 and clears g_nLastId on success; returns 1 or 0.
 // @fnv 0x00e7cca0
 // src: GAMEBRYO_LIB 0x00e7cca0
 unsigned char __cdecl NiDX9DepthStencilBufferData_SetNULLDepthStencilTarget(int* pObject)
 {
-    if (DAT_0126f590)
+    if (g_nLastId)
     {
         if (((long(__stdcall*)(void*, int))(*((void***)(*(void***)pObject + 0x9c / 4))))(pObject, 0) < 0)
             return 0;
-        DAT_0126f590 = 0;
+        g_nLastId = 0;
     }
     return 1;
 }
@@ -985,8 +985,9 @@ FUN_00e7d690_Class* FUN_00e7d690_Class::FUN_00e7d690(int flags)
     return this;
 }
 
-namespace fnv_00e7dbc0 {
 extern int DAT_010eeed4;
+namespace fnv_00e7dbc0 {
+using ::DAT_010eeed4;
 extern int DAT_010ef184;
 extern long volatile DAT_011f4400;
 extern int DAT_0126f5cc;
@@ -3612,7 +3613,7 @@ class BE7BBF0Source
 class BE7BBF0Item
 {
   public:
-    static void* operator new(unsigned int uiSize);
+    static void* operator new(size_t uiSize);
 
     BE7BBF0Item(BE7BBF0Source* pkSource, unsigned int uiIndex, void* pvContext) throw();
 
@@ -4485,11 +4486,12 @@ NiDX9TextureBufferData* __cdecl NiDX9TextureBufferData::Create_00e7d250(IDirect3
     return pkThis;
 }
 
+extern int DAT_010eeed4;
 namespace fnv_00e7d4e0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 
 extern int DAT_010ef06c;
-extern int DAT_010eeed4;
+using ::DAT_010eeed4;
 extern int DAT_0101dce4;
 extern volatile long DAT_011f4400;
 
@@ -4568,10 +4570,11 @@ int* __cdecl NiDX9ImplicitBufferData_GetRTTI()
     return &DAT_0126f5e0;
 }
 
+extern int DAT_010eeed4;
 namespace fnv_00e7d620 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 
-extern int DAT_010eeed4;
+using ::DAT_010eeed4;
 extern int DAT_0101dce4;
 extern volatile long DAT_011f4400;
 
@@ -7875,7 +7878,7 @@ __forceinline ModeItem404* const& GetNext(BlkListNodeView*& pos)
 struct FUN_00e7b260 : ModeItem404
 {
 
-    static void* operator new(unsigned int size) throw();
+    static void* operator new(size_t size) throw();
 
     FUN_00e7b260(S00e7b590_D3D* dev, int ctx, D3DDEVTYPE id, D3DFORMAT key, bool fullscreen, bool windowed) throw();
 };
@@ -8242,7 +8245,7 @@ struct Tex
 const char* NiXenonRenderer_GetD3DFormatString(int);
 void Object_DoNothing(const char*, ...);
 extern int DAT_0126f580;
-extern int DAT_0126f590;
+extern int g_nLastId;
 class RT
 {
   public:
@@ -8285,7 +8288,7 @@ bool RT::NiDX9ImplicitBufferData_Recreate(Swap* pkSwap)
     if (m_pkSurf)
         ReleaseSurf();
     DAT_0126f580 = 0;
-    DAT_0126f590 = 0;
+    g_nLastId = 0;
     if (m_pkSwap)
     {
         m_pkSwap->Release();
@@ -9798,7 +9801,7 @@ struct DisplayModeInfo
         list.AddHead(d.refresh);
         unk08 = NiDX9SystemDesc_GetBPPFromFormat(d.format);
     }
-    void* operator new(unsigned int size) throw()
+    void* operator new(size_t size) throw()
     {
         return Object_DispatchCommandFour(size);
     }
@@ -10270,6 +10273,7 @@ int* FUN_00e60660_Cls::ComputeValue_00e60660()
     return this ? &unk14 : 0;
 }
 
+extern bool DAT_0126f0d0;
 namespace fnv_00e68010 {
 using directx9::IDirect3DDevice9;
 using directx9::IDirect3DTexture9;
@@ -10283,7 +10287,7 @@ const char* GetErrorString(HRESULT hr);
 void DebugOut(const char* fmt, ...);
 
 extern unsigned int DAT_0126efc0;
-extern bool DAT_0126f0d0;
+using ::DAT_0126f0d0;
 
 static inline bool IsPowerOfTwo(unsigned int x)
 {
@@ -10461,7 +10465,7 @@ struct RTInfoZ : NiDX9RenderTargetInfo
         for (unsigned int n = 0; n < sizeof(*this) / sizeof(unsigned int); n++)
             puiData[n] = 0;
     }
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         return Object_DispatchCommandFour(size);
     }
@@ -11096,7 +11100,7 @@ NiDX9ImplicitDepthStencilBufferData* __cdecl NiDX9ImplicitDepthStencilBufferData
     }
 
     pkData->m_pkBuffer = reinterpret_cast<Ni2DBuffer*>(apkRenderer);
-    DAT_0126f590 = (int)pkData->m_pkSurface;
+    g_nLastId = (int)pkData->m_pkSurface;
 
     return pkData;
 }

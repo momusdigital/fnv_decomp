@@ -1233,7 +1233,7 @@ struct S_00d0d150_CollisionOutput {
     S_00d0d150_ToiInfo m_fTimeOfImpact;
 };
 
-inline void* __cdecl operator new(unsigned int, void* where) throw() { return where; }
+inline void* __cdecl operator new(size_t, void* where) throw() { return where; }
 
 template <class T>
 static __forceinline T* S_00d0d150_Array_expandByUnchecked(hkArrayBase<T>& self, int n);
@@ -3802,7 +3802,7 @@ struct FUN_00d10730 {
     FUN_00d10730();
     virtual ~FUN_00d10730();
 
-    static void operator delete(void* p, unsigned int nbytes)
+    static void operator delete(void* p, size_t nbytes)
     {
         FUN_00d10730* b = static_cast<FUN_00d10730*>(p);
         reinterpret_cast<D10730Allocator&>(hkMemoryRouter_getInstance().heap()).ReleaseBlock(p, b->m_usMemSizeAndFlags);
@@ -5311,6 +5311,7 @@ solveFull:
     return 0;
 }
 
+extern int DAT_010cd45c;
 namespace fnv_00d0d020 {
 // FUN_00d0d020 - node-spawning constructor (thiscall, one Owner* argument).
 //
@@ -5544,7 +5545,7 @@ struct Owner {
     int m_334;
 };
 
-extern int DAT_010cd45c;
+using ::DAT_010cd45c;
 
 hkMemoryRouter *__cdecl hkMemoryRouter_getInstance();
 void __cdecl hkArrayUtil__reserve(Allocator *mem, void *array, unsigned int numElem, unsigned int sizeElem);

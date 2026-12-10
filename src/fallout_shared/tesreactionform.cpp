@@ -227,7 +227,7 @@ TESReactionForm::~TESReactionForm()
 }
 
 void __cdecl operator delete(void*);
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 // @fnv 0x0048ca90
 // pdb: TESReactionForm::InitLoadGame | TESReactionForm.obj | retail, object-file run extension, low
 // pdb note: debug build links it to TESReactionForm::LoadGame
@@ -512,7 +512,11 @@ struct GlobalObject_0045cf30
 };
 extern SaveC400* DAT_011de45c;
 extern GlobalObject_0045cf30 DAT_011de4e8;
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C" const char str_0101d4c8[];
+#else
 extern const char str_0101d4c8[];
+#endif
 extern const char str_010153a0[];
 extern const char str_0101536c[];
 extern const char str_01015318[];

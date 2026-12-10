@@ -9,7 +9,7 @@
 ScriptFunctionInfo* GetFunctionByOpcode(SCRIPT_OUTPUT output);
 
 int BSstricmp(const char*, const char*);
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 extern TESForm* g_thePlayer;
 #include "../../include/BSSimpleList.h"
 struct ScriptInfo
@@ -235,7 +235,7 @@ extern CompileCommand DAT_0118e2f0[];
 
 extern unsigned DAT_011cadbc;
 
-extern const char* DAT_0118c594[];
+extern const char* g_expressionErrorStrings[];
 
 int ScriptCompiler_GetNextWord(CompileState*, CompileWord*, char*, unsigned*, unsigned char, int);
 
@@ -557,7 +557,7 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
 
         if (expression5.Modelloader_GetReferencedThis())
         {
-            ReportScriptError(apCompileData, DAT_0118c594[expression5.Modelloader_GetReferencedThis()]);
+            ReportScriptError(apCompileData, g_expressionErrorStrings[expression5.Modelloader_GetReferencedThis()]);
             return false;
         }
         int branchJump11 = ScriptCompiler_CountIfLines(apCompileData, apScriptLine);

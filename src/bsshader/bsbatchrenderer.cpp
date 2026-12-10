@@ -1,3 +1,6 @@
+#ifdef __clang__   // the placement new this file declares inside namespaces, for clang
+#include <new>
+#endif
 #include "../../include/BSShaderProperty.h"
 #include "../../include/NiTListItem.h"
 // bsshader/bsbatchrenderer.cpp: BSBatchRenderer and rendering helpers (43 functions)
@@ -433,6 +436,8 @@ void __cdecl BSRenderState_SetCullMode(int aiValue)
         ->CallSlot68WithField(aiValue, 0);
 }
 
+extern int DAT_011f94b8;
+extern int DAT_011ffa28;
 namespace fnv_00b98540 {
 struct FUN_00b98540_Dev
 {
@@ -465,8 +470,8 @@ struct FUN_00b98540_Dev
     virtual void SetState(unsigned int id, unsigned int value, int a, int b);
 };
 extern NiDX9Renderer* DAT_011f9508;
-extern int DAT_011f94b8;
-extern int DAT_011ffa28;
+using ::DAT_011f94b8;
+using ::DAT_011ffa28;
 
 // If no pending count, sets a device state (0xb5 or 0x9a) based on flag and renderer mode, then adds count to DAT_011ffa28.
 // @fnv 0x00b98540
@@ -1567,10 +1572,12 @@ void BSBatchRenderer_ForwardCall_00b998f0()
 }
 
 namespace fnv_00b9ac80 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 inline void* operator new(size_t, void* p)
 {
     return p;
 }
+#endif
 
 struct SortPt
 {
@@ -2700,7 +2707,7 @@ struct ItemValue
 };
 struct ActivePassNode
 {
-    static void* operator new(unsigned int n)
+    static void* operator new(size_t n)
     {
         return DAT_011f6238.Game_DoHeapAlloc(n);
     }
@@ -3404,12 +3411,15 @@ BSBatchRenderer::BSBatchRenderer(unsigned int auiPassCount, int aeBatchRendererC
 }
 
 
+extern int DAT_011ff9e8;
+extern int DAT_011ffa24;
+extern int DAT_011ffa28;
 namespace fnv_00b99e20 {
 extern unsigned char DAT_011f94a6;
 extern unsigned char DAT_011f9421;
-extern int DAT_011ffa28;
-extern int DAT_011ffa24;
-extern int DAT_011ff9e8;
+using ::DAT_011ffa28;
+using ::DAT_011ffa24;
+using ::DAT_011ff9e8;
 
 void FUN_00bbb840();
 bool BSShaderAccumulator_IsShadowPass(unsigned int);

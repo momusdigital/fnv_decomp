@@ -366,7 +366,7 @@ void FUN_0084ba70_Cls::NiTMap_int64_int_DeleteItem(void* arg)
     reinterpret_cast<Unk6b*>(reinterpret_cast<char*>(this) + 0xc)->FreeMemory(arg);
 }
 
-void* __cdecl operator new(unsigned int size);
+void* __cdecl operator new(size_t size);
 
 struct FUN_0084bb30_class
 {
@@ -1376,7 +1376,7 @@ void* __thiscall FUN_0084d270_class::FUN_0084d270(unsigned int flags)
 
 namespace fnv_0084d2a0 {
 extern "C" void* __cdecl NiMalloc(unsigned int);
-extern "C" void* __cdecl memset(void* dst, int c, unsigned int n);
+extern "C" void* __cdecl memset(void* dst, int c, size_t n);
 extern int DAT_0107f734;
 struct FUN_0084d2a0_t
 {
@@ -1777,7 +1777,7 @@ void TESSaveLoadGame::QueueFormForFinalization(TESForm* apForm)
         m_QueuedFormList.AddHead(apForm);
 }
 
-extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
+extern "C" void* __cdecl memcpy(void*, const void*, size_t);
 #pragma intrinsic(memcpy)
 
 unsigned int __fastcall BGSNumericIDIndex_GetNumericID(void*);
@@ -2364,7 +2364,7 @@ FUN_00857280::FUN_00857280(int x, int y, int z, char f)
     d = f;
 }
 
-void* __cdecl operator new(unsigned int size);
+void* __cdecl operator new(size_t size);
 void* __cdecl __memcpy(void* dst, const void* src, unsigned int count);
 // Allocates value + 2 bytes, copies the 2-byte value to the start of the block, and returns the block.
 // @fnv 0x0085ef80
@@ -2551,7 +2551,7 @@ struct Obj_b9971
     int m_08;
     int m_0c;
     Obj_b9971();
-    static void* operator new(unsigned int size) throw()
+    static void* operator new(size_t size) throw()
     {
         return FormHeap_Allocate(size);
     }
@@ -3082,7 +3082,7 @@ unsigned int __thiscall FUN_00859120_cls::TESSaveLoadGame_CheckNewReference(TESF
     return aiFlags;
 }
 
-extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
+extern "C" void* __cdecl memcpy(void*, const void*, size_t);
 extern char DAT_01080864;
 void __cdecl Warning_005b5e40(void*);
 
@@ -3523,7 +3523,7 @@ void FUN_0085fe80_cls::SetPair(FUN_0085fe80_pair aPair)
     m_158 = 1;
 }
 
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 void __cdecl operator delete(void*);
 void* __cdecl memset(void*, int, unsigned int);
 struct SaveMemberA

@@ -767,6 +767,8 @@ const char* __cdecl GetArg1String()
     return g_011fed88_arg1;
 }
 
+extern int DAT_010b0174;
+extern int DAT_010b0198;
 namespace fnv_00b8bea0 {
 
 struct ImageSpaceEffectShader
@@ -774,8 +776,8 @@ struct ImageSpaceEffectShader
     ImageSpaceEffectShader();
     ~ImageSpaceEffectShader();
 };
-extern int DAT_010b0174;
-extern int DAT_010b0198;
+using ::DAT_010b0174;
+using ::DAT_010b0198;
 struct FUN_00b8bea0 : ImageSpaceEffectShader
 {
     int* v0;
@@ -2244,7 +2246,7 @@ Derived::Derived()
 
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-inline void* __cdecl operator new(unsigned int size)
+inline void* __cdecl operator new(size_t size)
 {
     return Object_DispatchCommandFour(size);
 }

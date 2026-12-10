@@ -1,3 +1,6 @@
+#ifdef __clang__   // the placement new this file declares inside namespaces, for clang
+#include <new>
+#endif
 #include "../../../../../../include/hkArray.h"
 #include <xmmintrin.h>
 
@@ -1534,7 +1537,7 @@ struct SweepEndpoint {
     SweepEndpoint(unsigned short val, unsigned short idx) : m_uiFilterValue(val), m_usIndex(idx) {}
 };
 
-inline void* operator new(unsigned int, void* p) { return p; }
+inline void* operator new(size_t, void* p) { return p; }
 
 template <typename T>
 inline void S00d13950_constructWithCopy(T* p, int n, const T& t)
@@ -1620,7 +1623,9 @@ void hkp3AxisSweep::calcAabbCacheInternal(Blk* overlaps, unsigned int AabbCacheO
 }
 
 namespace fnv_00d13bd0 {
-inline void* operator new(unsigned int, void* p) { return p; }
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* operator new(size_t, void* p) { return p; }
+#endif
 struct SweepBase {
     const void** vtable;
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;

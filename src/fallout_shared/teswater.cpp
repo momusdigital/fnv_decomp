@@ -12,7 +12,7 @@ class WaterAccumulatorAllocation : public BSShaderAccumulator
 {
 public:
     WaterAccumulatorAllocation(int mode, unsigned int first, unsigned int last); // exe 0x00b660d0
-    static void operator delete(void* memory, unsigned int bytes); // exe 0x00aa1460
+    static void operator delete(void* memory, size_t bytes); // exe 0x00aa1460
 };
 
 #include "../../include/BGSPlaceableWater.h"
@@ -2016,8 +2016,8 @@ void FUN_004e5640_shell::TESWaterSystem_ResetStencilBitRefs()
 namespace fnv_004e7680 {
 struct A51BF0Base
 {
-    static void* operator new(unsigned int size);
-    static void operator delete(void*, unsigned int);
+    static void* operator new(size_t size);
+    static void operator delete(void*, size_t);
 };
 
 struct FUN_00a74480 : A51BF0Base
@@ -3789,6 +3789,7 @@ void WaterUpdate::TESWaterSystem_UpdateWaterSystem(NiCamera* apCamera, void* apN
     waterTime.FUN_00483710();
 }
 
+extern int DAT_011c7a68;
 namespace fnv_004e21b0 {
 struct WPtr
 {
@@ -4222,7 +4223,7 @@ struct WObj2
     void Release();
 };
 
-extern int DAT_011c7a68;
+using ::DAT_011c7a68;
 extern bool DAT_011c7a66;
 extern bool DAT_011c7a67;
 extern int DAT_011c7a6c;
@@ -5171,7 +5172,7 @@ struct Record
     int unka8;
     int unkac;
     Record();
-    static void* operator new(unsigned int);
+    static void* operator new(size_t);
 };
 struct List
 {
@@ -5342,8 +5343,8 @@ struct Update61
 };
 struct Shader61
 {
-    static void* operator new(unsigned int);
-    static void operator delete(void*, unsigned int);
+    static void* operator new(size_t);
+    static void operator delete(void*, size_t);
     Shader61();
     int unk000;
     int unk004;
@@ -5432,8 +5433,8 @@ struct Shader61
 };
 struct Material61
 {
-    static void* operator new(unsigned int);
-    static void operator delete(void*, unsigned int);
+    static void* operator new(size_t);
+    static void operator delete(void*, size_t);
     Material61();
     void NiStencilProperty_SetDrawMode(int);
     int unk00;
@@ -5560,8 +5561,8 @@ struct Node61
     int unk0d8;
     int unk0dc;
     int unk0e0;
-    static void* operator new(unsigned int);
-    static void operator delete(void*, unsigned int);
+    static void* operator new(size_t);
+    static void operator delete(void*, size_t);
     Node61();
     void NiAVObject_RemoveProperty(void*);
     void NiAVObject_AttachProperty(void*);
@@ -6494,6 +6495,7 @@ void Target5c80::TESWaterSystem_AddTESObjectToWaterGroup(void* apWaterRef, Objec
     }
 }
 
+extern int DAT_011c7a68;
 namespace fnv_004e6620 {
 struct ClearPtr
 {
@@ -6648,7 +6650,7 @@ struct OtherService
     void Object_DoNothing();
 };
 extern unsigned char DAT_01189624, DAT_011ad86e;
-extern int DAT_011c7a68;
+using ::DAT_011c7a68;
 extern ClearPtr DAT_011c7b68, DAT_011c7b64;
 
 struct WaterCleanup
@@ -7029,7 +7031,7 @@ class FUN_00b6abb0 : public NiMemObject
 
     FUN_00b6abb0();
     // NiMemObject's operator delete (0x00aa1460) takes the size; the shared header also declares a one-argument form.
-    static void operator delete(void*, unsigned int);
+    static void operator delete(void*, size_t);
 };
 
 struct Prop4e8
@@ -7669,6 +7671,7 @@ void FUN_004e8ec0_cls::UpdateWaterObjects()
 }
 }  // namespace fnv_004e8ec0
 
+extern bool DAT_011ff375;
 namespace fnv_004e9550 {
 extern NiPoint3 DAT_011a9478;
 struct Frustum9550
@@ -7876,7 +7879,7 @@ struct WRenderer
     void SetFromCamera(NiCamera*);
 };
 
-extern bool DAT_011ff375;
+using ::DAT_011ff375;
 struct WForm
 {
     bool TESObjectCELL_GetAttached();
@@ -10383,6 +10386,7 @@ void WaterSetup::TESWaterSystem_MTRenderSelectiveDepthTexture(WaterPass* apWater
 }
 }  // namespace fnv_004ec800
 
+extern bool DAT_011ff375;
 namespace fnv_004ecb60 {
 struct NiVisibleArray;
 struct FUN_004a0eb0
@@ -10449,7 +10453,7 @@ struct WaterPassRenderer
     void SetFromCamera(NiCamera*);
 };
 
-extern bool DAT_011ff375;
+using ::DAT_011ff375;
 void FUN_00b98380(int, int);
 struct WaterRenderData
 {

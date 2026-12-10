@@ -2123,7 +2123,7 @@ void TemporarySceneGraph::AttachTemporaryNode(NiAVObject* apObject, float afTime
         pTempNode->UpdateSceneObject();
     }
 }
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 
 struct G2
 {
@@ -8787,15 +8787,27 @@ namespace fnv_0045a370 {
 
 
 extern "C" SettingT_GameSettingCollection_ DAT_011d14c4;
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" SettingT_GameSettingCollection_ DAT_011cebb0 __asm__("_DAT_011cebb0");
+#else
 extern "C" SettingT_GameSettingCollection_ DAT_011cebb0;
+#endif
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" SettingT_GameSettingCollection_ DAT_011d12c0 __asm__("_DAT_011d12c0");
+#else
 extern "C" SettingT_GameSettingCollection_ DAT_011d12c0;
+#endif
 extern "C" SettingT_GameSettingCollection_ DAT_011d0ce4;
 extern "C" SettingT_GameSettingCollection_ DAT_011cfd40;
 struct QueueHelper
 {
     void ModelLoader_QueueModel_00444040(const char*, int, int, int, bool, bool, bool);
 };
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" QueueHelper* DAT_011c3b3c __asm__("_DAT_011c3b3c");
+#else
 extern "C" QueueHelper* DAT_011c3b3c;
+#endif
 int __cdecl BSsprintf(char*, int, const char*, ...);
 struct TextureLoader
 {

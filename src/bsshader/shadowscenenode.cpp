@@ -1,3 +1,6 @@
+#ifdef __clang__   // the placement new this file declares inside namespaces, for clang
+#include <new>
+#endif
 #include "../../include/NiTListItem.h"
 #include "../../include/NiTListItem.h"
 #include "../../include/NiTPointerListBase.h"
@@ -1587,7 +1590,7 @@ template <class T> struct RefPtr
 struct ShadowRenderTarget : RefObj
 {
     ShadowRenderTarget(int a);
-    static void* operator new(unsigned int);
+    static void* operator new(size_t);
     static void operator delete(void*);
     int unk08;
     int unk0c;
@@ -2387,7 +2390,7 @@ struct Fixed
 };
 struct Alloc
 {
-    static void* operator new(unsigned);
+    static void* operator new(size_t);
     static void operator delete(void*);
 };
 
@@ -3411,7 +3414,11 @@ struct LocalLock
             owner = 0;
     }
 };
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" LocalLock DAT_011f9ea0 __asm__("_DAT_011f9ea0"); extern "C++" LocalLock DAT_011f9ec0 __asm__("_DAT_011f9ec0");
+#else
 extern "C" LocalLock DAT_011f9ea0, DAT_011f9ec0;
+#endif
 struct LocalArray
 {
     virtual void v0();
@@ -4542,7 +4549,11 @@ struct GlobalObject_0096a2d0
             m_pOwnerObject = 0;
     }
 };
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" GlobalObject_0096a2d0 DAT_011f9ea0 __asm__("_DAT_011f9ea0");
+#else
 extern "C" GlobalObject_0096a2d0 DAT_011f9ea0;
+#endif
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int);
 
 struct ActiveLightList : public NiTPointerListBase<NiTPointerAllocator<unsigned int>, NiPointer<NiRefObject> >
@@ -4607,7 +4618,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 class S00b5cd00_Light
 {
   public:
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         return Object_DispatchCommandFour(size);
     }
@@ -4847,7 +4858,11 @@ struct S00b5d9f0_Lock
     void __thiscall BSSpinLock_Lock(int spin);
 };
 
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C" S00b5d9f0_Lock DAT_011f9ec0;
+#else
 extern S00b5d9f0_Lock DAT_011f9ec0;
+#endif
 extern int DAT_011f9ec4;
 
 class S00b5d9f0_Obj
@@ -4913,15 +4928,20 @@ void __fastcall QueueObjectUpdate(ShadowSceneNode* self, int, S00b5d9f0_Obj* obj
 }
 
 class NiCullingProcess;
+extern float DAT_011ad824;
+extern float DAT_01200500;
+extern float DAT_01200504;
 namespace fnv_00b5e870 {
 extern "C" void _ReadWriteBarrier();
 extern "C" void _ReadBarrier();
 extern "C" void _WriteBarrier();
 
-void* operator new(unsigned int, void* p)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* operator new(size_t, void* p)
 {
     return p;
 }
+#endif
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* Addend);
 
@@ -5130,7 +5150,7 @@ extern int DAT_011ad868;
 
 extern int DAT_011f91d8;
 
-extern float DAT_011ad824;
+using ::DAT_011ad824;
 
 extern Vec4f DAT_011fa2a0;
 
@@ -5142,9 +5162,9 @@ extern Vec4f DAT_011fa280;
 
 extern Vec4f DAT_011fa290;
 
-extern float DAT_01200504;
+using ::DAT_01200504;
 
-extern float DAT_01200500;
+using ::DAT_01200500;
 
 extern float DAT_01200558;
 

@@ -581,7 +581,7 @@ struct SpawnedMgr
 struct SpawnedObject
 {
     SpawnedObject();
-    void* operator new(unsigned int sz)
+    void* operator new(size_t sz)
     {
         return Object_DispatchCommandFour(sz);
     }
@@ -1585,7 +1585,7 @@ struct Pool_b899a0
     void __thiscall FUN_00aa3e90(void* p);
 };
 extern Pool_b899a0 DAT_011f6238;
-inline void* operator new[](unsigned int size, Pool_b899a0& pool)
+inline void* operator new[](size_t size, Pool_b899a0& pool)
 {
     return pool.Game_DoHeapAlloc(size);
 }
@@ -1626,7 +1626,7 @@ struct Shape_b899a0 : NiRefObject
 {
     Shape_b899a0(unsigned short usVertices, Pt3_b899a0* pkVertex, void* pkNormal, Col_b899a0* pkColor, void* pkTexture, unsigned short usNumTextureSets,
                  unsigned int eNBTMethod, unsigned short usTriangles, unsigned short* pusTriList);
-    void* operator new(unsigned int size)
+    void* operator new(size_t size)
     {
         return Object_DispatchCommandFour(size);
     }
@@ -2144,7 +2144,7 @@ extern Bound DAT_011f4288;
 extern Camera* DAT_011f95d8;
 extern Vec4 DAT_011fa2a0;
 extern NiPoint3 DAT_011f474c;
-extern float DAT_011ff8a8;
+extern float waterCameraZ;
 extern float DAT_011ff8b4[];
 extern const double runtimeInitializationDouble6;
 extern bool DAT_011F941E;
@@ -2265,7 +2265,7 @@ void Shader::SkyShader_SetupGeometryConstants(float apState)
     value.w = 0.0f;
     out8c8 = value;
     if (mode == 5)
-        out8c8.z = -DAT_011ff8a8 / runtimeInitializationDouble6;
+        out8c8.z = -waterCameraZ / runtimeInitializationDouble6;
     if (property->kind == 3)
     {
         strength = property->strength;

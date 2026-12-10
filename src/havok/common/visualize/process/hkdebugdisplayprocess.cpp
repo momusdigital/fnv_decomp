@@ -149,7 +149,7 @@ struct S_00ddcb90_RefObj
     short m_sReferenceCount;
     virtual ~S_00ddcb90_RefObj() throw()
     {}
-    void* operator new(unsigned int nbytes)
+    void* operator new(size_t nbytes)
     {
         S_00ddcb90_RefObj* b = static_cast<S_00ddcb90_RefObj*>(hkMemoryRouter_getInstance()->heap().AllocateMemoryBlock(nbytes));
         b->m_usMemSizeAndFlags = (unsigned short)nbytes;
@@ -789,7 +789,11 @@ struct S_00ddcbc0_Factory
 };
 
 extern "C" S_00ddcbc0_Factory* DAT_01269cd0;
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" void* DAT_01269cdc __asm__("_DAT_01269cdc");
+#else
 extern "C" void* DAT_01269cdc;
+#endif
 
 // @fnv 0x00ddcbc0
 // src: COMMUNITY 0x00ddcbc0

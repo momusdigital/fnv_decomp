@@ -1,3 +1,6 @@
+#ifdef __clang__   // the placement new this file declares inside namespaces, for clang
+#include <new>
+#endif
 #define FNV64_HKVECTOR4_PACKET_BODIES
 #define FNV64_HKVECTOR4_OWN_CONVERSION
 #define FNV64_HKVECTOR4_OWN_SETADD4_consthkVector4_consthkVector4
@@ -2396,7 +2399,7 @@ FUN_00b2e330_It& FUN_00b2e330_It::UpdateState_00b2e330(int _Off)
 // Supplied other-agent string helper model reused with credit; new record copy below.
 namespace record_model {
 extern const unsigned int DAT_010173f0;
-extern "C" unsigned int __cdecl strlen(const char* _Str);
+extern "C" size_t __cdecl strlen(const char* _Str);
 int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
@@ -2783,7 +2786,7 @@ record_model::FUN_00b2e680* __cdecl Object_ProcessAndReturnValue_00b2e500(record
 }
 
 void FormHeapFreeAndLog_00401030(void* p);
-inline void* operator new(unsigned int, void* p)
+inline void* operator new(size_t, void* p)
 {
     return p;
 }
@@ -4854,7 +4857,7 @@ void VecQ::UpdateState_00b33bd0(CItQ _Where, unsigned _Count, const ElQ& _Val)
 }  // namespace fnv_00b33bd0
 
 namespace buyUShort {
-extern "C" unsigned int __cdecl strlen(const char* _Str);
+extern "C" size_t __cdecl strlen(const char* _Str);
 int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
@@ -5390,7 +5393,7 @@ void __cdecl Object_ProcessState_00b35ca0(unsigned int* first, unsigned count, c
 namespace fnv_00b35ce0 {
 // Supplied other-agent vector model reused withcredit; new swap/move helpers below.
 namespace asgnb36 {
-extern "C" unsigned int __cdecl strlen(const char* _Str);
+extern "C" size_t __cdecl strlen(const char* _Str);
 int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
@@ -6185,7 +6188,7 @@ asgnb36::AsVector* __cdecl Object_ProcessAndReturnValue_00b35ce0(asgnb36::AsVect
 namespace fnv_00b35da0 {
 // Supplied other-agent vector model reused withcredit; new swap/move helpers below.
 namespace asgnb36 {
-extern "C" unsigned int __cdecl strlen(const char* _Str);
+extern "C" size_t __cdecl strlen(const char* _Str);
 int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
@@ -7063,7 +7066,7 @@ unsigned short* __cdecl Object_ProcessAndReturnValue_00b35e60(unsigned short* fi
 namespace fnv_00b35f60 {
 // Reuses the supplied other-agent vector helper model with credit; new copy wrapper below.
 namespace asgnb36 {
-extern "C" unsigned int __cdecl strlen(const char* _Str);
+extern "C" size_t __cdecl strlen(const char* _Str);
 int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
@@ -7726,12 +7729,14 @@ asgnb36::AsVector* __cdecl Object_ProcessAndReturnValue_00b35f60(asgnb36::AsVect
 
 namespace fnv_00b361b0 {
 void FormHeapFreeAndLog_00401030(void* p);
-inline void* operator new(unsigned int, void* p)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* operator new(size_t, void* p)
 {
     return p;
 }
 inline void operator delete(void*, void*)
 {}
+#endif
 inline void FreeQ(void* p)
 {
     FormHeapFreeAndLog_00401030(p);
@@ -7788,12 +7793,14 @@ void Runtime_ProcessEntries_00b361b0(ElemQ* first, unsigned int n, const ElemQ& 
 }  // namespace fnv_00b361b0
 
 namespace fnv_00b368d0 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 inline void* __cdecl operator new(size_t, void* p) throw()
 {
     return p;
 }
 inline void __cdecl operator delete(void*, void*) throw()
 {}
+#endif
 void __cdecl FormHeapFreeAndLog_00401030(void* p);
 struct S00b368d0_Buf
 {
@@ -7865,12 +7872,14 @@ S00b368d0_Elem* __cdecl Runtime_ProcessEntries_00b368d0(S00b368d0_Elem* first, S
 }  // namespace fnv_00b368d0
 
 namespace fnv_00b369f0 {
-inline void* operator new(unsigned int, void* p)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* operator new(size_t, void* p)
 {
     return p;
 }
 inline void operator delete(void*, void*)
 {}
+#endif
 inline void FreeQ(void* p)
 {
     FormHeapFreeAndLog_00401030(p);
@@ -7953,12 +7962,14 @@ ElemQ* __cdecl Runtime_ProcessEntries_00b369f0(ElemQ* first, ElemQ* last, ElemQ*
 }  // namespace fnv_00b369f0
 
 namespace fnv_00b36bf0 {
-inline void* operator new(unsigned int, void* p)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* operator new(size_t, void* p)
 {
     return p;
 }
 inline void operator delete(void*, void*)
 {}
+#endif
 inline void FreeQ(void* p)
 {
     FormHeapFreeAndLog_00401030(p);
@@ -8046,12 +8057,14 @@ ElemQ* __cdecl Runtime_ProcessEntries_00b36bf0(ElemQ* first, ElemQ* last, ElemQ*
 }  // namespace fnv_00b36bf0
 
 namespace fnv_00b36d70 {
-inline void* operator new(unsigned int, void* p)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* operator new(size_t, void* p)
 {
     return p;
 }
 inline void operator delete(void*, void*)
 {}
+#endif
 inline void FreeQ(void* p)
 {
     FormHeapFreeAndLog_00401030(p);
@@ -9973,7 +9986,7 @@ namespace fnv_00b3e520 {
 // Supplied other-agent string helper model reused with credit; new record copy below.
 namespace record_model {
 extern const unsigned int DAT_010173f0;
-extern "C" unsigned int __cdecl strlen(const char* _Str);
+extern "C" size_t __cdecl strlen(const char* _Str);
 int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
@@ -10391,12 +10404,14 @@ record_model::FUN_00b2e680* __cdecl Object_ProcessAndReturnValue_00b3e520(record
 }  // namespace fnv_00b3e520
 
 namespace fnv_00b3e5b0 {
-inline void* operator new(unsigned int, void* p)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* operator new(size_t, void* p)
 {
     return p;
 }
 inline void operator delete(void*, void*)
 {}
+#endif
 struct StrQ
 {
     void* p;
@@ -10752,7 +10767,7 @@ namespace fnv_00b2e3f0 {
 // Supplied other-agent string helper model reused with credit; new record copy below.
 namespace record_model {
 extern const unsigned int DAT_010173f0;
-extern "C" unsigned int __cdecl strlen(const char* _Str);
+extern "C" size_t __cdecl strlen(const char* _Str);
 int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
@@ -11460,7 +11475,7 @@ void VecQ::UpdateState_00b34450(CItQ _Where, unsigned _Count, const ElQ& _Val)
 
 namespace fnv_00b36600 {
 namespace asgnb36 {
-extern "C" unsigned int __cdecl strlen(const char* _Str);
+extern "C" size_t __cdecl strlen(const char* _Str);
 int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
@@ -12335,10 +12350,12 @@ void __thiscall FUN_00b357d0::UpdateState_00b37190(FUN_00b357d0& o)
 }  // namespace fnv_00b37190
 
 namespace fnv_00b3c3f0 {
-extern "C" unsigned int __cdecl strlen(const char* pcString);
+extern "C" size_t __cdecl strlen(const char* pcString);
 extern "C" int __cdecl memcpy_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
 extern "C" int __cdecl memmove_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
-void* __cdecl operator new(unsigned int uiSize);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t uiSize);
+#endif
 unsigned int __cdecl FUN_00ec7c56();
 namespace std {
 class bad_alloc
@@ -12653,14 +12670,16 @@ void* MakeError_b3c3()
 }  // namespace fnv_00b3c3f0
 
 namespace fnv_00b326e0 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void* _Ptr) throw();
+#endif
 namespace valb326 {
 void FUN_00ec7c56();
 template <class T> inline void GvDestroyOne(T* _Ptr)
 {
     _Ptr->~T();
 }
-extern "C" unsigned int __cdecl strlen(const char* _Str);
+extern "C" size_t __cdecl strlen(const char* _Str);
 int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
@@ -13611,14 +13630,16 @@ FUN_00b326e0::FUN_00b326e0(GvAlloc<unsigned short> _Al) : GvAuxBase<GvAlloc<unsi
 }  // namespace fnv_00b326e0
 
 namespace fnv_00b35a90 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void* _Ptr) throw();
+#endif
 namespace cpyb35a {
 void FUN_00ec7c56();
 template <class T> inline void GvDestroyOne(T* _Ptr)
 {
     _Ptr->~T();
 }
-extern "C" unsigned int __cdecl strlen(const char* _Str);
+extern "C" size_t __cdecl strlen(const char* _Str);
 int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
@@ -15982,7 +16003,7 @@ namespace fnv_00b3a050 {
 extern unsigned int DAT_010173f0;
 namespace treeb3a {
 void FUN_00ec7c56();
-extern "C" unsigned int __cdecl strlen(const char* _Str);
+extern "C" size_t __cdecl strlen(const char* _Str);
 int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
@@ -16435,14 +16456,16 @@ void TrTree::ProcessEntries_00b3a050(TrNode* _Rootnode)
 }  // namespace fnv_00b3a050
 
 namespace fnv_00b3d830 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void* _Ptr) throw();
+#endif
 namespace vct3d830 {
 void FUN_00ec7c56();
 template <class T> inline void GvDestroyOne(T* _Ptr)
 {
     _Ptr->~T();
 }
-extern "C" unsigned int __cdecl strlen(const char* _Str);
+extern "C" size_t __cdecl strlen(const char* _Str);
 int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
@@ -17542,7 +17565,7 @@ template <class T> struct Constructed
     T value;
     Constructed(const T& source) : value(source)
     {}
-    static void* operator new(unsigned int, void* storage)
+    static void* operator new(size_t, void* storage)
     {
         return storage;
     }

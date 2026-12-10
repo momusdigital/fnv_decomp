@@ -22,7 +22,7 @@ struct NiNode;
 
 extern BSFaceGenManager* DAT_011d59e8;
 void BSFaceGenManager_InitializeSystem();
-extern "C" void* memset(void*, int, unsigned int);
+extern "C" void* memset(void*, int, size_t);
 #include "../../../include/TESRace.h"
 #include "../../../include/ENUM_FORM_ID.h"
 #include "../../../include/SEX.h"
@@ -444,8 +444,8 @@ using ::AutoMemContext;
 struct Sol
 {
     char pad[0x10];
-    static void* operator new(unsigned int);
-    static void operator delete(void*, unsigned int);
+    static void* operator new(size_t);
+    static void operator delete(void*, size_t);
     Sol();
     unsigned int BSFaceGenModel_GetString();
     void LoadModelTexture(void* apEGTFilename);
@@ -465,7 +465,7 @@ struct GO45CFE0
     char* FUN_004503f0();
 };
 
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 void __cdecl operator delete(void*);
 
 
@@ -517,6 +517,7 @@ void BSFaceGenManager_LockFaceGenAccess()
     DAT_011d59dc = DAT_011d59dc + 1;
 }
 
+extern int DAT_011d59dc;
 namespace fnv_00652160 {
 struct GlobalObject_0044fae0
 {
@@ -524,7 +525,7 @@ struct GlobalObject_0044fae0
 };
 
 extern GlobalObject_0044fae0 g_011d5a9c;
-extern int DAT_011d59dc;
+using ::DAT_011d59dc;
 
 // Calls FUN_0044b130 on g_011d5a9c; if it returns true, increments DAT_011d59dc, and returns that result.
 // @fnv 0x00652160
@@ -1697,8 +1698,8 @@ struct NarrowString
 class FaceGenAlphaProperty
 {
   public:
-    static void* operator new(unsigned int stSize);
-    static void operator delete(void* pMem, unsigned int);
+    static void* operator new(size_t stSize);
+    static void operator delete(void* pMem, size_t);
     FaceGenAlphaProperty();
     void IncRefCount();
     void DecRefCount();
@@ -2484,8 +2485,8 @@ struct FGModelCacheEntry
     const char* pcKey;
     void* m_pRenderedNodeEntry;
     unsigned int ulFadeStartTimeTick;
-    static void* operator new(unsigned int);
-    static void operator delete(void*, unsigned int);
+    static void* operator new(size_t);
+    static void operator delete(void*, size_t);
     FGModelCacheEntry();
 };
 struct MapH
@@ -3546,7 +3547,7 @@ struct FG652_NPC
 float __cdecl BSFaceGenManager_GetFaceCoordValue(FaceGenMatrix<float>*, int, int, int);
 void __cdecl BSFaceGenManager_SetFaceCoordValue(FaceGenMatrix<float>*, int, int, int, float);
 void __cdecl BSFaceGenManager_OffsetFaceGenCoord(void*, void*, void*, void*);
-extern int DAT_011d59f0;
+extern int xg_iCoordValue;
 extern bool DAT_011d59e1;
 
 struct FG652_Actor
@@ -3686,7 +3687,7 @@ void BSFaceGenManager_CycleFaceGenCoordValue(FG652_Actor* apActor)
     FaceGenMatrix<float> kC3[4];
     pNPC4->FUN_00603ad0(kA);
     pNPC4->FUN_00603ad0(kB9);
-    float fAge8 = BSFaceGenManager_GetFaceCoordValue(kA, 0, 0, DAT_011d59f0);
+    float fAge8 = BSFaceGenManager_GetFaceCoordValue(kA, 0, 0, xg_iCoordValue);
     if (DAT_011d59e1)
     {
         fAge8 += (double)0.1f;
@@ -3699,7 +3700,7 @@ void BSFaceGenManager_CycleFaceGenCoordValue(FG652_Actor* apActor)
         if (fAge8 <= -10.0)
             DAT_011d59e1 = true;
     }
-    BSFaceGenManager_SetFaceCoordValue(kB9, 0, 0, DAT_011d59f0, fAge8);
+    BSFaceGenManager_SetFaceCoordValue(kB9, 0, 0, xg_iCoordValue, fAge8);
     BSFaceGenManager_OffsetFaceGenCoord(kA, kB9, kC3, 0);
     FG652_Node* pNodeVal = apActor->GetNode3D(0);
     for (int i4 = 0; i4 < 2; i4++)
@@ -4412,7 +4413,7 @@ struct FUN_00a75650 : NiExtraData
     // Preserve the complete extra-data allocation represented by the original local base.
     char faceGenExtraDataStorage[0x4c - sizeof(NiExtraData)];
     FUN_00a75650();
-    static void operator delete(void*, unsigned int);
+    static void operator delete(void*, size_t);
 };
 // Constructor maps to the game's property constructor.
 struct FG547NewProperty

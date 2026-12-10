@@ -3449,7 +3449,9 @@ struct LocationDescriptor
 };
 typedef char _sizecheck_PackageLocation[sizeof(LocationDescriptor) == 12 ? 1 : -1];
 
-void* __cdecl operator new(unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t);
+#endif
 
 struct FUN_00670b30 : LocationDescriptor
 {
@@ -6489,7 +6491,7 @@ FUN_0067b170_cls* FUN_0067b170_cls::UpdateState_0067b170()
     return this;
 }
 
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 struct FUN_0067f030
 {
     int kind;
@@ -6748,7 +6750,7 @@ void PackageCopy::CopyFromPackage(TESForm* apCopy)
     ePROCEDURE_TYPE = ((PackageAccessor*)p)->NiAVObject_GetParent();
 }
 
-extern "C" void* _alloca(unsigned int);
+extern "C" void* _alloca(size_t);
 void* ourMemset(void*, int, unsigned int);
 struct PkgFile
 {
@@ -10489,8 +10491,16 @@ struct Obj : Slots64
     float Actor_GetEyeLevel();
 };
 
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" char DAT_011ca248 __asm__("_DAT_011ca248");
+#else
 extern "C" char DAT_011ca248;
+#endif
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" char DAT_011ca244 __asm__("_DAT_011ca244");
+#else
 extern "C" char DAT_011ca244;
+#endif
 extern "C" char DAT_011cde98;
 struct Package
 {
@@ -11512,10 +11522,18 @@ class TESPackageExt : public TESPackage
     V* __thiscall TESPackage_GetEscortTargetForPackage(V* apActor, bool abSkipExistingFollowers);
     bool __thiscall FUN_00674d40();
 };
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" V* _g_thePlayer __asm__("__g_thePlayer");
+#else
 extern "C" V* _g_thePlayer;
+#endif
 extern "C" V* DAT_011d6580;
 extern "C" Setting originalRuntimeFloatSetting1307;
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" Handler* g_dataHandler __asm__("_g_dataHandler");
+#else
 extern "C" Handler* g_dataHandler;
+#endif
 extern "C" NumberSingleton DAT_011cdad0;
 extern "C" MessageSetting g_011d3d54;
 extern "C" void __cdecl IsValidPickTarget();
@@ -12432,8 +12450,10 @@ class Form679
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 Form679* __cdecl TESForm_GetFormByNumericID(unsigned int);
 void __cdecl FNV_Warning(const char*, ...);
-void* __cdecl operator new(unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t);
 void __cdecl operator delete(void*);
+#endif
 class FUN_0067f030
 {
   public:

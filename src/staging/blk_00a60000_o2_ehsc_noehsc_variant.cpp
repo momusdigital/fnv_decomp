@@ -82,7 +82,7 @@ struct FUN_00a72590_Class
 };
 struct A51BF0Base
 {
-    static void* __cdecl operator new(unsigned int);
+    static void* __cdecl operator new(size_t);
 };
 void* NiPointLight_CreateObject();
 extern void _NiFree(void*);
@@ -933,7 +933,7 @@ struct FUN_0040fbf0_Class
     void BSSpinLock_Lock(int);
 };
 extern FUN_00a615c0_Class* DAT_011f4468;
-extern FUN_0040fbf0_Class DAT_011f4480;
+extern FUN_0040fbf0_Class g_spinLock;
 extern int DAT_011f4484;
 void __cdecl BSTexturePalette_RemoveAll();
 class BA643B0BinaryStream
@@ -1295,7 +1295,7 @@ struct NodeA616
     NodeA616(EntryA616* entry, NodeA616* next) : m_entry(entry), m_next(next)
     {}
 
-    static void* operator new(unsigned int uiSize)
+    static void* operator new(size_t uiSize)
     {
         return ((FUN_00a5e3a0_Helper*)&_g_memoryManager)->Game_DoHeapAlloc(uiSize);
     }
@@ -1642,7 +1642,7 @@ class FUN_007613f0
     FUN_007613f0() throw();
     ~FUN_007613f0() throw()
     {}
-    static void* operator new[](unsigned int uiSize)
+    static void* operator new[](size_t uiSize)
     {
         return ((FUN_00a5e3a0_Helper*)&DAT_011f6238)->Game_DoHeapAlloc(uiSize);
     }
