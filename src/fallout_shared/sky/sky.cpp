@@ -66,7 +66,7 @@ class GameSettingCollection;
 using ::SettingT;
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting76;
 extern NiColor DAT_011a9b7c;
-void* operator new(unsigned int);
+void* operator new(size_t);
 
 // Additional out-of-line accessors used by this unit are absent from TESWeather.h.
 class WeatherAccessMethods : public TESWeather
@@ -2662,12 +2662,14 @@ void Sky::UpdateWeather_0063d1d0()
     UpdateHDRValues();
 }
 
+extern float DAT_011ad880;
 namespace fnv_0063a630 {
 
 extern Setting g_011ccb8c;
 extern unsigned char DAT_011f426c;
 extern bool DAT_011F941E;
-extern float DAT_011ad87c, DAT_011ad880;
+extern float DAT_011ad87c;
+using ::DAT_011ad880;
 // These two out-of-line flag setters are not declared by include/NiNode.h.
 // Extend its API here without repeating the scene-node layout or virtual table.
 // The allocation overloads retain sized exception cleanup: the inherited
@@ -2676,8 +2678,8 @@ class SkySceneNodeMethods : public NiNode
 {
   public:
     SkySceneNodeMethods(unsigned short);
-    static void* operator new(unsigned int);
-    static void operator delete(void*, unsigned int);
+    static void* operator new(size_t);
+    static void operator delete(void*, size_t);
     void BSMultiBoundNode_SetCullingMode(bool);
     void NiAVObject_SetSelectiveUpdate(bool);
 };

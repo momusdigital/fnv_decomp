@@ -140,7 +140,7 @@ template<class T> inline NiPointer<T>& NiPointer<T>::operator=(const NiPointer& 
 template<class T> inline NiPointer<T>::operator T*() const { return m_pObject; }
 template<class T> inline T* NiPointer<T>::operator->() const { return m_pObject; }
 
-extern "C" void __cdecl operator delete(void*, unsigned int);
+extern "C" void __cdecl operator delete(void*, size_t);
 
 struct FUN_00b81290_class
 {
@@ -180,7 +180,7 @@ FUN_00b8d580_Class* __thiscall FUN_00b8d580_Class::FUN_00b8d580(unsigned int aui
 
 void FUN_00c03a20();
 
-void __cdecl operator delete(void* p, unsigned int size);
+void __cdecl operator delete(void* p, size_t size);
 
 struct FUN_00b91b50
 {
@@ -200,7 +200,7 @@ FUN_00b91b50* FUN_00b91b50::Method(bool abFree)
 
 void __cdecl FUN_00b92450();
 
-void __cdecl operator delete(void* p, unsigned int size);
+void __cdecl operator delete(void* p, size_t size);
 
 struct FUN_00b924d0_class
 {
@@ -287,6 +287,8 @@ FUN_00b8d6c0_class* __thiscall FUN_00b8d6c0_class::FUN_00b8d6c0(int aiFlags)
     return this;
 }
 
+extern int DAT_010b083c;
+extern int DAT_010b0860;
 namespace fnv_00b8d700 {
 struct ImageSpaceEffectShader
 {
@@ -298,8 +300,8 @@ struct FUN_00b8d700
     ImageSpaceEffectShader shader;
     FUN_00b8d700();
 };
-extern int DAT_010b083c;
-extern int DAT_010b0860;
+using ::DAT_010b083c;
+using ::DAT_010b0860;
 // @fnv 0x00b8d700
 // pdb: ImageSpaceShaderAlphaMult::`scalar deleting destructor' | ImageSpaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ImageSpaceShaderBlend::ImageSpaceShaderBlend
@@ -331,14 +333,16 @@ FUN_00b8d950_class* __thiscall FUN_00b8d950_class::SetVtableAndProcessState_00b8
     return this;
 }
 
+extern int DAT_010b0b78;
+extern int DAT_010b0b98;
 namespace fnv_00b8d990 {
 struct ImageSpaceEffectShader
 {
     ImageSpaceEffectShader();
     ~ImageSpaceEffectShader();
 };
-extern int DAT_010b0b98;
-extern int DAT_010b0b78;
+using ::DAT_010b0b98;
+using ::DAT_010b0b78;
 struct FUN_00b8d990 : public ImageSpaceEffectShader
 {
     FUN_00b8d990();
@@ -357,7 +361,7 @@ FUN_00b8d990::FUN_00b8d990()
 extern int DAT_010b0b78;
 extern int DAT_010b0b98;
 void FUN_00c03a20();
-void __cdecl operator delete(void* p, unsigned int size);
+void __cdecl operator delete(void* p, size_t size);
 
 struct FUN_00b8daa0_class
 {
@@ -527,9 +531,11 @@ FUN_00b8e280_class* __thiscall FUN_00b8e280_class::FUN_00b8e280(bool abFree)
     return this;
 }
 
-namespace fnv_00b8e2c0 {
-extern int DAT_010b1640;
 extern int DAT_010b1620;
+extern int DAT_010b1640;
+namespace fnv_00b8e2c0 {
+using ::DAT_010b1640;
+using ::DAT_010b1620;
 struct ImageSpaceEffectShader
 {
     ImageSpaceEffectShader();
@@ -551,6 +557,8 @@ FUN_00b8e2c0::FUN_00b8e2c0()
 }
 }  // namespace fnv_00b8e2c0
 
+extern int DAT_010b211c;
+extern int DAT_010b2140;
 namespace fnv_00b8ee20 {
 struct ImageSpaceEffectShader
 {
@@ -559,8 +567,8 @@ struct ImageSpaceEffectShader
     void SetSize(unsigned int);
 };
 
-extern int DAT_010b2140;
-extern int DAT_010b211c;
+using ::DAT_010b2140;
+using ::DAT_010b211c;
 
 struct FUN_00b8ee20_class : ImageSpaceEffectShader
 {
@@ -768,14 +776,16 @@ FUN_00b8f8f0_class* __thiscall FUN_00b8f8f0_class::FUN_00b8f8f0(bool abFree)
     return this;
 }
 
+extern int DAT_010b2d8c;
+extern int DAT_010b2db0;
 namespace fnv_00b8f930 {
 struct ImageSpaceEffectShader
 {
     ImageSpaceEffectShader();
     ~ImageSpaceEffectShader();
 };
-extern int DAT_010b2db0;
-extern int DAT_010b2d8c;
+using ::DAT_010b2db0;
+using ::DAT_010b2d8c;
 struct FUN_00b8f930 : public ImageSpaceEffectShader
 {
     char pad[0x94];
@@ -817,9 +827,11 @@ FUN_00b8fa40_class::FUN_00b8fa40_class(bool abDelete)
         operator delete(this, 0xd0);
 }
 
-namespace fnv_00b8fa80 {
-extern int DAT_010b2f50;
 extern int DAT_010b2f30;
+extern int DAT_010b2f50;
+namespace fnv_00b8fa80 {
+using ::DAT_010b2f50;
+using ::DAT_010b2f30;
 struct ImageSpaceEffectShader
 {
     ImageSpaceEffectShader();
@@ -859,9 +871,11 @@ void* __thiscall FUN_00b8fba0_class::FUN_00b8fba0(int aiFlags)
     return this;
 }
 
-namespace fnv_00b8fbe0 {
-extern int DAT_010b30e0;
 extern int DAT_010b30c0;
+extern int DAT_010b30e0;
+namespace fnv_00b8fbe0 {
+using ::DAT_010b30e0;
+using ::DAT_010b30c0;
 struct ImageSpaceEffectShader
 {
     ImageSpaceEffectShader();
@@ -902,9 +916,11 @@ FUN_00b8fd00_Class* __thiscall FUN_00b8fd00_Class::FUN_00b8fd00(bool abFree)
     return this;
 }
 
-namespace fnv_00b8fd40 {
-extern int DAT_010b3268;
 extern int DAT_010b3244;
+extern int DAT_010b3268;
+namespace fnv_00b8fd40 {
+using ::DAT_010b3268;
+using ::DAT_010b3244;
 struct ImageSpaceEffectShader
 {
     ImageSpaceEffectShader();
@@ -943,9 +959,11 @@ FUN_00b8fe60_class* __thiscall FUN_00b8fe60_class::FUN_00b8fe60(bool abFree)
     return this;
 }
 
-namespace fnv_00b8fea0 {
 extern int DAT_010b33cc;
 extern int DAT_010b33f0;
+namespace fnv_00b8fea0 {
+using ::DAT_010b33cc;
+using ::DAT_010b33f0;
 struct ImageSpaceEffectShader
 {
     ImageSpaceEffectShader();
@@ -987,14 +1005,16 @@ FUN_00b8ffb0_class* __thiscall FUN_00b8ffb0_class::SetVtableAndProcessState_00b8
     return this;
 }
 
+extern int DAT_010b3574;
+extern int DAT_010b3598;
 namespace fnv_00b8fff0 {
 struct ImageSpaceEffectShader
 {
     ImageSpaceEffectShader();
     ~ImageSpaceEffectShader();
 };
-extern int DAT_010b3574;
-extern int DAT_010b3598;
+using ::DAT_010b3574;
+using ::DAT_010b3598;
 struct FUN_00b8fff0 : public ImageSpaceEffectShader
 {
     FUN_00b8fff0();
@@ -1051,10 +1071,14 @@ FUN_00b91780_shell* __thiscall FUN_00b91780_shell::FUN_00b91780(bool abFree)
     return this;
 }
 
-namespace fnv_00b917c0 {
-extern "C" void __cdecl operator delete(void*, unsigned int);
-extern int DAT_010b4de8;
 extern int DAT_010b4dc8;
+extern int DAT_010b4de8;
+namespace fnv_00b917c0 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+extern "C" void __cdecl operator delete(void*, size_t);
+#endif
+using ::DAT_010b4de8;
+using ::DAT_010b4dc8;
 struct ImageSpaceEffectShader
 {
     void* vtbl;
@@ -1097,14 +1121,16 @@ int FUN_00b918c0_Class::FUN_00b918c0(bool abFree)
     return (int)this;
 }
 
+extern int DAT_010b4f60;
+extern int DAT_010b4f80;
 namespace fnv_00b91900 {
 struct ImageSpaceEffectShader
 {
     ImageSpaceEffectShader();
     ~ImageSpaceEffectShader();
 };
-extern int DAT_010b4f60;
-extern int DAT_010b4f80;
+using ::DAT_010b4f60;
+using ::DAT_010b4f80;
 struct FUN_00b91900 : ImageSpaceEffectShader
 {
     FUN_00b91900();
@@ -1162,6 +1188,8 @@ FUN_00b91cb0_class* __thiscall FUN_00b91cb0_class::FUN_00b91cb0(unsigned char fl
     return this;
 }
 
+extern int DAT_010b5620;
+extern int DAT_010b5640;
 namespace fnv_00b91e40 {
 struct ImageSpaceEffectShader
 {
@@ -1232,8 +1260,8 @@ struct ImageSpaceEffectShader
     int ff8;
     int ffc;
 };
-extern int DAT_010b5640;
-extern int DAT_010b5620;
+using ::DAT_010b5640;
+using ::DAT_010b5620;
 struct FUN_00b91e40 : ImageSpaceEffectShader
 {
     FUN_00b91e40();
@@ -1267,9 +1295,11 @@ FUN_00b91f50_class* __thiscall FUN_00b91f50_class::FUN_00b91f50(bool abFree)
     return this;
 }
 
-namespace fnv_00b92180 {
 extern int DAT_010b57b0;
 extern int DAT_010b57d0;
+namespace fnv_00b92180 {
+using ::DAT_010b57b0;
+using ::DAT_010b57d0;
 struct ImageSpaceEffectShader
 {
     ImageSpaceEffectShader();
@@ -1293,7 +1323,7 @@ FUN_00b92180::FUN_00b92180()
 extern int DAT_010b57b0;
 extern int DAT_010b57d0;
 void FUN_00c03a20();
-void __cdecl operator delete(void* p, unsigned int size);
+void __cdecl operator delete(void* p, size_t size);
 struct FUN_00b92290_shell
 {
     FUN_00b92290_shell* __thiscall FUN_00b92290(bool flag);
@@ -1754,9 +1784,11 @@ void* __thiscall FUN_00b93bb0_class::FUN_00b93bb0(bool abFree)
     return this;
 }
 
-namespace fnv_00b93bf0 {
-extern int DAT_010b7278;
 extern int DAT_010b7258;
+extern int DAT_010b7278;
+namespace fnv_00b93bf0 {
+using ::DAT_010b7278;
+using ::DAT_010b7258;
 struct ImageSpaceEffectShader
 {
     void* m_ppVirtualMethodTable;
@@ -1800,9 +1832,11 @@ FUN_00b93d00_Class* __thiscall FUN_00b93d00_Class::FUN_00b93d00(bool abFree)
     return this;
 }
 
-namespace fnv_00b93d40 {
 extern int DAT_010b73f4;
 extern int DAT_010b7418;
+namespace fnv_00b93d40 {
+using ::DAT_010b73f4;
+using ::DAT_010b7418;
 struct ImageSpaceEffectShader
 {
     ImageSpaceEffectShader();
@@ -1930,14 +1964,16 @@ int* __thiscall FUN_00b94240_Class::FUN_00b94240(bool abFree)
     return (int*)this;
 }
 
+extern int DAT_010b7a2c;
+extern int DAT_010b7a50;
 namespace fnv_00b94280 {
 struct ImageSpaceEffectShader
 {
     ImageSpaceEffectShader();
     ~ImageSpaceEffectShader();
 };
-extern int DAT_010b7a2c;
-extern int DAT_010b7a50;
+using ::DAT_010b7a2c;
+using ::DAT_010b7a50;
 struct FUN_00b94280_class : public ImageSpaceEffectShader
 {
     FUN_00b94280_class();
@@ -11066,7 +11102,7 @@ struct ISParam : ISEffectParam
 
     ISParam();
     void Init(int aiVSize, int aiPSize);
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         return g_memMgr.Allocate(size);
     }
@@ -13088,13 +13124,23 @@ bool FUN_00b98970_shell::HasListedItemInRange(unsigned int aMin, unsigned int aM
     return false;
 }
 
+extern float DAT_011ffe7c;
+extern float DAT_011ffe80;
+extern float DAT_011ffe84;
+extern float DAT_011ffe8c;
+extern float DAT_011ffe90;
+extern float DAT_011ffe94;
 namespace fnv_00b9b540 {
 extern float DAT_011ffe48;
 extern float DAT_011ffe4c, DAT_011ffe50;
 extern float DAT_011ffe5c, DAT_011ffe60;
 extern float DAT_011ffe6c, DAT_011ffe70;
-extern float DAT_011ffe7c, DAT_011ffe80, DAT_011ffe84;
-extern float DAT_011ffe8c, DAT_011ffe90, DAT_011ffe94;
+using ::DAT_011ffe7c;
+using ::DAT_011ffe80;
+using ::DAT_011ffe84;
+using ::DAT_011ffe8c;
+using ::DAT_011ffe90;
+using ::DAT_011ffe94;
 
 struct PassConstants
 {
@@ -13264,7 +13310,7 @@ FUN_00b8d4d0::~FUN_00b8d4d0()
 
 struct Header6c
 {
-    static void* operator new(unsigned int n);
+    static void* operator new(size_t n);
     virtual void h0();
     int hdr_00_4, hdr_00_8, hdr_00_c, hdr_00_10, hdr_00_14, hdr_00_18, hdr_00_1c, hdr_00_20, hdr_00_24, hdr_00_28,
         hdr_00_2c, hdr_00_30, hdr_00_34, hdr_00_38, hdr_00_3c, hdr_00_40, hdr_00_44, hdr_00_48, hdr_00_4c, hdr_00_50,
@@ -13277,7 +13323,7 @@ struct AllocSvc
 extern AllocSvc DAT_011f6238;
 struct NiMemObj
 {
-    static void* operator new(unsigned int n)
+    static void* operator new(size_t n)
     {
         return DAT_011f6238.Game_DoHeapAlloc(n);
     }
@@ -14688,6 +14734,8 @@ void __cdecl BSRenderState_SetAlphaTestEnable(unsigned char abEnabled, int aeLoc
     DAT_011ff9d8[index] += aeLock;
 }
 
+extern int DAT_011ff9dc;
+extern int DAT_011ff9e4;
 namespace fnv_00b9af60 {
 
 extern Bound DAT_011f4288;
@@ -14945,8 +14993,8 @@ extern Mgr_af60 DAT_011f6238;
 extern int DAT_011f91b8;
 extern char DAT_011ad80f;
 extern float DAT_01200458;
-extern int DAT_011ff9dc;
-extern int DAT_011ff9e4;
+using ::DAT_011ff9dc;
+using ::DAT_011ff9e4;
 extern double DAT_01016978;
 void __cdecl ClearPassList(int* p, int a);
 void __cdecl BSRenderState_SetZWriteEnable(int abEnabled, int aeLock);

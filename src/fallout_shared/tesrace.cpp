@@ -742,8 +742,8 @@ void TESRace::SetBodyTextureModelPath(int aiIndex, const char* path)
 }
 
 void* __cdecl memset(void*, int, unsigned int);
-extern BGSVoiceType* DAT_011cb298;
-extern BGSVoiceType* DAT_011cb29c;
+extern BGSVoiceType* g_pDefaultMaleVoiceType;
+extern BGSVoiceType* g_pDefaultFemaleVoiceType;
 extern const char* DAT_01199fe8[2][8];
 extern const char* DAT_0119a028[2][8];
 extern const char* DAT_0119a068[2][3];
@@ -768,8 +768,8 @@ void TESRace::ResetFormData()
     }
     m_apDefaultHairStyles[0] = 0;
     m_apDefaultHairStyles[1] = 0;
-    m_apDefaultVoiceTypes[0] = DAT_011cb298;
-    m_apDefaultVoiceTypes[1] = DAT_011cb29c;
+    m_apDefaultVoiceTypes[0] = g_pDefaultMaleVoiceType;
+    m_apDefaultVoiceTypes[1] = g_pDefaultFemaleVoiceType;
     m_fFaceGenMainClamp = 0.0f;
     m_fFaceGenFaceClamp = 0.0f;
     m_acDefaultHairColors[0] = 0;
@@ -1438,16 +1438,16 @@ struct FUN_005dd590_C
 
 struct FUN_00649680_C
 {
-    static void* operator new(unsigned int);
-    static void operator delete(void*, unsigned int);
+    static void* operator new(size_t);
+    static void operator delete(void*, size_t);
     char pad[0x1c0];
     FUN_00649680_C();
 };
 
 struct FUN_006628c0_C
 {
-    static void* operator new(unsigned int);
-    static void operator delete(void*, unsigned int);
+    static void* operator new(size_t);
+    static void operator delete(void*, size_t);
     char pad[0xec];
     FUN_006628c0_C();
     virtual void v00();

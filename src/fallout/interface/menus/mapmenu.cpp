@@ -1712,6 +1712,7 @@ void S006949d0::BSSimpleArray_TeleportLink_1024_GetLast()
     GetAt(count - 1);
 }
 
+extern signed char DAT_011da36e;
 namespace fnv_0079b460 {
 struct FUN_007a59a0_Host
 {
@@ -1732,7 +1733,7 @@ struct FUN_007a5a30_Host
 extern SettingT_GameSettingCollection_ g_011d2a78;
 extern SettingT_GameSettingCollection_ g_011d2d18;
 extern MapMenu* _DAT_011da368;
-extern signed char DAT_011da36e;
+using ::DAT_011da36e;
 
 // @fnv 0x0079b460
 // pdb: MapMenu::ToggleNotesChallengeMode | MapMenu.obj | retail, string-set bridge, high
@@ -1786,10 +1787,11 @@ void MapMenu::ToggleNotesChallengeMode(bool bChange)
 
 int __fastcall GetChallengeFilterValue(TESChallenge*);
 
+extern signed char DAT_011da36e;
 namespace fnv_0079b720 {
 
 extern int _DAT_011da368;
-extern signed char DAT_011da36e;
+using ::DAT_011da36e;
 
 // @fnv 0x0079b720
 // src: XBOX_PDB 0x0079b720
@@ -5246,7 +5248,7 @@ struct InsertList
     void BSSimpleList_ActiveEffect_Insert(FUN_007a62e0*, InsertCompare);
     void FUN_00905820(FUN_007a62e0* const&);
 };
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 void __cdecl operator delete(void*);
 extern const char DAT_0106f860[];
 extern int __cdecl Tile_AddUserTrait(const char*, int);

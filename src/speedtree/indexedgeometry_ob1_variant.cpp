@@ -426,9 +426,9 @@ struct TargetClass
 
 // Based on another contributor's triangle-strip reconstruction supplied in packet.json.
 
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 void __cdecl operator delete(void*);
-inline void* __cdecl operator new(unsigned int, void* p)
+inline void* __cdecl operator new(size_t, void* p)
 {
     return p;
 }
@@ -486,7 +486,9 @@ struct FUN_00b39460
 
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 
-void* __cdecl operator new[](unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new[](size_t);
+#endif
 
 template <class T> struct ValueBase : FUN_00b39460
 {
@@ -4175,6 +4177,7 @@ VectorStorage& VectorStorage::UpdateState_00b36330(const VectorStorage& _Right)
 }
 
 #include <stdlib.h>
+extern int DAT_011ad14c;
 namespace fnv_00b2af80 {
 extern "C" __int64 __cdecl _time64(__int64*);
 struct ArrayElement
@@ -4292,7 +4295,7 @@ inline StateIterator::StateIterator(int* p, StateVector* v) : owner(0)
     current = p;
 }
 extern unsigned char DAT_011ad148;
-extern int DAT_011ad14c;
+using ::DAT_011ad14c;
 extern StateVector DAT_011f8c50;
 extern void* DAT_011f8bf4;
 extern int DAT_011f8bfc;
@@ -4408,7 +4411,9 @@ void Target::CTreeEngine_Compute(float fLeafSizeIncreaseFactor)
 namespace fnv_00b2c890 {
 #include <string.h>
 
-void* operator new(unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* operator new(size_t);
+#endif
 void FormHeapFreeAndLog_00401030(void*);
 namespace std {
 class exception

@@ -155,13 +155,14 @@ AX* FUN_00723f50_shell::InitializeArrayView()
     return this;
 }
 
+extern int DAT_010703c8;
 namespace fnv_00723f80 {
 struct GlobalObject_00869f00
 {
     void Clear(bool);
 };
 
-extern int DAT_010703c8;
+using ::DAT_010703c8;
 
 struct FUN_00723f80_shell
 {
@@ -2673,7 +2674,7 @@ struct FUN_007a6310_Elem8
     FUN_007a6310_Elem8();
 };
 
-void* __cdecl operator new(unsigned int size, void* where);
+void* __cdecl operator new(size_t size, void* where);
 void __cdecl operator delete(void* p, void* where);
 
 struct FUN_007a6310_cls
@@ -6334,7 +6335,9 @@ bool D7580ListBox::ListBox_StartMenu_Option_IsEnabled()
 }
 
 namespace fnv_007d7da0 {
-void* __cdecl operator new(unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t);
+#endif
 struct ItemTile;
 struct ItemValue
 {

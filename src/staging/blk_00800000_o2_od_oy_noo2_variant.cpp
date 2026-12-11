@@ -416,7 +416,7 @@ void xActor::MagicProjectile_CheckShotBehindWall()
     }
 }
 
-extern const float DAT_010546cc;
+extern const float runtimeFloatSettingDefault662;
 struct ImpactValue
 {
     float* __thiscall Setting_Float_00403e20();
@@ -505,7 +505,7 @@ void ImpactOwner::MagicProjectile_ApplyCollisionForce(float x, float y, float z,
     ImpactState* state = object->unknown_0098();
     if (state)
     {
-        float scale = DAT_010546cc;
+        float scale = runtimeFloatSettingDefault662;
         ImpactType type;
         object->bhkWorldObject_GetCollisionFilter(&type);
         switch (type.CFilter_GetLayer())

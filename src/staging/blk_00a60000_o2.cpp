@@ -364,9 +364,10 @@ void NiTPointerMap<const char*, unsigned short>::DeleteItem(NiTMapItem<const cha
         *(unsigned int*)&g_011c5f80 = 0;
 }
 
+extern int DAT_0109bc3c;
 namespace fnv_00a63b30 {
 extern "C" void NiFree(void*);
-extern int DAT_0109bc3c;
+using ::DAT_0109bc3c;
 extern void* g_memoryManager;
 
 
@@ -387,9 +388,10 @@ void* __thiscall FUN_00a63b30_Class::FUN_00a63b30(bool abFree)
 }
 }  // namespace fnv_00a63b30
 
+extern int DAT_0109bd98;
 namespace fnv_00a652d0 {
 extern MemoryManager _g_memoryManager;
-extern int DAT_0109bd98;
+using ::DAT_0109bd98;
 void __cdecl ReleaseObjectArray(void*);
 struct FUN_00a652d0_class
 {
@@ -983,6 +985,7 @@ bool __thiscall FUN_00a61920_Class::BSTexMap_GetAt(int aiIndex, int apName, NiSh
     return found;
 }
 
+extern unsigned char DAT_011f4461;
 namespace fnv_00a61ad0 {
 // FUN_00a61ad0 candidate (b9725)
 struct TLSCtx_b9725
@@ -1172,7 +1175,7 @@ extern __declspec(thread) TLSCtx_b9725 g_tlsCtx_b9725;
 extern TLSHeap_b9725 DAT_011f6238;
 extern void* DAT_011f4468;
 extern void* BSTexturePalette_pTexMapA; // src: XBOX_RETAIL_PDB 0x011f4464 (old: DAT_011f4464)
-extern unsigned char DAT_011f4461;
+using ::DAT_011f4461;
 void* __cdecl ClearAndReset();
 void* __cdecl _fnv_zlib_memset(void* p, int c, unsigned int n);
 void __stdcall Init_b9725(void* p, unsigned int size, int count, void* cb);
@@ -2846,7 +2849,7 @@ struct MyPool
 };
 
 extern FUN_00a615c0_Class* DAT_011f4468;
-extern RecursiveSpinLock DAT_011f4480;
+extern RecursiveSpinLock g_spinLock;
 extern int DAT_011f4484;
 
 // @fnv 0x00a62030
@@ -2857,12 +2860,12 @@ void __cdecl BSTexturePalette_RemoveAll()
 {
     if (DAT_011f4468 != 0)
     {
-        DAT_011f4480.BSSpinLock_Lock(0);
+        g_spinLock.BSSpinLock_Lock(0);
         DAT_011f4468->BSEntryMap_RemoveAll();
         for (unsigned int i = 0; i < 7; i++)
             ((MyPool*)BSTexturePalette_pTexMapA)->m_buckets[i].BSTexMap_RemoveAll();
         if (--DAT_011f4484 == 0)
-            *(int*)&DAT_011f4480 = 0;
+            *(int*)&g_spinLock = 0;
     }
 }
 
@@ -3293,7 +3296,7 @@ struct NodeA616
     NodeA616(EntryA616* entry, NodeA616* next) : m_entry(entry), m_next(next)
     {}
 
-    static void* operator new(unsigned int uiSize)
+    static void* operator new(size_t uiSize)
     {
         return ((FUN_00a5e3a0_Helper*)&_g_memoryManager)->Game_DoHeapAlloc(uiSize);
     }
@@ -3908,7 +3911,7 @@ class NiPointer_A61F
 extern "C" bool __cdecl fnv_NiStreamGetTexture(const char* pcName, A61F::NiPointer_A61F* apTextureOutput) throw();
 bool __cdecl BSTexturePalette_RemoveTexture(const void* pvTexture) throw();
 
-// If DAT_011f4468 is set, locks DAT_011f4480, looks up pcName via fnv_NiStreamGetTexture, and returns FUN_00a61f30 of the result if found, else false.
+// If DAT_011f4468 is set, locks g_spinLock, looks up pcName via fnv_NiStreamGetTexture, and returns FUN_00a61f30 of the result if found, else false.
 // @fnv 0x00a61fb0
 // src: COMMUNITY 0x00a61fb0
 // pdb: BSTexturePalette::RemoveTexture | BSTexturePalette.obj | retail, call graph, high
@@ -3920,12 +3923,12 @@ bool __cdecl BSTexturePalette_RemoveTexture_0(const char* apName)
     if (DAT_011f4468)
     {
         A61F::NiPointer_A61F spTexture;
-        DAT_011f4480.Lock(0);
+        g_spinLock.Lock(0);
         bool bFound = fnv_NiStreamGetTexture(apName, &spTexture);
         NiRefObject* pkTexture = spTexture.m_pObject;
         if (bFound)
             bResult = BSTexturePalette_RemoveTexture(pkTexture);
-        DAT_011f4480.Unlock();
+        g_spinLock.Unlock();
         if (pkTexture)
             pkTexture->DecRefCount();
     }

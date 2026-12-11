@@ -1,3 +1,6 @@
+#ifdef __clang__   // the placement new this file declares inside namespaces, for clang
+#include <new>
+#endif
 
 // src/staging/blk_00ac0000_od_ob1_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
 // byte only under /MT /Od /Oy- /GS /EHsc /Gy /Ob1 (unit src/staging/blk_00ac0000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
@@ -2344,7 +2347,7 @@ struct AllocBase12
 {
     typedef Record12 value_type;
 };
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 void __cdecl operator delete(void*);
 extern "C" unsigned int __cdecl strlen(const char*);
 extern "C" int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
@@ -2711,7 +2714,7 @@ FUN_00ac0640::FUN_00ac0640(const FUN_00ac0640& source) : Vector12(source.allocat
 }
 
 unsigned int __cdecl FUN_00ec7c56();
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 void __cdecl operator delete(void*);
 void __cdecl length_error_helper();
 struct AllocationException
@@ -7538,7 +7541,9 @@ void __cdecl Object_ProcessState_00ac16e0(char* first, unsigned int count, char*
 }
 
 namespace fnv_00ac1780 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void* _Ptr) throw();
+#endif
 namespace cpyac17 {
 void FUN_00ec7c56();
 extern "C" unsigned int __cdecl strlen(const char* _Str);
@@ -8641,7 +8646,7 @@ GvNamedEntry* Object_ProcessAndReturnValue_00ac1780(GvNamedEntry* _First, GvName
 extern int DAT_010173f0;
 extern "C" int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
 extern "C" int __cdecl memmove_s(void*, unsigned int, const void*, unsigned int);
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 void __cdecl operator delete(void*);
 namespace staging_std {
 struct input_iterator_tag
@@ -12877,8 +12882,10 @@ void __cdecl Runtime_ProcessEntries_00ac2290(FloatPair2290* first, unsigned int 
 }
 
 namespace fnv_00ac2440 {
-void* __cdecl operator new(unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t);
 void __cdecl operator delete(void*);
+#endif
 namespace staging_std {
 template <class E> struct char_traits
 {
@@ -16072,7 +16079,9 @@ Elem38* Object_DestroyElementRange_00ac3ce0(Elem38* first, Elem38* last, Elem38*
 }
 
 namespace fnv_00ac4f00 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void* _Ptr) throw();
+#endif
 namespace bfopen {
 void FUN_00ec7c56();
 extern "C" unsigned int __cdecl strlen(const char* _Str);
@@ -19395,7 +19404,9 @@ int FUN_00aca7a0_Q::ProcessAndReturnValue_00aca7a0()
 }  // namespace fnv_00aca7a0
 
 namespace fnv_00acaa50 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void* _Ptr) throw();
+#endif
 namespace ctoraca {
 void FUN_00ec7c56();
 template <class T> inline void GvDestroyOne(T* _Ptr)
@@ -23786,7 +23797,9 @@ struct VectorBadAlloc
     VectorBadAlloc(const char*);
     virtual ~VectorBadAlloc();
 };
-void* __cdecl operator new(unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t);
+#endif
 inline char* allocate_bytes(unsigned int _Count, char*)
 {
     if (_Count <= 0)
@@ -25091,7 +25104,9 @@ void SbStringBuf::UpdateFields_00ad2500(const char* ptr, unsigned int count, int
 }
 
 namespace fnv_00ad2640 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void*) throw();
+#endif
 
 struct _Nonscalar_ptr_iterator_tag
 {
@@ -25475,7 +25490,9 @@ char GvIos::ProcessAndReturnValue_00ad30c0(char _Byte) const
 }
 
 namespace fnv_00ad33c0 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void* _Ptr) throw();
+#endif
 namespace auxad33 {
 void FUN_00ec7c56();
 template <class T> inline void GvDestroyOne(T* _Ptr)
@@ -26736,7 +26753,9 @@ inline typename _Traits::char_type* copy_s(typename _Traits::char_type* _First1,
 }
 }
 
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void*);
+#endif
 template <class _Ty> class allocator
 {
   public:
@@ -28041,8 +28060,10 @@ FUN_00ad5770_Q& Runtime_ProcessEntries_00ad5770(FUN_00ad5770_Q& _Istr, StrQ& _St
 namespace fnv_00ad5b00 {
 extern "C" int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
 extern "C" int __cdecl memmove_s(void*, unsigned, const void*, unsigned);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void*);
-void* __cdecl operator new(unsigned);
+void* __cdecl operator new(size_t);
+#endif
 struct ErrBase
 {
     static void Xlen();
@@ -28452,8 +28473,10 @@ void __cdecl Object_ProcessEntries_00ad5cc0(S00ad5cc0_Elem* first, unsigned int 
 namespace fnv_00ad5ec0 {
 extern "C" int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
 extern "C" int __cdecl memmove_s(void*, unsigned int, const void*, unsigned int);
-void* __cdecl operator new(unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t);
 void __cdecl operator delete(void*);
+#endif
 
 namespace staging_std {
 struct forward_iterator_tag
@@ -29882,7 +29905,9 @@ const typename basic_string<_Elem, _Traits, _Ax>::size_type basic_string<_Elem, 
 }  // namespace fnv_00ad6800
 
 namespace fnv_00ad68c0 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void*);
+#endif
 extern "C" int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
 struct SecureTag
 {
@@ -32158,12 +32183,14 @@ struct PoolX
     void MemoryManager_Deallocate(void* apMem);
 };
 extern "C" PoolX g_pool_011f6238;
-inline void* operator new(unsigned int, void* p)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* operator new(size_t, void* p)
 {
     return p;
 }
 inline void operator delete(void*, void*)
 {}
+#endif
 struct FUN_00ac0530
 {
     char b[0x34];
@@ -32665,7 +32692,9 @@ template <class _Ty> class vectorS : public _Vector_valS<_Ty>
 };
 extern "C" unsigned int __cdecl strlen(const char* pcString);
 extern "C" int __cdecl memcpy_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
-void* __cdecl operator new(unsigned int uiSize);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t uiSize);
+#endif
 namespace staging_std {
 class bad_alloc
 {
@@ -33110,12 +33139,14 @@ struct PoolX
     void MemoryManager_Deallocate(void* apMem);
 };
 extern "C" PoolX g_pool_011f6238;
-inline void* operator new(unsigned int, void* p)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* operator new(size_t, void* p)
 {
     return p;
 }
 inline void operator delete(void*, void*)
 {}
+#endif
 struct StrY
 {
     char b[0x1c];
@@ -33186,12 +33217,14 @@ struct PoolX
     void MemoryManager_Deallocate(void* apMem);
 };
 extern "C" PoolX g_pool_011f6238;
-inline void* operator new(unsigned int, void* p)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* operator new(size_t, void* p)
 {
     return p;
 }
 inline void operator delete(void*, void*)
 {}
+#endif
 struct FUN_00ac0530
 {
     char b[0x34];
@@ -33507,7 +33540,9 @@ namespace fnv_00ac9bd0 {
 extern "C" unsigned int __cdecl strlen(const char* pcString);
 extern "C" int __cdecl memcpy_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
 extern "C" int __cdecl memmove_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
-void* __cdecl operator new(unsigned int uiSize);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t uiSize);
+#endif
 unsigned int __cdecl FUN_00ec7c56();
 namespace staging_std {
 class bad_alloc
@@ -33799,8 +33834,10 @@ FUN_00ac9bd0::~FUN_00ac9bd0()
 
 namespace fnv_00acf900 {
 extern "C" int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
-void* __cdecl operator new(unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t);
 void __cdecl operator delete(void*);
+#endif
 
 struct Al
 {
@@ -34268,7 +34305,9 @@ namespace fnv_00ad5490 {
 extern "C" unsigned int __cdecl strlen(const char* pcString);
 extern "C" int __cdecl memcpy_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
 extern "C" int __cdecl memmove_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
-void* __cdecl operator new(unsigned int uiSize);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t uiSize);
+#endif
 unsigned int __cdecl FUN_00ec7c56();
 namespace staging_std {
 class bad_alloc
@@ -35003,7 +35042,9 @@ template <class _Ty> class vectorS : public _Vector_valS<_Ty>
 };
 extern "C" unsigned int __cdecl strlen(const char* pcString);
 extern "C" int __cdecl memcpy_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
-void* __cdecl operator new(unsigned int uiSize);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t uiSize);
+#endif
 namespace staging_std {
 class bad_alloc
 {
@@ -35435,14 +35476,16 @@ namespace fnv_00ad60c0 {
 extern "C" unsigned int __cdecl strlen(const char*);
 extern "C" int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
 extern "C" void __cdecl _invalid_parameter_noinfo();
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void*);
-void* __cdecl operator new(unsigned int);
-inline void* __cdecl operator new(unsigned int, void* p)
+void* __cdecl operator new(size_t);
+inline void* __cdecl operator new(size_t, void* p)
 {
     return p;
 }
 inline void __cdecl operator delete(void*, void*)
 {}
+#endif
 namespace staging_std {
 class exception
 {
@@ -36022,14 +36065,16 @@ namespace fnv_00ad61e0 {
 extern "C" unsigned int __cdecl strlen(const char*);
 extern "C" int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
 // VS2008 vector<string> assignment and its inline library helpers.
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void*);
-void* __cdecl operator new(unsigned int);
-inline void* __cdecl operator new(unsigned int, void* _Where)
+void* __cdecl operator new(size_t);
+inline void* __cdecl operator new(size_t, void* _Where)
 {
     return _Where;
 }
 inline void __cdecl operator delete(void*, void*)
 {}
+#endif
 namespace staging_std {
 class exception
 {
@@ -37339,7 +37384,9 @@ template <class _Ty> class vectorS : public _Vector_valS<_Ty>
 };
 extern "C" unsigned int __cdecl strlen(const char* pcString);
 extern "C" int __cdecl memcpy_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
-void* __cdecl operator new(unsigned int uiSize);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t uiSize);
+#endif
 namespace staging_std {
 class bad_alloc
 {
@@ -37772,12 +37819,14 @@ String* __cdecl Runtime_EvaluateValue_00ad6690(String* _First, String* _Last, St
 
 namespace fnv_00ad6e20 {
 void FormHeapFreeAndLog_00401030(void* p);
-inline void* operator new(unsigned int, void* p)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* operator new(size_t, void* p)
 {
     return p;
 }
 inline void operator delete(void*, void*)
 {}
+#endif
 inline void FreeQ(void* p)
 {
     FormHeapFreeAndLog_00401030(p);
@@ -40963,10 +41012,12 @@ inline void __cdecl S5540_Free(void* p)
 {
     ((GvHeap*)&DAT_011f6238)->MemoryManager_Deallocate(p);
 }
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 inline void __cdecl operator delete(void* p)
 {
     ((GvHeap*)&DAT_011f6238)->MemoryManager_Deallocate(p);
 }
+#endif
 struct S5540_AuxCont
 {
     const void* _Mycontainer;

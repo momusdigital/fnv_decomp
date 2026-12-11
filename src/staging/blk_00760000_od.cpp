@@ -356,7 +356,7 @@ unsigned int BSSimpleArray<NiFixedString, 1024>::ReserveIndex()
     return iSize - 1;
 }
 
-void* __cdecl operator new(unsigned int size, void* where);
+void* __cdecl operator new(size_t size, void* where);
 void __cdecl operator delete(void* p, void* where);
 
 // Placement-constructs count fixed strings into the array.
@@ -748,6 +748,8 @@ FUN_0076bb40::FUN_0076bb40()
     unk20c = 0;
 }
 
+extern float DAT_011a008c;
+extern bool DAT_011d9514;
 namespace fnv_007617a0 {
 struct FUN_007642f0
 {
@@ -772,8 +774,8 @@ struct B006815c0
     int unk04;
     B006815c0();
 };
-extern bool DAT_011d9514;
-extern float DAT_011a008c;
+using ::DAT_011d9514;
+using ::DAT_011a008c;
 void* __cdecl GetInstance();
 struct FUN_007617a0 : Menu
 {
@@ -877,7 +879,7 @@ struct WeatherEntry
     int subtitleFont;
     char icon[260];
 };
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 int __cdecl strcpy_s(char*, unsigned int, const char*);
 void __cdecl Warning_005b5e40(int, const char*, ...);
 void __cdecl QuestUpdateManager_AddQuestNamesTail(char*);

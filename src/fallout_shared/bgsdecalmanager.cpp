@@ -2440,8 +2440,8 @@ struct XLoc
 struct XDoor
 {
     XDoor(XObj* apParent, float afLifetime, XRef* arDecalData);
-    static void* operator new(unsigned int sz);
-    static void operator delete(void*, unsigned int);
+    static void* operator new(size_t sz);
+    static void operator delete(void*, size_t);
     char pad0[0x1a];
     unsigned char m1a;
     unsigned char m1b;
@@ -2596,6 +2596,7 @@ bool XMgr::BGSDecalManager_AddGeometryDecalRecurse(XRef* arDecalData)
 }
 
 #include <string.h>
+extern int DAT_011c57e8;
 namespace fnv_004a2070 {
 struct DObj;
 struct DArg;
@@ -2756,8 +2757,8 @@ struct DNode : DObj
     unsigned unka8;
     BgsdecalmanagerDListView* effects;
     unsigned unkb0;
-    static void* operator new(unsigned);
-    static void operator delete(void*, unsigned int);
+    static void* operator new(size_t);
+    static void operator delete(void*, size_t);
     DNode(DArray*, bool);
 };
 struct DOneArg
@@ -2864,8 +2865,8 @@ struct DSkin : DOneArg
     unsigned unka0;
     unsigned unka4;
     unsigned unka8;
-    static void* operator new(unsigned);
-    static void operator delete(void*, unsigned int);
+    static void* operator new(size_t);
+    static void operator delete(void*, size_t);
     DSkin(unsigned);
 };
 struct DEffect : DObj
@@ -2894,8 +2895,8 @@ struct DEffect : DObj
     unsigned unk58;
     unsigned unk5c;
     unsigned unk60;
-    static void* operator new(unsigned);
-    static void operator delete(void*, unsigned int);
+    static void* operator new(size_t);
+    static void operator delete(void*, size_t);
     DEffect(unsigned, float, DArg*, DObj*, DVec, DVec, float, float, unsigned);
 };
 struct DParentInterface
@@ -2966,7 +2967,8 @@ struct DSetting
     float FUN_00450410();
 };
 extern DSetting DAT_011c5874, DAT_011c5858, DAT_011c589c;
-extern int DAT_011c57e8, DAT_011c57f0;
+extern int DAT_011c57f0;
+using ::DAT_011c57e8;
 extern unsigned DAT_011f444c, DAT_011c7d34;
 struct DManager
 {

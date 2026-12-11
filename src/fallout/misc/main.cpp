@@ -610,6 +610,8 @@ bool StartMenu_CreditsMenuIsActive()
     return DAT_011daac0 && DAT_011daac0->IsFlagSet((StartMenu::Flag)0x10000);
 }
 
+extern float DAT_011afe60;
+extern float DAT_011dea30;
 namespace fnv_0086f260 {
 struct TG
 {
@@ -637,8 +639,8 @@ extern PL g_011dedbc;
 extern SetA g_011c5724;
 extern SetA originalRuntimeFloatSetting807;
 extern bool DAT_011dea2b;
-extern float DAT_011afe60;
-extern float DAT_011dea30;
+using ::DAT_011afe60;
+using ::DAT_011dea30;
 unsigned int __fastcall ReferenceFlags(TESObjectREFR*);
 extern TESObjectREFR DAT_011f2250;
 void __cdecl FUN_00aa4e40();
@@ -2037,6 +2039,9 @@ void FalloutAudio_SetNextAcousticSpace(BGSAcousticSpace* value)
     DAT_011dcfb8 = value;
 }
 
+extern bool DAT_011dea2c;
+extern bool DAT_011dea2d;
+extern float DAT_011dea30;
 namespace fnv_0086fc60 {
 using ::NiUpdateData;
 typedef char _sizecheck_NiUpdateData[sizeof(NiUpdateData) == 12 ? 1 : -1];
@@ -2046,9 +2051,9 @@ struct FUN_0086fc60_shell : public Main
 };
 
 extern bool DAT_011dea2b;
-extern bool DAT_011dea2c;
-extern bool DAT_011dea2d;
-extern float DAT_011dea30;
+using ::DAT_011dea2c;
+using ::DAT_011dea2d;
+using ::DAT_011dea30;
 struct GlobalObject2_0040c150
 {
     int* Int();
@@ -2804,6 +2809,7 @@ class TargetEntry;
 class bhkCharacterController;
 class bhkNiCollisionObject;
 class hkpRigidBody;
+extern bool DAT_011dea2d;
 namespace fnv_0086f6a0 {
 void __fastcall UpdatePipboy_007fa990(::FOPipboyManager*);
 struct ActorCause;
@@ -2939,7 +2945,7 @@ extern float DAT_011c3c08;
 extern GlobalObject_0045cfe0 g_011c3ea4;
 extern GlobalObject2_0040c150 g_011d10d4;
 extern bool DAT_011dea2b;
-extern bool DAT_011dea2d;
+using ::DAT_011dea2d;
 extern ProcessLists DAT_011e0e80;
 extern FUN_00991600_t* BGSSaveLoadGlobalDataWorldspacePtr;
 extern GameTimerRecord g_timeGlobal;
@@ -3320,6 +3326,7 @@ class NiScreenElements;
 class NiTexture;
 class NiTriShape;
 class Sun;
+extern unsigned char DAT_011f9440;
 namespace fnv_00876850 {
 using ::BSShaderAccumulator;
 struct ShaderRenderType;
@@ -3528,7 +3535,7 @@ struct FUN_004d61b0
     char pad[0x30];
     FUN_004d61b0(unsigned int, unsigned int, unsigned int, const char*, unsigned int, unsigned int, int, int);
 };
-extern unsigned char DAT_011f9440;
+using ::DAT_011f9440;
 extern Flt DAT_011fa008;
 
 // @fnv 0x00876850
@@ -5477,7 +5484,7 @@ struct Message86
     int x;
     int y;
 };
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 extern Receiver86* g_dataHandler;
 extern Receiver86* g_TESSaveLoadGame;
 extern Receiver86* g_BGSSaveLoadGame;
@@ -9990,12 +9997,12 @@ struct Output : Scene
     unsigned int unk278;
     unsigned int unk27c;
     Output(int, int, int);
-    static __forceinline void* operator new(unsigned int);
+    static __forceinline void* operator new(size_t);
     static __forceinline void operator delete(void*)
     {}
 };
 void* Object_DispatchCommandFour(unsigned int);
-__forceinline void* Output::operator new(unsigned int n)
+__forceinline void* Output::operator new(size_t n)
 {
     return Object_DispatchCommandFour(n);
 }
@@ -10256,6 +10263,7 @@ void Main::TESMain_DrawWorld_MTRender1stPerson(Scene* apRenderer, Scene* apRende
 }
 }
 
+extern float DAT_011add08;
 namespace fnv_00875fd0 {
 struct SaveGameRenderState
 {
@@ -10283,7 +10291,7 @@ struct AccumulatorPointer
 extern AccumulatorPointer DAT_011deb38;
 extern bool DAT_011dea29;
 extern bool DAT_012005a2;
-extern float DAT_011add08;
+using ::DAT_011add08;
 extern void* DAT_011f917c;
 struct RenderedMenu
 {
@@ -13741,6 +13749,8 @@ void PlayerUpdateState::Main_OnIdle_UpdatePlayer()
 }
 }  // namespace fnv_0086f940
 
+extern int DAT_011dea18;
+extern int DAT_011dea1c;
 namespace fnv_0086d590 {
 using ::NiAVObject;
 using ::AutoMemHelper;
@@ -13946,8 +13956,8 @@ extern float DAT_011fd870;
 extern float DAT_011ad808;
 extern unsigned char DAT_011dea28;
 extern InputObject* DAT_011dea14;
-extern int DAT_011dea18;
-extern int DAT_011dea1c;
+using ::DAT_011dea18;
+using ::DAT_011dea1c;
 extern const char str_010829c4[];
 extern const char str_01082c9c[];
 extern const char str_01082c8c[];

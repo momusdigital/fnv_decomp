@@ -236,8 +236,9 @@ AX* AX::BSSimpleArray_DismemberedLimb_1024_BSSimpleArray()
     return this;
 }
 
-namespace fnv_004385a0 {
 extern int DAT_01015ffc;
+namespace fnv_004385a0 {
+using ::DAT_01015ffc;
 struct GlobalObject_00869f00
 {
     void Clear(bool);
@@ -264,8 +265,9 @@ BSSimpleArray<CombatTargetTimestamp, 1024>::BSSimpleArray()
     _InitialSetup(0, 0);
 }
 
-namespace fnv_00438690 {
 extern int DAT_01016024;
+namespace fnv_00438690 {
+using ::DAT_01016024;
 
 struct GlobalObject_00869f00
 {
@@ -1614,7 +1616,7 @@ struct FUN_00420c10_Class : public FUN_004207e0Class
     void ExtraDataList_AddRoomLinkedRoomRef(int apRef);
 };
 
-void* __cdecl operator new(unsigned int size);
+void* __cdecl operator new(size_t size);
 
 // Ensures the object exists when value is nonzero, then adds value to the list at offset 8 if it is not already present.
 // @fnv 0x00420c10
@@ -1962,7 +1964,7 @@ void FUN_0042e060_class::ExtraDataList_SetTalkingActorExtra(unsigned int apTalkA
     BaseExtraList_AddExtra(pEntry);
 }
 
-void* __cdecl operator new(unsigned int uiSize, void* pvMem);
+void* __cdecl operator new(size_t uiSize, void* pvMem);
 void __cdecl operator delete(void* pvObject, void* pvMem);
 
 struct B42FA60Entry
@@ -1998,7 +2000,7 @@ NiTMap<TESObjectREFR*, bool>::~NiTMap()
     RemoveAll();
 }
 
-void* __cdecl operator new(unsigned int, void*);
+void* __cdecl operator new(size_t, void*);
 void __cdecl operator delete(void*, void*);
 // Default-constructs count timestamps in place at data.
 // @fnv 0x00430000
@@ -3254,8 +3256,8 @@ struct AnimMatrix3
 
 struct AnimMemObject
 {
-    static void* operator new(unsigned int uiSize);
-    static void operator delete(void* pvMem, unsigned int);
+    static void* operator new(size_t uiSize);
+    static void operator delete(void* pvMem, size_t);
 };
 
 struct AnimSource

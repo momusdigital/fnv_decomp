@@ -113,7 +113,7 @@ void __thiscall NiD3DShaderProgram::SetCreator_00eea540(NiD3DShaderProgramCreato
     m_pkCreator = pkCreator;
 }
 
-extern "C" void __cdecl operator delete(void*, unsigned int);
+extern "C" void __cdecl operator delete(void*, size_t);
 void __cdecl RemoveDeviceAndClearShader();
 
 
@@ -127,7 +127,7 @@ void* __fastcall DestroyVertexShader(NiD3DVertexShader* shader, void*, unsigned 
     return shader;
 }
 
-extern "C" void __cdecl operator delete(void*, unsigned int);
+extern "C" void __cdecl operator delete(void*, size_t);
 
 // Calls FUN_00e96c90, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00e95cd0
@@ -313,7 +313,7 @@ int __cdecl NiShaderFactory_ReportError(int, bool, const char*, ...);
 int __cdecl strcpy_s(char*, unsigned int, char*);
 void NiFree(void*);
 void* _memmove(void*, const void*, unsigned int);
-extern unsigned int DAT_0126fa24;
+extern unsigned int g_uiShaderAssembleFlags;
 inline void NiMemcpy(void* pvDest, const void* pvSrc, unsigned int ItemUpdateArray)
 {
     _memmove(pvDest, pvSrc, ItemUpdateArray);
@@ -342,7 +342,7 @@ bool NiD3DShaderProgramCreatorHLSL::LoadShaderCodeFromBuffer(const void* pvBuffe
     ID3DXBuffer* pkErrors;
     ID3DXBuffer* pkCode;
     long m_kResult = D3DXCompileShader((const char*)pvBuffer, uiBufferSize, 0, 0, pcEntryPoint, pcShaderTarget,
-                                       m_uiShaderCreationFlags | DAT_0126fa24, &pkCode, &pkErrors, &pkConstantTable);
+                                       m_uiShaderCreationFlags | g_uiShaderAssembleFlags, &pkCode, &pkErrors, &pkConstantTable);
     if (m_kResult < 0)
     {
         char* pcErrorText = 0;
@@ -638,7 +638,7 @@ class HLSLVertexShaderConstructionView : public VertexShaderConstructionView
         m_pcShaderProfile = 0;
         m_pShaderConstantTable = 0;
     }
-    static void* operator new(unsigned int uiSize);
+    static void* operator new(size_t uiSize);
     virtual void v01();
     virtual void v02();
     virtual void v03();
@@ -858,7 +858,7 @@ bool HLSLFileCreator::NiD3DShaderProgramCreatorHLSL_LoadShaderCodeFromFile(const
 
     ID3DXBuffer* pkErrors;
     ID3DXBuffer* pkShader;
-    long hr = D3DXCompileShaderFromFileA(acPath, 0, 0, pcEntryPoint, pcShaderTarget, m_uiShaderCreationFlags | DAT_0126fa24,
+    long hr = D3DXCompileShaderFromFileA(acPath, 0, 0, pcEntryPoint, pcShaderTarget, m_uiShaderCreationFlags | g_uiShaderAssembleFlags,
                                          &pkShader, &pkErrors, &pkConstantTable);
     if (hr < 0)
     {
@@ -1471,7 +1471,7 @@ struct S00e96610_VS : S00e96610_VSMid
         m_i44 = 0;
     }
     virtual ~S00e96610_VS();
-    static void* operator new(unsigned int);
+    static void* operator new(size_t);
 };
 
 struct S00e96610_Creator

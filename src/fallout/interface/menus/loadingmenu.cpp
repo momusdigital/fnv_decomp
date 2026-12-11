@@ -892,8 +892,9 @@ void LoadingMenu_FillDisplayData()
 }
 
 class NavMeshInfo;
-namespace fnv_0078d880 {
 extern int DAT_0107410c;
+namespace fnv_0078d880 {
+using ::DAT_0107410c;
 
 // @fnv 0x0078d880
 // src: COMMUNITY 0x0078d880
@@ -945,6 +946,7 @@ void* DelStandIn::DestroyAndFree(unsigned int flags)
 }
 }
 
+extern bool DAT_011a0295;
 namespace fnv_007890e0 {
 typedef char _sizecheck_NiUpdateData[sizeof(NiUpdateData) == 12 ? 1 : -1];
 struct NiUpdateDataH
@@ -1092,7 +1094,7 @@ extern const double DAT_010704e8;
 extern const double gModifierZero;
 extern const float DAT_01073f20;
 extern int DAT_011a9bd0;
-extern bool DAT_011a0295;
+using ::DAT_011a0295;
 extern TESGlobalValueReader* DAT_011c3f3c;
 extern BGSMoviePlayer* DAT_0126fac4;
 extern LoadingFloatSetting originalRuntimeFloatSetting1218;
@@ -2247,7 +2249,7 @@ extern bool DAT_011da0c8;
 LoadingMenuCreateTile* Tile_GetMenuByClass(int);
 void FUN_00717740(int);
 void FUN_0078d020();
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 
 // Looks up a loading-menu tile by id; if missing, loads loading_menu.xml, initialises the menu, creates the thread and returns the tile.
 // @fnv 0x00788cc0
@@ -2310,7 +2312,7 @@ struct ScreenEntry
     int unk00, unk04, unk08, unk0c, unk10, unk14;
     ScreenPath path;
     int unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
-    static void* operator new(unsigned int) throw();
+    static void* operator new(size_t) throw();
     static void operator delete(void*);
     ScreenEntry();
     void Prepare();
@@ -2777,8 +2779,9 @@ void LoadingMenu::UpdatePlayerTileVisibilities(TESLoadScreen* pLoadScreen, bool 
     }
 }
 
-namespace fnv_00788ab0 {
 extern bool DAT_011a0295;
+namespace fnv_00788ab0 {
+using ::DAT_011a0295;
 void* __cdecl NiXenonRenderer_GetRenderer();
 void __cdecl Tile_UpdateAll(bool);
 void __fastcall LoadingMenu_AdvanceScreen(char*);

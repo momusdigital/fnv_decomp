@@ -183,7 +183,7 @@ struct GameObject
 
 extern float DAT_010313d4;
 extern float DAT_011f9410;
-extern float DAT_011ffff4;
+extern float g_ISParam0;
 extern float DAT_010542a4;
 extern float DAT_01013ea4;
 extern unsigned char DAT_011fffec;
@@ -266,7 +266,7 @@ void GameObject::ImageSpaceEffectWaterDisplacement_Render(void* apGeometry, void
         Emitter* pEmitter = emitters[1];
 
         pEmitter->FUN_00b8a790(0, time, 0.0f, 0.0f, 0.0f);
-        pEmitter->FUN_00b8a790(1, DAT_011ffff4, 0.0f, 0.0f, 0.0f);
+        pEmitter->FUN_00b8a790(1, g_ISParam0, 0.0f, 0.0f, 0.0f);
         pEmitter->FUN_00b8a790(2, DAT_01200024.x, DAT_01200024.y, 0.0f, 0.0f);
         pEmitter->FUN_00b8a790(4, DAT_01200004.x, DAT_01200004.y, DAT_01200004.z, DAT_01200004.w);
         pEmitter->FUN_00b8a790(5, DAT_01200014.x, DAT_01200014.y, DAT_01200014.z, DAT_01200014.w);
@@ -359,7 +359,7 @@ void GameObject::ImageSpaceEffectWaterDisplacement_Render(void* apGeometry, void
             HolderForAccum* node = GetNode(nodes[4]);
             Emitter* pEmitter = emitters[4];
             pEmitter->FUN_00b8a790(0, time, 0.0f, 0.0f, 0.0f);
-            pEmitter->FUN_00b8a790(1, DAT_011ffff4, 0.0f, 0.0f, 0.0f);
+            pEmitter->FUN_00b8a790(1, g_ISParam0, 0.0f, 0.0f, 0.0f);
             pEmitter->FUN_00b8a790(2, DAT_01200024.x, DAT_01200024.y, 0.0f, 0.0f);
             pEmitter->FUN_00b8a790(4, DAT_01200004.x, DAT_01200004.y, DAT_01200004.z, DAT_01200004.w);
             pEmitter->FUN_00b8a790(5, DAT_01200014.x, DAT_01200014.y, DAT_01200014.z, DAT_01200014.w);
@@ -627,7 +627,7 @@ extern MemoryManager DAT_011f6238;
 class ImageSpaceShaderParam : public ImageSpaceEffectParam
 {
   public:
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         return DAT_011f6238.Allocate(size);
     }

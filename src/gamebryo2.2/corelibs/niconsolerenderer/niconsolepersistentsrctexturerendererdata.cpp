@@ -128,7 +128,7 @@ struct CreatorHLSL
 {
     int vtbl;
     int field4;
-    static void* operator new(unsigned int sz)
+    static void* operator new(size_t sz)
     {
         return BSFadeNode::operator new(sz);
     }
@@ -324,11 +324,12 @@ void* FUN_00e8fc30_shell::FUN_00e8fc30(int arg)
     return this;
 }
 
+extern int DAT_010f0764;
 namespace fnv_00e90560 {
 extern "C" void __cdecl _delete(void*, int);
 extern void __cdecl FUN_00e806c0();
 extern int DAT_0126f74c;
-extern int DAT_010f0764;
+using ::DAT_010f0764;
 
 struct FUN_00e90560_shell
 {
@@ -381,7 +382,7 @@ struct BooleanKey
     int _4;
     ~BooleanKey();
     void LoadBinary(NiStream&);
-    void* operator new[](unsigned int s)
+    void* operator new[](size_t s)
     {
         return g_memoryManager.Allocate(s);
     }
@@ -968,9 +969,10 @@ void FUN_00e91190_Holder::SetFlag(bool b)
     ((void(__thiscall*)(void*, int)) * (void**)((char*)*(void**)this + 0x98))(this, *(int*)((char*)this + 0x10E0));
 }
 
+extern int DAT_010f099c;
 namespace fnv_00e916d0 {
 
-extern int DAT_010f099c;
+using ::DAT_010f099c;
 
 // @fnv 0x00e916d0
 // src: EXE 0x00e916d0
@@ -1447,6 +1449,7 @@ void NiSequence::LoadBinary(NiStream& kStream)
     }
 }
 
+extern int DAT_010f02fc;
 namespace fnv_00e8ff60 {
 
 // The variadic diagnostic target is 0x00a29680, the shared no-op/debug-output binding, not a Script method.
@@ -1456,12 +1459,12 @@ void __cdecl RendererDiagnostic(const char*, ...);
 
 struct FUN_00e8a260
 {
-    static void* operator new(unsigned int size) { return BSFadeNode::operator new(size); }
+    static void* operator new(size_t size) { return BSFadeNode::operator new(size); }
     FUN_00e8a260(unsigned int, unsigned int) throw();
     char pad[0x70];
 };
 char* __cdecl GetHRESULTText(unsigned int);
-extern int DAT_010f02fc;
+using ::DAT_010f02fc;
 extern int DAT_01101014;
 struct RTD_Tex
 {
@@ -2026,7 +2029,7 @@ struct TexRecord
     unsigned char m_70;
 };
 
-inline void* operator new(unsigned int, void* p)
+inline void* operator new(size_t, void* p)
 {
     return p;
 }
@@ -3594,7 +3597,7 @@ struct RenderStateCache : RenderStateStorage
         m_b1114 = false;
         memcpy(&m_kCreateDesc, desc, sizeof(CreateDesc));
     }
-    static void* operator new(unsigned int sz)
+    static void* operator new(size_t sz)
     {
         return BSFadeNode::operator new(sz);
     }

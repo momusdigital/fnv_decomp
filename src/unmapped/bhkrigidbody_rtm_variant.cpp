@@ -538,7 +538,7 @@ struct OwnerBase
     unsigned int m_04;
     unsigned int m_08;
 
-    static void* operator new(unsigned int size) throw()
+    static void* operator new(size_t size) throw()
     {
         return Object_DispatchCommandFour(size);
     }
@@ -1483,7 +1483,7 @@ struct FUN_00ca8c90
     FUN_00ca8c90(void* settings);
     void hkpRigidBody_setMotionType(int newState, int preferredActivationState, int collisionFilterUpdateMode);
     void FUN_00c905b0();
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         FUN_00ca8c90* p = (FUN_00ca8c90*)hkMemoryRouter_getInstance()->AllocateBody(size);
         p->allocationSize = (unsigned short)size;
@@ -2883,6 +2883,7 @@ void KFRigidBody::bhkRigidBody_ApplyKeyframe(const KFVector4& arNewPos, const KF
 
 #include <xmmintrin.h>
 #include <math.h>
+extern float DAT_011afe64;
 namespace fnv_00c8e160 {
 extern "C" double fabs(double);
 struct V4_160
@@ -3333,7 +3334,7 @@ struct Vec50Obj
     void hkQuaternion_getAxis(V4_160* axisOut);
 };
 void __cdecl NI2HK(V4_160* arhkTran, float* arNiTran);
-extern float DAT_011afe64;
+using ::DAT_011afe64;
 extern const __m128 DAT_010c71e0;
 extern double DAT_0106b798;
 extern "C" void _ReadWriteBarrier();

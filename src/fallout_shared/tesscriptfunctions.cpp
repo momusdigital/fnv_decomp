@@ -2649,6 +2649,7 @@ void __fastcall Tesscriptfunctions_UpdateState_005e04f0(GlobalObject_00869f00* p
     pThis->Clear(true);
 }
 
+extern int DAT_0103d43c;
 namespace fnv_005e0540 {
 class GlobalObject_00869f00
 {
@@ -2656,7 +2657,7 @@ public:
     void Clear(bool);
 };
 
-extern int DAT_0103d43c;
+using ::DAT_0103d43c;
 
 // @fnv 0x005e0540
 // src: XBOX_DEBUG_PDB 0x005e0540
@@ -2873,7 +2874,7 @@ void* DelStandIn::FUN_00709a60(unsigned int flags)
 }
 }  // namespace fnv_00709a60
 
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 
 struct FUN_00a69dd0 {
     char pad[0x10];
@@ -6810,11 +6811,12 @@ Holder* __thiscall Holder::NiTPrimitiveArray_char_const_NiTPrimitiveArray(unsign
     return (Holder*)this;
 }
 
+extern int DAT_011cac64;
 namespace fnv_005b4a80 {
 
 
 extern signed char DAT_0118c684;
-extern int DAT_011cac64;
+using ::DAT_011cac64;
 // @fnv 0x005b4a80
 // src: EXE 0x005b4a80
 // pdb: Script::GetButtonPressedFunction | TESScriptFunctions.obj | debug, object-file run extension, low
@@ -26236,8 +26238,8 @@ struct CellWorld { ModeCell* FUN_00457070(); };
 struct CellRangeSetting { int* Setting_Int(); };
 extern CellRangeSetting DAT_011c63cc;
 extern unsigned int DAT_011d6e24;
-extern bool DAT_011d6e28;
-extern bool DAT_011d6e29;
+extern bool xbShowCover;
+extern bool xbShowPortals;
 extern bool DAT_011d6ec4;
 
 // @fnv 0x005bcfe0
@@ -26255,7 +26257,7 @@ bool __cdecl Cmd_ToggleNavMesh_Execute(const ScriptParameter* parameters, const 
     if (uiMode == 4)
         uiMode = !bActive;
     if (uiMode == 5) {
-        DAT_011d6e28 = !DAT_011d6e28;
+        xbShowCover = !xbShowCover;
         if (bActive) {
             uiMode = DAT_011d6e24;
             NavMeshRender_GetSingleton()->NavMeshRender_SetDraw(false);
@@ -26265,7 +26267,7 @@ bool __cdecl Cmd_ToggleNavMesh_Execute(const ScriptParameter* parameters, const 
         }
     }
     if (uiMode == 6) {
-        DAT_011d6e29 = !DAT_011d6e29;
+        xbShowPortals = !xbShowPortals;
         if (bActive) {
             uiMode = DAT_011d6e24;
             NavMeshRender_GetSingleton()->NavMeshRender_SetDraw(false);
@@ -31570,8 +31572,8 @@ struct FUN_00a746e0 {
     int unkc0;
     FUN_00a746e0(unsigned short usVertices, LinePoint* pkVertex, LineColor* pkColor, void* pkTexture,
                  unsigned short usNumTextureSets, int eNBTMethod, bool* pkFlags);
-    static void* operator new(unsigned int size);
-    static void operator delete(void* p, unsigned int);
+    static void* operator new(size_t size);
+    static void operator delete(void* p, size_t);
     void NiAVObject_SetTranslate(const LinePoint* pkPos);
 };
 struct LineDrawer {
@@ -33348,7 +33350,7 @@ struct Motion { void SetPosition_005620e0(NiPoint3*); };
 struct MoveRequest {
  World* world; Cell* cell; NiPoint3 position; float xRotation; float unk18; float zRotation;
  bool enabled; char unk21; short unk22; int unk24; int unk28; Reference* destination; int unk30;
- MoveRequest(); static void* operator new(unsigned int);
+ MoveRequest(); static void* operator new(size_t);
 };
 struct Process {
 virtual void v000();
@@ -34691,8 +34693,8 @@ public:
     unsigned int unk60;
     unsigned int unk64;
     unsigned int unk68;
-    static void* operator new(unsigned int);
-    static void operator delete(void*, unsigned int);
+    static void* operator new(size_t);
+    static void operator delete(void*, size_t);
     ShaderEffect(TESObjectREFR*, TESForm*, float);
 };
 struct ShaderEffectQueue { void ProcessLists_AddTempEffect(ShaderEffect*); };
@@ -34951,7 +34953,7 @@ struct FUN_0081c720 {
  int unk30;
  int unk34;
  int unk38;
- static void* operator new(unsigned int); static void operator delete(void*, unsigned int);
+ static void* operator new(size_t); static void operator delete(void*, size_t);
  FUN_0081c720(EffectReference*,void*,float);
 };
 struct EffectManager { void ProcessLists_AddTempEffect(FUN_0081c720*); };
@@ -35184,9 +35186,9 @@ extern float DAT_01200014;
 extern float DAT_01200018;
 extern float DAT_0120001c;
 extern float DAT_01200004;
-extern float DAT_01200008;
-extern float DAT_0120000c;
-extern float DAT_01200010;
+extern float g_ISParam2;
+extern float g_ISParam3;
+extern float g_ISParam4;
 extern unsigned char DAT_011c7a65;
 
 bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, char*, float*);
@@ -35325,17 +35327,17 @@ bool __cdecl Script_ModifyWaterShader(const ScriptParameter* apParameters, const
         }
     } else if (!BSstricmp(buf, "rainvelocity")) {
         if (value >= 0.0f && value <= 1.0f) {
-            DAT_01200008 = value;
+            g_ISParam2 = value;
             DAT_011c7a65 = 1;
         }
     } else if (!BSstricmp(buf, "rainfalloff")) {
         if (value >= 0.0f && value <= 1.0f) {
-            DAT_0120000c = value;
+            g_ISParam3 = value;
             DAT_011c7a65 = 1;
         }
     } else if (!BSstricmp(buf, "rainsize")) {
         if (value >= 0.0f && value <= 1.0f) {
-            DAT_01200010 = value;
+            g_ISParam4 = value;
             DAT_011c7a65 = 1;
         }
     } else if (!BSstricmp(buf, "reflect")) {
@@ -39839,8 +39841,9 @@ bool Cmd_AlwaysShowActorSubtitles_Execute(const ScriptParameter* apParameters, c
     return true;
 }
 
-namespace fnv_005e0510 {
 extern int DAT_0103d43c;
+namespace fnv_005e0510 {
+using ::DAT_0103d43c;
 
 struct AX {
     void __thiscall BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
@@ -45013,6 +45016,7 @@ bool Script_SetNoRumorsFunction(const ScriptParameter* apParameters, const char*
 }
 }  // namespace fnv_005d26b0
 
+extern float DAT_0107a214;
 namespace fnv_005d3f10 {
 class ScriptProcessView {
 public:
@@ -45394,7 +45398,7 @@ public:
 };
 
 extern "C" TESObjectREFR* g_thePlayer;
-extern float DAT_0107a214;
+using ::DAT_0107a214;
 extern __declspec(thread) bool bEchoConsole;
 
 float BSMIN(float, float);

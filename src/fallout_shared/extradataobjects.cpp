@@ -2188,8 +2188,9 @@ bool ExtraPackageStartLocation::Compare_00432770(BSExtraData* apCompare)
     return false;
 }
 
-namespace fnv_004327e0 {
 extern int DAT_01015938;
+namespace fnv_004327e0 {
+using ::DAT_01015938;
 
 class BE
 {
@@ -5045,7 +5046,7 @@ struct FUN_004331c0_rec
 {
     unsigned int key;
     unsigned char flag;
-    static void* __cdecl operator new(unsigned int);
+    static void* __cdecl operator new(size_t);
 };
 
 class FUN_005ae3d0_cls

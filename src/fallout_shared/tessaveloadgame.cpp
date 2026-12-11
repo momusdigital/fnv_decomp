@@ -1103,6 +1103,7 @@ FUN_008635a0::FUN_008635a0(unsigned int uiMaxSize, unsigned int uiGrowBy)
     *(void**)this = (void*)&DAT_01081ef0;
 }
 
+extern int DAT_01081f18;
 namespace fnv_008637a0 {
 struct MyMap
 {
@@ -1110,7 +1111,7 @@ struct MyMap
     void NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BSSimpleList_unsigned_int_dtor();
 };
 void __cdecl _NiFree(void*);
-extern int DAT_01081f18;
+using ::DAT_01081f18;
 // @fnv 0x008637a0
 // src: XBOX_DEBUG_PDB 0x008637a0
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned int,BSSimpleList<unsigned int> *>::~NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned int,BSSimpleList<unsigned int> *> | TESSaveLoadGame.obj | debug, call graph (shared callers), high
@@ -1122,6 +1123,7 @@ void MyMap::NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BSSimpleLis
 }
 }  // namespace fnv_008637a0
 
+extern int DAT_01081f38;
 namespace fnv_008638c0 {
 struct MyMap
 {
@@ -1130,7 +1132,7 @@ struct MyMap
     void RemoveAll();
 };
 void _NiFree(void*);
-extern int DAT_01081f38;
+using ::DAT_01081f38;
 struct Holder : MyMap
 {
     void* m8;
@@ -1406,7 +1408,9 @@ bool __thiscall FUN_00862430_cls::HasInvalidComponents(FUN_00862430_vec* pVec)
 class TESTopicInfo;
 template <class T> class NiTMallocInterface;
 namespace fnv_008632a0 {
-void* __cdecl operator new(unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t);
+#endif
 
 
 
@@ -1545,8 +1549,9 @@ FUN_00863640::~FUN_00863640()
 }
 }  // namespace fnv_00863640
 
-namespace fnv_008636d0 {
 extern int DAT_01081f18;
+namespace fnv_008636d0 {
+using ::DAT_01081f18;
 void* __cdecl _NiMalloc(unsigned int);
 void* __cdecl memset(void*, int, unsigned int);
 
@@ -1572,10 +1577,11 @@ FUN_008636d0::FUN_008636d0(int aiCount)
 }
 }  // namespace fnv_008636d0
 
+extern int DAT_01081f38;
 namespace fnv_008637d0 {
 void* __cdecl _NiMalloc(unsigned int);
 void* __cdecl memset(void*, int, unsigned int);
-extern int DAT_01081f38;
+using ::DAT_01081f38;
 struct FUN_008637d0
 {
     void** vtbl;
@@ -5684,7 +5690,7 @@ struct PixelData
     int unk68;
     int unk6c;
     int unk70;
-    static void* operator new(unsigned int);
+    static void* operator new(size_t);
     static void operator delete(void*);
     PixelData(unsigned int, unsigned int, const PixelFormat&, unsigned int, unsigned int);
     void* NiPixelData_GetPixels(unsigned int, unsigned int);
@@ -7759,7 +7765,7 @@ void __thiscall Host58030::TESSaveLoadGame_SaveGlobalData(int apFile)
 #include "../../include/MEM_CONTEXT.h"
 extern const char DAT_010804c8[];
 extern const char DAT_01080750[];
-void* __cdecl operator new(unsigned int);
+void* __cdecl operator new(size_t);
 extern "C" void __cdecl ProgramFlow(const char*);
 
 struct SaveMemory
@@ -9660,7 +9666,7 @@ struct Flame77 : CreatedForm77
     Flame77();
 };
 
-void* operator new(unsigned int);
+void* operator new(size_t);
 void operator delete(void*);
 enum MEM_CONTEXT;
 

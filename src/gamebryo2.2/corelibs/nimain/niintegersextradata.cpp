@@ -243,7 +243,7 @@ void NiExtraDataSaveHelperShell::BSFurnitureMarker_SaveBinary(NiStream& arStream
 
 struct A51BF0Base
 {
-    static void* __cdecl operator new(unsigned int size);
+    static void* __cdecl operator new(size_t size);
 };
 
 struct FUN_00c53f10 : A51BF0Base
@@ -315,7 +315,7 @@ void S_00c54130::BSFurnitureMarker_LinkObject(int arStream)
 }
 
 extern double DAT_01012060;
-extern float DAT_012031cc;
+extern float runtimeInitializationFloat4222;
 extern double DAT_01017b70;
 
 struct S_00c54550_Foo
@@ -335,10 +335,10 @@ struct S_00c54550_Foo
 void __thiscall S_00c54550_Foo::FurnitureMark_SetHeading(float param_1)
 {
     while (param_1 < DAT_01012060)
-        param_1 += DAT_012031cc;
+        param_1 += runtimeInitializationFloat4222;
 
-    while (param_1 >= DAT_012031cc)
-        param_1 -= DAT_012031cc;
+    while (param_1 >= runtimeInitializationFloat4222)
+        param_1 -= runtimeInitializationFloat4222;
 
     unk0c = (unsigned short)(param_1 * DAT_01017b70);
 }

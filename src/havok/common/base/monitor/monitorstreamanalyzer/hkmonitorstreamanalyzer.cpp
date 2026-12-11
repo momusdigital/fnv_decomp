@@ -1,3 +1,6 @@
+#ifdef __clang__   // the placement new this file declares inside namespaces, for clang
+#include <new>
+#endif
 #include "../../../../../../include/hkArrayBase.h"
 #include "../../../../../../include/hkArray.h"
 
@@ -268,7 +271,7 @@ int __cdecl hkMonitorStreamAnalyzer_findMaxTimerNameIndent(E0C860Node* node, int
     return width;
 }
 
-inline void* operator new(unsigned int, void* p)
+inline void* operator new(size_t, void* p)
 {
     return p;
 }
@@ -417,6 +420,7 @@ void __cdecl hkMonitorStreamAnalyzer_mergeTreesForCombinedThreadSummary(void* ma
 }
 
 class BSAudio;
+extern float DAT_011bdd84;
 namespace fnv_00e0f800 {
 
 
@@ -429,7 +433,7 @@ inline hkMemoryRouter* audio()
 extern "C" void __cdecl hkArrayUtil__reserve(hkMemoryAllocator* mem, void* array, int numElem, int sizeElem);
 
 extern float DAT_010eaa58;
-extern float DAT_011bdd84;
+using ::DAT_011bdd84;
 extern char DAT_010cb2c0[];
 
 struct hkArrayCharLocalForm
@@ -2769,7 +2773,7 @@ struct S00e0d180_Node
 
     int unk54;
 
-    void* operator new(unsigned int size)
+    void* operator new(size_t size)
     {
 
         return reinterpret_cast<hkMemoryAllocator&>(hkMemoryRouter_getInstance()->heap()).blockAlloc(size);
@@ -3700,10 +3704,12 @@ void __cdecl hkMakeSumRecursive(int sum, FUN_00e0d000* tree)
 }
 
 namespace fnv_00e0d980 {
-inline void* __cdecl operator new(unsigned int, void* where) throw()
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* __cdecl operator new(size_t, void* where) throw()
 {
     return where;
 }
+#endif
 hkMemoryRouter* hkMemoryRouter_getInstance() throw();
 void ResizeAudioStream(hkMemoryAllocator& mem, void* array, int sizeElem) throw();
 
@@ -4201,10 +4207,12 @@ S00e0ee00_Root* __cdecl S00e0ee00_Analyzer::hkMonitorStreamAnalyzer_makeStatisti
 }
 
 namespace fnv_00e0f710 {
-inline void* __cdecl operator new(unsigned int, void* w) throw()
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* __cdecl operator new(size_t, void* w) throw()
 {
     return w;
 }
+#endif
 
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();

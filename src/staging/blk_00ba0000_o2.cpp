@@ -20,9 +20,9 @@
 class NiMemObjectAllocation_blk_00ba0000_o2
 {
 public:
-    static void* operator new(unsigned int size);
+    static void* operator new(size_t size);
     static void operator delete(void* pointer);
-    static void operator delete(void* pointer, unsigned int size);
+    static void operator delete(void* pointer, size_t size);
 };
 #include "../../include/NiRTTI.h"
 #include "../../include/StrArr.h"
@@ -394,7 +394,7 @@ void* __thiscall FUN_00ba4920_Class::FUN_00ba4920(int a)
 
 void __cdecl FUN_00ba7df0();
 void __cdecl operator delete(void*);
-void __cdecl operator delete(void*, unsigned int);
+void __cdecl operator delete(void*, size_t);
 
 struct FUN_00ba8270_Class
 {
@@ -493,7 +493,7 @@ char __thiscall FUN_00bae780_Class::SkyShaderProperty_SetupGeometry(NiAVObject* 
 }
 
 void __cdecl FUN_00bb0de0();
-void __cdecl operator delete(void*, unsigned int);
+void __cdecl operator delete(void*, size_t);
 
 struct FUN_00bb0ea0_Class
 {
@@ -513,7 +513,9 @@ void* __thiscall FUN_00bb0ea0_Class::FUN_00bb0ea0(bool abDelete)
 
 namespace fnv_00bb3140 {
 extern int DAT_010b9338;
-extern "C" void __cdecl operator delete(void*, unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+extern "C" void __cdecl operator delete(void*, size_t);
+#endif
 struct FUN_00bb3140_Class
 {
     int m_vtbl;
@@ -628,7 +630,7 @@ void* __thiscall FUN_00bb3710_Class::SpeedTreeShaderLightingProperty_SetData(voi
 }
 
 void __cdecl FUN_00bb35b0();
-void __cdecl operator delete(void*, unsigned int);
+void __cdecl operator delete(void*, size_t);
 
 struct FUN_00bb38e0_Class
 {
@@ -701,7 +703,7 @@ void* __thiscall FUN_00bb4650_Class::FUN_00bb4650(unsigned char flags)
 }
 
 void __cdecl FUN_00bb7d70();
-void __cdecl operator delete(void* p, unsigned int size);
+void __cdecl operator delete(void* p, size_t size);
 struct FUN_00bb7f60_Class
 {
     void __thiscall FUN_00bb7d70();
@@ -1076,7 +1078,7 @@ struct FUN_00bb7170_Class
 {
     char m0[0x68];
     FUN_00bb7170_Class();
-    static void* operator new(unsigned int);
+    static void* operator new(size_t);
 };
 struct FUN_00bb7300_Class
 {
@@ -1361,7 +1363,7 @@ void __thiscall FUN_00bb3cb0_Class::SpeedTreeLeafShaderProperty_SetLeafMaps(cons
 
 struct A51BF0Base
 {
-    static void* __cdecl operator new(unsigned int);
+    static void* __cdecl operator new(size_t);
 };
 
 struct FUN_00bb3ba0 : A51BF0Base
@@ -2769,7 +2771,7 @@ struct Obj_b10008
     int unk144;
     int unk148;
     Obj_b10008();
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         return Object_DispatchCommandFour(size);
     }
@@ -3075,7 +3077,7 @@ struct SpawnedObject
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
     unsigned int unk20, unk24, unk28, unk2C, unk30, unk34;
 
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         return Object_DispatchCommandFour(size);
     }
@@ -3298,10 +3300,10 @@ struct FUN_00ba94b0
 
     FUN_00ba94b0(unsigned int aiCount);
 
-    static void* __cdecl operator new(unsigned int size);
+    static void* __cdecl operator new(size_t size);
 };
 
-void* FUN_00ba94b0::operator new(unsigned int size)
+void* FUN_00ba94b0::operator new(size_t size)
 {
     MemoryManagerAllocator* pAllocator = (MemoryManagerAllocator*)&g_memoryManager;
     return pAllocator->Allocate(size);
@@ -3444,7 +3446,7 @@ class BA97B0Child
 
     BA97B0Child(unsigned int aiCount);
 
-    static void* operator new(unsigned int uiSize)
+    static void* operator new(size_t uiSize)
     {
         return BA97B0GetHeap().Game_DoHeapAlloc(uiSize);
     }
@@ -3503,7 +3505,7 @@ struct SpawnedObject_b7307
 {
     char m0[0x14];
     SpawnedObject_b7307(int aiCount);
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         return reinterpret_cast<NiMemoryManager*>(&DAT_011f6238)->Game_DoHeapAlloc(size);
     }
@@ -4419,7 +4421,7 @@ void FUN_00baec80_cls::SkyShaderProperty_SetClampNI(int value)
 struct SpawnedObject90
 {
     SpawnedObject90();
-    static void* operator new(unsigned int size);
+    static void* operator new(size_t size);
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -4482,7 +4484,7 @@ namespace fnv_00baee40 {
 struct SpawnedObject90
 {
     SpawnedObject90();
-    static void* operator new(unsigned int size);
+    static void* operator new(size_t size);
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -5068,7 +5070,7 @@ struct MatProp
     unsigned int m_rev;
     int unk48;
     MatProp();
-    static void* operator new(unsigned int);
+    static void* operator new(size_t);
     static void operator delete(void*);
     void SetAmb(const NiColor& c)
     {
@@ -5750,7 +5752,7 @@ class SpawnedObject
         m_9c = 0;
         m_1c = 0x12;
     }
-    void* operator new(unsigned int size) throw()
+    void* operator new(size_t size) throw()
     {
         return Object_DispatchCommandFour(size);
     }
@@ -6649,7 +6651,7 @@ struct Obj_b9933 : public BaseObj_b9933
         m_58 = 4;
         m_1c = 0xa;
     }
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         return Object_DispatchCommandFour(size);
     }
@@ -6822,7 +6824,7 @@ void* FUN_00bb3210_cls::GetField104()
 }
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int size);
-__forceinline void* __cdecl operator new(unsigned int size)
+__forceinline void* __cdecl operator new(size_t size)
 {
     return Object_DispatchCommandFour(size);
 }
@@ -8091,7 +8093,7 @@ class ObjectDerived_b9105 : public ObjectBase_b9105
     virtual void v00();
     int m100;
     int m104;
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         return Object_DispatchCommandFour(size);
     }
@@ -8376,7 +8378,7 @@ struct Obj_b9974 : public BaseObj_b9974
     virtual void v00();
     int m100;
     int m104;
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         return Object_DispatchCommandFour(size);
     }
@@ -8637,7 +8639,7 @@ void* __cdecl Object_DispatchCommandFour(unsigned int size);
 struct FUN_00bb7170_Node
 {
     FUN_00bb7170_Node();
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         return Object_DispatchCommandFour(size);
     }
@@ -8909,11 +8911,11 @@ struct FogProp_bb8280
     FogProp_bb8280();
     void CopyMemberData(FogProp_bb8280* pkDest, void* kCloning);
     FogProp_bb8280* BSFogProperty_CreateClone(void* arCloneData);
-    static void* __cdecl operator new(unsigned int s)
+    static void* __cdecl operator new(size_t s)
     {
         return Object_DispatchCommandFour(s);
     }
-    static void __cdecl operator delete(void* p, unsigned int s)
+    static void __cdecl operator delete(void* p, size_t s)
     {
         FUN_00aa1460(p, s);
     }
@@ -9315,7 +9317,7 @@ FUN_00ba02f0::FUN_00ba02f0()
     m_pReferencedObject = 0;
 }
 
-inline void* __cdecl operator new[](unsigned int uiSize)
+inline void* __cdecl operator new[](size_t uiSize)
 {
     return ((MemoryManagerAllocator*)&g_memoryManager)->Allocate(uiSize);
 }
@@ -9427,7 +9429,7 @@ struct S_00ba63e0_Elem
     int unk14;
     int unk18;
     S_00ba63e0_Elem();
-    static void* operator new[](unsigned int n)
+    static void* operator new[](size_t n)
     {
         return DAT_011f6238.Allocate(n);
     }
@@ -9635,7 +9637,7 @@ struct NewObj
     unsigned int unk0C;
     unsigned int unk10;
     NewObj(int aiCount);
-    static void* operator new(unsigned int sz) throw()
+    static void* operator new(size_t sz) throw()
     {
         return DAT_011f6238.Allocate(sz);
     }
@@ -10289,7 +10291,7 @@ struct FUN_00c05880 : NiMemObjectAllocation_blk_00ba0000_o2
     int unk100;
     int unk104;
 };
-inline void* operator new(unsigned int, int bytes)
+inline void* operator new(size_t, int bytes)
 {
     return NiMemObjectAllocation_blk_00ba0000_o2::operator new(bytes);
 }
@@ -11691,7 +11693,7 @@ class B30B0Pass
     B30B0Pass(void* pvState);
     virtual ~B30B0Pass();
 
-    static void* operator new(unsigned int uiSize);
+    static void* operator new(size_t uiSize);
     static void operator delete(void* pvMem);
 
     int unk04;
@@ -11875,7 +11877,7 @@ inline void CBB3B10Free(void* pvMem)
 class CBB3B10Object : public NiRefObject
 {
   public:
-    static void operator delete(void* memory, unsigned int size);
+    static void operator delete(void* memory, size_t size);
     virtual __forceinline ~CBB3B10Object()
     {
         CBB3B10Free(m_pResource);
@@ -12137,7 +12139,7 @@ struct BB5DD0Obj
     int unk08;
     int unk0C;
     BB5DD0Obj(NiGeometry* pRef, int iType, ...);
-    static void* operator new(unsigned int uiSize)
+    static void* operator new(size_t uiSize)
     {
         return reinterpret_cast<BB5DD0Heap&>(g_memoryManager).Game_DoHeapAlloc(uiSize);
     }
@@ -13833,7 +13835,7 @@ struct S00ba1770_Param : EffectParam
     int unk84;
     S00ba1770_Param();
     void FUN_00b8ab10(int aiVSize, int aiPSize);
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         return reinterpret_cast<S00ba1770_Heap&>(g_memoryManager).Game_DoHeapAlloc(size);
     }
@@ -16669,7 +16671,7 @@ struct PoolElement20
     int unk14;
     int unk18;
     int unk1c;
-    static void* operator new[](unsigned int size)
+    static void* operator new[](size_t size)
     {
         return DAT_011f6238.Game_DoHeapAlloc(size);
     }
@@ -16724,7 +16726,7 @@ extern GameHeap g_gameHeap;
 struct ImageSpaceShaderParam : ImageSpaceEffectParam
 {
     ImageSpaceShaderParam();
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         return g_gameHeap.Allocate(size);
     }
@@ -18038,9 +18040,9 @@ extern bool DAT_011f941f;
 extern bool DAT_012005a0;
 extern Mgr* DAT_011f4748;
 extern TexMgr* DAT_011f91a8;
-extern float DAT_012003c8;
+extern float g_fBlurScale;
 extern float DAT_012003c4;
-extern float DAT_011adbd4;
+extern float g_fBlurOne;
 static __forceinline IST& GlobalTex()
 {
     return *(IST*)&ImageSpaceEffectHDR_spAdaptedLight;
@@ -18269,8 +18271,8 @@ void __thiscall Badb90This::ImageSpaceEffectHDR_Render(int apGeometry, int apRen
         int t = (int)m_6c->m_04 - 1;
         ClampUpper(t, 6);
         int ebx = ClampLower(t, 0);
-        DAT_012003c8 = m_6c->m_1c;
-        DAT_011adbd4 = m_6c->m_18;
+        g_fBlurScale = m_6c->m_1c;
+        g_fBlurOne = m_6c->m_18;
         DAT_012003c4 = (float)(ebx + 1);
         Node* holder = GlobalISM()->m_08->m_5c[ebx];
         holder->SetAccumulatorAt(0, &texC, 0);

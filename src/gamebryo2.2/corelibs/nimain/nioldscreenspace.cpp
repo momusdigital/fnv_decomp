@@ -122,10 +122,11 @@ NiRTTI* __cdecl NiScreenPolygon_GetRTTI()
     return &g_011f5e64;
 }
 
+extern int DAT_0109f914;
 namespace fnv_00a8ffc0 {
 void __fastcall ConstructNiRefObject(NiRefObject*);
 
-extern int DAT_0109f914;
+using ::DAT_0109f914;
 
 // @fnv 0x00a8ffc0
 // src: EXE 0x00a8ffc0
@@ -369,10 +370,11 @@ BSFadeNode* NiScreenSpaceCamera_CreateObject()
     return 0;
 }
 
+extern int DAT_0109f914;
 namespace fnv_00a90560 {
 
 extern MemoryManager g_memoryManager;
-extern int DAT_0109f914;
+using ::DAT_0109f914;
 void __cdecl _delete(void*, unsigned int);
 struct FUN_00a90560_host : NiRefObject
 {
@@ -529,7 +531,7 @@ struct ObjA8F260 : NiRefObject
         *(volatile int*)&m_10 = 0;
     }
 
-    static void* operator new(unsigned int size) throw()
+    static void* operator new(size_t size) throw()
     {
         return Object_DispatchCommandFour(size);
     }
@@ -735,7 +737,7 @@ struct SpawnedObj_a905c0
 
     void FUN_00a5d3a0();
     SpawnedObj_a905c0() throw();
-    static void* operator new(unsigned int size) throw()
+    static void* operator new(size_t size) throw()
     {
         return Object_DispatchCommandFour(size);
     }
@@ -1085,7 +1087,7 @@ class NiPSysBaseA90
     NiPSysBaseA90() throw();
     virtual ~NiPSysBaseA90();
 
-    static void* operator new(unsigned int uiSize);
+    static void* operator new(size_t uiSize);
     static void operator delete(void* pvMem);
 
     int unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20;

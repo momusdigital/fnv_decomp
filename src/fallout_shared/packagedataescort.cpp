@@ -105,7 +105,9 @@ TESEscortPackageData::~TESEscortPackageData()
 }
 
 namespace fnv_0067c330 {
-void* __cdecl operator new(unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t);
+#endif
 struct LocationDescriptor
 {
     LocationDescriptor();

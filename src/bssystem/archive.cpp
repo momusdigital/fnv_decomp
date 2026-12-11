@@ -1,3 +1,6 @@
+#ifdef __clang__   // the placement new this file declares inside namespaces, for clang
+#include <new>
+#endif
 struct Dummy_00afbbf0;
 int __cdecl ArchiveFile_ReadNoSwap(Dummy_00afbbf0*, int, int);
 void __cdecl CallVirtualMethodAtOffset48(void*, int, int);
@@ -921,12 +924,14 @@ bool ArchiveEntryValidation::IsFileEntryValid(ArchiveFileEntryStand* apFile, boo
     return true;
 }
 
+extern int DAT_010a464c;
+extern unsigned int DAT_011f8164;
 namespace fnv_00afc430 {
 extern MemoryManager g_memoryManager;
 int __cdecl _inflateInit_(void*, const char*, int);
 int __cdecl _inflateEnd(void*);
-extern int DAT_010a464c;
-extern unsigned int DAT_011f8164;
+using ::DAT_010a464c;
+using ::DAT_011f8164;
 struct S_afbb
 {
     int ArchiveFile_ReadF(void*, unsigned int);
@@ -1723,8 +1728,9 @@ bool __cdecl ArchiveManager_WildCardMatch(const char* apSearchName, FUN_00afcf00
 }
 }  // namespace fnv_00af7e80
 
-namespace fnv_00afcce0 {
 extern int DAT_010a469c;
+namespace fnv_00afcce0 {
+using ::DAT_010a469c;
 
 struct FUN_00afcde0_shell
 {
@@ -2004,7 +2010,7 @@ struct ArchiveFileOpen;
 struct FUN_00afb300 : public ArchiveFile
 {
     FUN_00afb300(const char*, ArchiveFileOpen*, unsigned int, unsigned int, int);
-    static void* operator new(unsigned int uiSize)
+    static void* operator new(size_t uiSize)
     {
         return _g_memoryManager.Allocate(uiSize);
     }
@@ -2013,7 +2019,7 @@ struct FUN_00afb300 : public ArchiveFile
 struct FUN_00afc430 : public CompressedArchiveFile
 {
     FUN_00afc430(const char*, ArchiveFileOpen*, unsigned int, unsigned int, int);
-    static void* operator new(unsigned int uiSize)
+    static void* operator new(size_t uiSize)
     {
         return _g_memoryManager.Allocate(uiSize);
     }
@@ -2082,7 +2088,7 @@ struct ArchiveFileCreate;
 struct FUN_00afb300 : ArchiveFile
 {
     FUN_00afb300(unsigned int, ArchiveFileCreate*, unsigned int, unsigned int, unsigned int);
-    __forceinline static void* operator new(unsigned int s)
+    __forceinline static void* operator new(size_t s)
     {
         return g_memoryManager.Allocate(s);
     }
@@ -2090,7 +2096,7 @@ struct FUN_00afb300 : ArchiveFile
 struct FUN_00afc430 : CompressedArchiveFile
 {
     FUN_00afc430(unsigned int, ArchiveFileCreate*, unsigned int, unsigned int, unsigned int);
-    __forceinline static void* operator new(unsigned int s)
+    __forceinline static void* operator new(size_t s)
     {
         return g_memoryManager.Allocate(s);
     }
@@ -2331,7 +2337,7 @@ extern MemMgr_00affd80 _g_memoryManager;
 extern int DAT_010a2480;
 extern unsigned int DAT_011acff8;
 extern __declspec(thread) int DAT_tls_memctx;
-__forceinline void* operator new[](unsigned int auiSize)
+__forceinline void* operator new[](size_t auiSize)
 {
     return _g_memoryManager.Allocate(auiSize);
 }
@@ -2390,6 +2396,7 @@ bool BSFile::SetBufferSize(unsigned int auiSize)
     return bResult;
 }
 
+extern int DAT_011ace04;
 namespace fnv_00af96d0 {
 extern "C" unsigned int __cdecl strlen(const char*);
 extern "C" int __cdecl strcpy_s(char*, unsigned int, const char*);
@@ -2400,10 +2407,11 @@ struct MemMgrStand
     void Deallocate(void* apMem);
 };
 extern MemMgrStand g_arcMemMgr;
-extern int DAT_011ace04;
+using ::DAT_011ace04;
 extern int DAT_010a2480;
 
-inline void* operator new[](unsigned int auiSize)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* operator new[](size_t auiSize)
 {
     return g_arcMemMgr.Allocate(auiSize);
 }
@@ -2411,6 +2419,7 @@ inline void operator delete[](void* apMem)
 {
     g_arcMemMgr.Deallocate(apMem);
 }
+#endif
 
 inline unsigned int ArcLoadChars(NiBinaryStream& arStream, char* apBuffer, unsigned int auiCount)
 {
@@ -4362,7 +4371,7 @@ struct OpenNode
 {
     OpenPtr item;
     OpenNode* next;
-    static void* operator new(unsigned int size)
+    static void* operator new(size_t size)
     {
         return ((MemoryManagerAllocHelper*)&g_memoryManager)->Allocate(size);
     }
@@ -4587,10 +4596,12 @@ bool __cdecl ArchiveManager_GetFileNameForFileEntry(unsigned int aeArchiveTypeIn
 
 namespace fnv_00af7060 {
 extern MemoryManager _g_memoryManager;
-inline void* __cdecl operator new[](unsigned int n)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* __cdecl operator new[](size_t n)
 {
     return _g_memoryManager.Allocate(n);
 }
+#endif
 extern "C" unsigned int __cdecl strlen(const char*);
 extern "C" int __cdecl strcpy_s(char*, unsigned int, const char*);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
@@ -4617,7 +4628,7 @@ struct HashKey
         return order;
     }
     HashKey(const char*, int);
-    void* operator new(unsigned int n)
+    void* operator new(size_t n)
     {
         return _g_memoryManager.Allocate(n);
     }
@@ -4635,7 +4646,9 @@ inline void AppendPath(char* dest, unsigned int size, const char* src)
 {
     strcat_s(dest, size, src);
 }
-void* __cdecl operator new(unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t);
+#endif
 // ArchivePathList: unit-local list node of path strings (item +0, next +4; BSSimpleList<const char*> shape), not the
 // shared PathNode (NavMesh* at +0): 0x00af7060 walks it; its insert is 0x005ae3d0
 struct ArchivePathList
@@ -4957,9 +4970,10 @@ Archive::Archive(const char* apArchiveName, int aiBufferSize, bool abSecondaryAr
     ((BSFile*)this)->GetSize();
 }
 
+extern int DAT_010a2484;
 namespace fnv_00af94c0 {
 extern int DAT_010a2480;
-extern int DAT_010a2484;
+using ::DAT_010a2484;
 struct ArcMemMgr
 {
     void MemoryManager_Deallocate(void* apMem);
@@ -5052,6 +5066,7 @@ char* ArchiveDirectoryStringLookup::Archive_GetDirectoryString(unsigned int aiDi
 }
 }  // namespace fnv_00af94c0
 
+extern bool DAT_011f8154;
 namespace fnv_00afa8e0 {
 struct PoolY
 {
@@ -5059,7 +5074,7 @@ struct PoolY
     void MemoryManager_Deallocate(void* apMem);
 };
 extern PoolY DAT_011f6238;
-extern bool DAT_011f8154;
+using ::DAT_011f8154;
 extern "C" int __cdecl FUN_00ec7f1e(const char* path, char* drive, unsigned int drvsz, char* dir, unsigned int dirsz,
                                     char* fname, unsigned int fnsz, char* ext, unsigned int extsz);
 extern "C" unsigned int __cdecl FUN_00ec6130(const char* s);
@@ -5158,10 +5173,11 @@ inline bool Archive::IsFlag()
     return (oFlags & 0x100) != 0;
 }
 
+extern unsigned int DAT_011f8164;
 namespace fnv_00afb300 {
 void __cdecl FUN_00ec65a6(char* d, unsigned int n, const char* s);
 void __cdecl FUN_00ec44d0(void* d, const void* s, unsigned int n);
-extern unsigned int DAT_011f8164;
+using ::DAT_011f8164;
 
 // 0x00afb300 calls the default BSFile constructor at 0x00aff180, which BSFile.h does not declare.
 struct ArchiveFileBufferInit : BSFile
@@ -5699,7 +5715,7 @@ __if_not_exists(MemMgrStand)
 }
 extern MemMgrStand g_arcMemMgr;
 struct ArchiveArray;
-inline void* operator new(unsigned int, void* memory)
+inline void* operator new(size_t, void* memory)
 {
     return memory;
 }
@@ -5710,7 +5726,7 @@ struct FUN_00afd390
     unsigned int low;
     unsigned int high;
     FUN_00afd390(const char*, int);
-    inline void* operator new(unsigned int size)
+    inline void* operator new(size_t size)
     {
         return g_arcMemMgr.Allocate(size);
     }
@@ -5727,7 +5743,7 @@ struct FUN_00afcce0
     unsigned int count;
     unsigned int capacity;
     FUN_00afcce0();
-    inline void* operator new(unsigned int size)
+    inline void* operator new(size_t size)
     {
         return g_arcMemMgr.Allocate(size);
     }

@@ -296,8 +296,9 @@ FUN_0061bef0_class::FUN_0061bef0_class(void* apArg1, void* apArg2)
     vtbl = &DAT_0104d450;
 }
 
-namespace fnv_0061bf50 {
 extern int DAT_0104d458;
+namespace fnv_0061bf50 {
+using ::DAT_0104d458;
 struct GlobalObject_00869f00
 {
     void Clear(bool);
@@ -493,7 +494,9 @@ struct FUN_005ffbd0_cls
     void ForwardCall_005ffbd0();
     void* __thiscall FUN_00600fa0(unsigned int flags);
 };
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 void __cdecl operator delete(void*);
+#endif
 // Calls FUN_005ffbd0, then deletes this if flags has bit 0 set, and returns this.
 // @fnv 0x00600fa0
 // pdb: NiTPrimitiveArray<TESIdleForm *>::`scalar deleting destructor' | TESIdleManager.obj | debug, vtable slot, medium
@@ -939,8 +942,9 @@ FUN_00601000::FUN_00601000(short x, short y)
         p = 0;
 }
 
-namespace fnv_0060bd20 {
 extern int DAT_0104aae0;
+namespace fnv_0060bd20 {
+using ::DAT_0104aae0;
 struct FUN_0060bd20_class
 {
     int* m_vft;

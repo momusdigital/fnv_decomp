@@ -1358,7 +1358,7 @@ GlobalObject_0087d420* __thiscall GlobalObject_0087d420::FUN_0087d450(unsigned i
     return this;
 }
 
-void* __cdecl operator new(unsigned int size);
+void* __cdecl operator new(size_t size);
 void __cdecl operator delete(void* p);
 extern BGSSaveLoadManager* DAT_011de134;
 void* __cdecl __memcpy(void* dest, const void* src, unsigned int count);
@@ -2532,7 +2532,7 @@ GlobalObject_0087d2c0* GlobalObject_0087d2c0::FUN_0087d2f0(unsigned int flags)
     return this;
 }
 
-extern void* __cdecl operator new(unsigned int, void*);
+extern void* __cdecl operator new(size_t, void*);
 
 struct FUN_0087d3d0_Class
 {
@@ -2731,7 +2731,7 @@ struct FUN_00866ff0_cls
     FUN_00866ff0_cls();
 };
 
-void* operator new(unsigned int size) throw();
+void* operator new(size_t size) throw();
 
 ScopeGuardCtx::~ScopeGuardCtx()
 {}
@@ -3042,7 +3042,7 @@ int __cdecl MessageHandler_GetWarningContext()
 
 extern unsigned char g_011f941e;
 extern float g_011adbcc;
-extern float g_011adbd0;
+extern float shaderToneB;
 
 
 extern Setting g_011cf8a4;
@@ -3076,7 +3076,7 @@ void TESMain_ImagespaceInit()
     if (g_011f941e != 0)
     {
         g_011adbcc = Sample_0086c120();
-        g_011adbd0 = Sample_0086c130();
+        shaderToneB = Sample_0086c130();
         SkyShader_SetSunBrightness(Sample_0086c100());
         SkyShader_SetSkyBrightness(Sample_0086c110());
     }
@@ -3085,7 +3085,7 @@ void TESMain_ImagespaceInit()
         SkyShader_SetSunBrightness(Sample_0086c0c0());
         SkyShader_SetSkyBrightness(Sample_0086c0d0());
         g_011adbcc = Sample_0086c0e0();
-        g_011adbd0 = Sample_0086c0f0();
+        shaderToneB = Sample_0086c0f0();
     }
     value = *g_011cf8a4.Setting_Float_00403e20();
     Factory_004e3270(12, value)->Next()->Run();
@@ -3347,7 +3347,7 @@ struct B877BE0Item
 
 struct B877BE0Node
 {
-    static void* operator new(unsigned int uiSize, void* pvWhere);
+    static void* operator new(size_t uiSize, void* pvWhere);
     static void operator delete(void* pvMem, void* pvWhere);
 
     B877BE0Node();
@@ -4026,7 +4026,7 @@ extern FUN_00633c90 DAT_011dec64;
 class FUN_00a712f0
 {
   public:
-    static void* operator new(unsigned int);
+    static void* operator new(size_t);
     FUN_00a712f0();
     int unk000;
     int unk004;
@@ -5989,6 +5989,8 @@ void CreateC790Manager(void* pvOwner)
     g_pkC790Manager = new C790Manager(pvOwner);
 }
 
+extern int DAT_011dea18;
+extern int DAT_011dea1c;
 namespace fnv_0086c880 {
 struct FUN_0045cec0
 {
@@ -6028,7 +6030,9 @@ struct Manager86
 void ClearArchiveTables();
 Manager86* Controls_GetInstance();
 void ClearTaskQueue();
-extern int DAT_011dea14, DAT_011dea18, DAT_011dea1c;
+extern int DAT_011dea14;
+using ::DAT_011dea18;
+using ::DAT_011dea1c;
 extern List86 DAT_011deb7c, DAT_011d6e5c, DAT_011deb34, DAT_011deda4, DAT_011ded58, DAT_011deb00, DAT_011ded3c,
     DAT_011dec94;
 extern Delete86* DAT_011d5730[4];
@@ -6275,7 +6279,7 @@ struct Controller
     int unk24;
     int unk28;
     int unk2c;
-    static void* operator new(unsigned int);
+    static void* operator new(size_t);
     static void operator delete(void*);
     Controller();
 };
@@ -6528,7 +6532,7 @@ class SSImage
   public:
     SSImage(unsigned int uiWidth, unsigned int uiHeight, SSFormat* kFormat, bool uiMipmapLevels, bool uiFaces);
     virtual ~SSImage();
-    static void* operator new(unsigned int uiSize);
+    static void* operator new(size_t uiSize);
     static void operator delete(void* pvMem);
     unsigned int NiPixelData_GetWidth(int uiMipmapLevel, int uiFace);
     unsigned int DetailedActorPathHandler_GetCurrentNodeIndex();

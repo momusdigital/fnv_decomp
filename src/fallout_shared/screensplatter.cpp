@@ -58,7 +58,7 @@ class FUN_00622c80
 {
   public:
     unsigned char data[0x3b0];
-    static void* operator new(unsigned int size);
+    static void* operator new(size_t size);
     static void operator delete(void*);
     FUN_00622c80(float value, unsigned int id);
 };
@@ -141,8 +141,8 @@ extern float DAT_01022958;
 extern float DAT_01016248;
 extern double DAT_01011598;
 extern const double runtimeInitializationDouble1;
-extern float DAT_01189550;
-extern float DAT_01189554;
+extern float xScaleX;
+extern float xScaleY;
 extern unsigned char DAT_011ce918;
 extern unsigned char DAT_011ce284;
 extern unsigned char DAT_011cede8;
@@ -185,8 +185,8 @@ void ScreenSplatter::Init()
         reinterpret_cast<NiUpdateData*>(&initLocals.secondData)->NiUpdateData::NiUpdateData(0.0f, 0, 0);
         reinterpret_cast<NiNode*>(DAT_011c7840.operator->())
             ->Update(*reinterpret_cast<const NiUpdateData*>(&initLocals.secondData));
-        DAT_01189550 = initLocals.frustum.right;
-        DAT_01189554 = initLocals.frustum.top;
+        xScaleX = initLocals.frustum.right;
+        xScaleY = initLocals.frustum.top;
 
         DAT_011c786c = reinterpret_cast<NiAVObject*>(new NiSortAdjustNode(0));
         DAT_011c7828 = 0;

@@ -178,7 +178,7 @@ void FUN_00a95d60_shell::SetProportionCount(unsigned int count)
 
 struct A51BF0Base
 {
-    static void* __cdecl operator new(unsigned int size);
+    static void* __cdecl operator new(size_t size);
 };
 
 struct FUN_00a95cc0_shell
@@ -521,8 +521,9 @@ bool FUN_00a96130_cls::Equals(FUN_00a96130_cls* other)
     return true;
 }
 
-namespace fnv_00a95cc0 {
 extern int DAT_010a051c;
+namespace fnv_00a95cc0 {
+using ::DAT_010a051c;
 extern int DAT_011f426c;
 extern int DAT_011f4270;
 extern int DAT_011f4274;

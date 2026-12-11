@@ -421,7 +421,7 @@ bool FUN_009d7c80_Class::CombatProcedureMove_CreatePath()
     return CreatePath(&t);
 }
 
-extern int DAT_011f21b8;
+extern int xiShotIndex;
 
 struct FUN_009c6a30 : SL
 {
@@ -448,7 +448,7 @@ struct FUN_009c6a30 : SL
 FUN_009c6a30::FUN_009c6a30() : a_34(0)
 {
     a_8 = 0;
-    DAT_011f21b8 = 0;
+    xiShotIndex = 0;
     a_c = 0;
     a_10 = 0;
     a_14 = 0.0f;
@@ -587,7 +587,7 @@ FUN_009cbad0::FUN_009cbad0()
     m_1c = 0;
 }
 
-extern float DAT_01090e90;
+extern float rangedMax;
 
 struct FUN_009d1b90_Class
 {
@@ -601,7 +601,7 @@ struct FUN_009d1b90_Class
 // pdb: CombatState::ClearFiringStartedTimeStamp | CombatProcedureAttackRanged.obj | debug, call graph, high
 void FUN_009d1b90_Class::SetNegatedTimestamp()
 {
-    CombatTargetTimestamp timestampValue(-DAT_01090e90);
+    CombatTargetTimestamp timestampValue(-rangedMax);
     m_a4 = *reinterpret_cast<int*>(&timestampValue.fTimeStamp);
 }
 
@@ -2508,8 +2508,9 @@ class FUN_009dfed0_cls
 FUN_009dfed0_cls::~FUN_009dfed0_cls()
 {}
 
-namespace fnv_009ca680 {
 extern int DAT_01090874;
+namespace fnv_009ca680 {
+using ::DAT_01090874;
 class FUN_009ca680
 {
   public:

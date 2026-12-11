@@ -530,7 +530,7 @@ class DA0920Base
     }
     virtual void vfunc00();
 
-    static void* operator new(unsigned int, void* p)
+    static void* operator new(size_t, void* p)
     {
         return p;
     }
@@ -940,9 +940,10 @@ void MapHolder::CopyMapEntries(const MapHolder& other)
         m_map.hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(audio()->heap(), other.m_map.GetIteratorKey(it), other.m_map.getValue(it));
 }
 
+extern int DAT_010cf844;
 namespace fnv_00db7960 {
 extern "C" void* __cdecl hkMemoryRouter_getInstance();
-extern int DAT_010cf844;
+using ::DAT_010cf844;
 
 struct FUN_00db7960_Data
 {
@@ -1013,7 +1014,7 @@ class RefObj
     unsigned short m_usMemSizeAndFlags;
     unsigned short m_sReferenceCount;
 
-    static void* operator new(unsigned int nbytes)
+    static void* operator new(size_t nbytes)
     {
         RefObj* b = (RefObj*)((hkMemoryRouter*)hkMemoryRouter_getInstance())->heap().blockAlloc(nbytes);
         b->m_usMemSizeAndFlags = (unsigned short)nbytes;
