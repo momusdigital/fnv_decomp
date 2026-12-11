@@ -513,7 +513,7 @@ void FUN_009ca500_shell::VATS_COMMAND_Initialize()
 }
 
 
-extern int DAT_011f21b8;
+extern int xiShotIndex;
 
 // @fnv 0x009c8c40
 // pdb: VATS::SetLastProjectile | VATS.obj | debug, call graph (shared callers), high
@@ -528,7 +528,7 @@ void VATS::SetValue(int apProjectile)
         if (fCameraMinTimer == 0.0)
         {
             bool ok = true;
-            while (pCamera != 0 && ok && DAT_011f21b8 > static_cast<CameraShotExtra*>(pCamera)->GetField38())
+            while (pCamera != 0 && ok && xiShotIndex > static_cast<CameraShotExtra*>(pCamera)->GetField38())
                 ok = UseNextCamera();
         }
     }
@@ -900,9 +900,9 @@ struct FUN_009c95e0_Anim
 };
 extern SettingT_GameSettingCollection_ DAT_011cf81c;
 
-extern int DAT_011f21b8;
+extern int xiShotIndex;
 
-// Processes a VATS command, updating the camera state flag DAT_011f21b8 based on validity, animation, and target distance checks.
+// Processes a VATS command, updating the camera state flag xiShotIndex based on validity, animation, and target distance checks.
 // @fnv 0x009c95e0
 // pdb: VATS::UpdateCurrentCameraAction | VATS.obj | debug, object-file run extension, low
 // pdb params: apCommand
@@ -912,25 +912,25 @@ void VATS::HandleCommand(VATSCommand* command)
     if (IsMeleeCommand(command))
     {
         FUN_009c95e0_Anim* animation = (FUN_009c95e0_Anim*)((const Actor*)DAT_011f21f0)->GetAnimation();
-        if (DAT_011f21b8 == 0)
+        if (xiShotIndex == 0)
         {
             FUN_009c95e0_Seq* sequence = animation->Animation_GetCurrentSequence(4);
             if (!sequence || (sequence->GetAnimGroup()->FUN_004937c0() && command->m_ucFirstActionCode == 0) ||
                 (sequence->GetAnimGroup()->FUN_004937e0() && animation->GetSlotValue(4) >= 1))
             {
-                DAT_011f21b8 = 2;
+                xiShotIndex = 2;
             }
             else if (command->pTarget)
             {
                 if (command->pTarget->HasHealth(false))
-                    DAT_011f21b8 = 2;
+                    xiShotIndex = 2;
             }
-            if (DAT_011f21b8 == 2)
+            if (xiShotIndex == 2)
             {
                 if (fCameraMinTimer == 0.0)
                 {
                     bool flag = true;
-                    while (flag && DAT_011f21b8 > static_cast<CameraShotExtra*>(pCamera)->GetField38())
+                    while (flag && xiShotIndex > static_cast<CameraShotExtra*>(pCamera)->GetField38())
                         flag = UseNextCamera();
                 }
             }
@@ -939,33 +939,33 @@ void VATS::HandleCommand(VATSCommand* command)
     }
     if (command && command->eAction == 0x12)
     {
-        DAT_011f21b8 = 2;
+        xiShotIndex = 2;
         static_cast<CameraShotExtra*>(pCamera)->SetByteAt76(1);
         return;
     }
-    if (pFirstProjectile && DAT_011f21b8 == 0)
-        DAT_011f21b8 = 1;
+    if (pFirstProjectile && xiShotIndex == 0)
+        xiShotIndex = 1;
     if (pFirstProjectile || pLastProjectile)
     {
         if (!pFirstProjectile)
-            DAT_011f21b8 = 2;
+            xiShotIndex = 2;
         else if (pFirstProjectile && pLastProjectile && (!pCamera || static_cast<CameraShotExtra*>(pCamera)->GetField38() == 2))
-            DAT_011f21b8 = 2;
+            xiShotIndex = 2;
         else
         {
             NiPoint3 ptOffset = *static_cast<const TESObjectREFR*>(command->pTarget)->GetPos() - *reinterpret_cast<const TESObjectREFR*>(pFirstProjectile)->GetPos();
             if (ptOffset.Length() < *DAT_011cf81c.Setting_Int() + command->pTarget->GetMaximum().y)
-                DAT_011f21b8 = 2;
+                xiShotIndex = 2;
             else if (pLastProjectile)
             {
                 ptOffset = *static_cast<const TESObjectREFR*>(command->pTarget)->GetPos() - *reinterpret_cast<const TESObjectREFR*>(pLastProjectile)->GetPos();
                 if (ptOffset.Length() < *DAT_011cf81c.Setting_Int() + command->pTarget->GetMaximum().y)
-                    DAT_011f21b8 = 2;
+                    xiShotIndex = 2;
             }
         }
     }
-    else if (DAT_011f21b8 == 1)
-        DAT_011f21b8 = 2;
+    else if (xiShotIndex == 1)
+        xiShotIndex = 2;
 }
 
 

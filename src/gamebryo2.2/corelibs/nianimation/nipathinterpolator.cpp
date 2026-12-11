@@ -904,6 +904,7 @@ inline void NiMatrix3::GetCol(unsigned int uiCol, NiPoint3& col) const
 }
 
 #include <math.h>
+extern float DAT_01097304;
 namespace fnv_00a3de50 {
 struct FV3
 {
@@ -938,7 +939,7 @@ extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 extern PathBasis DAT_011a9484;
 extern float DAT_011f3e40;
 extern unsigned int DAT_011f3e44;
-extern float DAT_01097304;
+using ::DAT_01097304;
 extern unsigned int g_pathBankFactorInitialized;
 extern float g_pathBankFactor;
 extern "C" double __cdecl atan(double);

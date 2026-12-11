@@ -951,18 +951,18 @@ void __cdecl TESRenderer_GetNPatchSegments()
     g_011c7100.m_cell.GetCellStandValue();
 }
 
-extern float DAT_0118945c;
+extern float g_fGRGamma;
 extern float DAT_011ad83c;
 extern char DAT_011c6fb8;
 extern double _gModifierZero;
-// Stores value into DAT_0118945c and DAT_011ad83c and sets DAT_011c6fb8 to 1 when value differs from DAT_0118945c and is greater than _gModifierZero.
+// Stores value into g_fGRGamma and DAT_011ad83c and sets DAT_011c6fb8 to 1 when value differs from g_fGRGamma and is greater than _gModifierZero.
 // @fnv 0x004dc2d0
 // src: COMMUNITY 0x004dc2d0
 void __cdecl Renderer_SetGamma(float value)
 {
-    if (DAT_0118945c != value && value > _gModifierZero)
+    if (g_fGRGamma != value && value > _gModifierZero)
     {
-        DAT_0118945c = value;
+        g_fGRGamma = value;
         DAT_011c6fb8 = 1;
         DAT_011ad83c = value;
     }
@@ -3747,6 +3747,8 @@ void* FUN_004d85a0_Class::GetLocalSubValue(int a)
     return pLocalData ? pLocalData->GetSubValue(a) : 0;
 }
 
+extern unsigned char DAT_011c6fba;
+extern unsigned char DAT_011c70ec;
 namespace fnv_004dc710 {
 #include <windows.h>
 #include <d3d9.h>
@@ -3781,8 +3783,8 @@ extern unsigned int DAT_0118947c;
 extern unsigned int DAT_01189480;
 extern unsigned int DAT_0118946c;
 extern unsigned int DAT_01189468;
-extern unsigned char DAT_011c70ec;
-extern unsigned char DAT_011c6fba;
+using ::DAT_011c70ec;
+using ::DAT_011c6fba;
 
 // Selects a D3D display mode and validates hardware T&L and shader support, storing chosen resolution and shader versions in DAT_0118947c and DAT_0118946c.
 // @fnv 0x004dc710

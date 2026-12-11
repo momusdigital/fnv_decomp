@@ -341,13 +341,14 @@ NiBoundingVolume* CreateBoundingVolume()
     return 0;
 }
 
+extern int DAT_010f1814;
 namespace fnv_00ea7d10 {
 struct P03MM
 {
     void* __thiscall Allocate(unsigned int);
 };
 extern P03MM g_memoryManager;
-extern int DAT_010f1814;
+using ::DAT_010f1814;
 // Shared NiBoxBV lacks a Clone override and box storage; retain this local form.
 struct FUN_00ea7d10_shell
 {

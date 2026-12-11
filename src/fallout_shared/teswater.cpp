@@ -3789,6 +3789,7 @@ void WaterUpdate::TESWaterSystem_UpdateWaterSystem(NiCamera* apCamera, void* apN
     waterTime.FUN_00483710();
 }
 
+extern int DAT_011c7a68;
 namespace fnv_004e21b0 {
 struct WPtr
 {
@@ -4222,7 +4223,7 @@ struct WObj2
     void Release();
 };
 
-extern int DAT_011c7a68;
+using ::DAT_011c7a68;
 extern bool DAT_011c7a66;
 extern bool DAT_011c7a67;
 extern int DAT_011c7a6c;
@@ -6494,6 +6495,7 @@ void Target5c80::TESWaterSystem_AddTESObjectToWaterGroup(void* apWaterRef, Objec
     }
 }
 
+extern int DAT_011c7a68;
 namespace fnv_004e6620 {
 struct ClearPtr
 {
@@ -6648,7 +6650,7 @@ struct OtherService
     void Object_DoNothing();
 };
 extern unsigned char DAT_01189624, DAT_011ad86e;
-extern int DAT_011c7a68;
+using ::DAT_011c7a68;
 extern ClearPtr DAT_011c7b68, DAT_011c7b64;
 
 struct WaterCleanup
@@ -7669,6 +7671,7 @@ void FUN_004e8ec0_cls::UpdateWaterObjects()
 }
 }  // namespace fnv_004e8ec0
 
+extern bool DAT_011ff375;
 namespace fnv_004e9550 {
 extern NiPoint3 DAT_011a9478;
 struct Frustum9550
@@ -7876,7 +7879,7 @@ struct WRenderer
     void SetFromCamera(NiCamera*);
 };
 
-extern bool DAT_011ff375;
+using ::DAT_011ff375;
 struct WForm
 {
     bool TESObjectCELL_GetAttached();
@@ -10383,6 +10386,7 @@ void WaterSetup::TESWaterSystem_MTRenderSelectiveDepthTexture(WaterPass* apWater
 }
 }  // namespace fnv_004ec800
 
+extern bool DAT_011ff375;
 namespace fnv_004ecb60 {
 struct NiVisibleArray;
 struct FUN_004a0eb0
@@ -10449,7 +10453,7 @@ struct WaterPassRenderer
     void SetFromCamera(NiCamera*);
 };
 
-extern bool DAT_011ff375;
+using ::DAT_011ff375;
 void FUN_00b98380(int, int);
 struct WaterRenderData
 {

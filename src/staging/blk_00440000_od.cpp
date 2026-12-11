@@ -2417,9 +2417,10 @@ void __cdecl bhkNiCollisionObject_SetDebugDisplayCallback(int value)
     DAT_01267b64 = value;
 }
 
+extern int DAT_010178bc;
 namespace fnv_004505f0 {
 
-extern int DAT_010178bc;
+using ::DAT_010178bc;
 // The constructor assigns its original vtable explicitly.
 struct __declspec(novtable) FUN_004505f0 : NiNode
 {

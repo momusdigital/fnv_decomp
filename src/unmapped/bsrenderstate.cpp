@@ -1315,6 +1315,7 @@ void BSRenderState_SetStencilFunc(int aeFunc, int auiRef, int auiTestMask, int a
     DAT_011ff9d8[index] += aeLock;
 }
 
+extern unsigned int DAT_011ffd3c;
 namespace fnv_00b98320 {
 struct RenderState
 {
@@ -1908,7 +1909,7 @@ struct Renderer
     int unk8b4;
     RenderState* state;
 };
-extern unsigned int DAT_011ffd3c;
+using ::DAT_011ffd3c;
 extern int DAT_011ff9d8[];
 extern Renderer* g_pkRenderer;
 // Sends opcode 0xc3 with the float's bit pattern when the renderer slot is zero, then adds addend to that slot.

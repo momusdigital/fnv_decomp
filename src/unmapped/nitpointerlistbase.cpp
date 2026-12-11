@@ -130,8 +130,9 @@ void __thiscall FUN_004eda30_t::SetVtableAndProcessState_004eda30()
     NiFreeAlias(*(void**)((char*)this + 8));
 }
 
-namespace fnv_004edc30 {
 extern int DAT_01023294;
+namespace fnv_004edc30 {
+using ::DAT_01023294;
 struct MyMap
 {
     void* vtbl;

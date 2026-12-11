@@ -16,20 +16,23 @@ if [ "$mode" = get ]; then
 fi
 case $GITHUB_EVENT_NAME in
   pull_request_target)
-    for try in $(seq 1 12); do
+    for try in $(seq 1 30); do
       # asking for the pull request makes GitHub (re)compute its test merge
       mergeable=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .mergeable 2>/dev/null || echo null)
       if [ "$mergeable" = false ]; then
         echo "::error::This pull request conflicts with main: update it from main first."; exit 1
       fi
+      # GitHub recomputes the test merge lazily: wait until it is made with main as it is now, not as it was
+      tip=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha 2>/dev/null || echo none)
       if fetch 2 "+refs/pull/$PR_NUMBER/merge:refs/check/merge" 2>/dev/null &&
-         [ "$(git -C "$work" rev-parse refs/check/merge^2)" = "$PR_HEAD" ]; then
+         [ "$(git -C "$work" rev-parse refs/check/merge^2)" = "$PR_HEAD" ] &&
+         [ "$(git -C "$work" rev-parse refs/check/merge^1)" = "$tip" ]; then
         head=$(git -C "$work" rev-parse refs/check/merge); base=$(git -C "$work" rev-parse refs/check/merge^1)
         break
       fi
       sleep 10
     done
-    [ -n "${head:-}" ] || { echo "::error::GitHub has not produced the test merge of this pull request yet."; exit 1; };;
+    [ -n "${head:-}" ] || { echo "::error::GitHub has not produced the test merge of this pull request with main's tip yet."; exit 1; };;
   push)
     head=$GITHUB_SHA; base=$PUSH_BEFORE
     if [ -z "$base" ] || [ "$base" = 0000000000000000000000000000000000000000 ]; then

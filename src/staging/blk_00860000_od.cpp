@@ -3042,7 +3042,7 @@ int __cdecl MessageHandler_GetWarningContext()
 
 extern unsigned char g_011f941e;
 extern float g_011adbcc;
-extern float g_011adbd0;
+extern float shaderToneB;
 
 
 extern Setting g_011cf8a4;
@@ -3076,7 +3076,7 @@ void TESMain_ImagespaceInit()
     if (g_011f941e != 0)
     {
         g_011adbcc = Sample_0086c120();
-        g_011adbd0 = Sample_0086c130();
+        shaderToneB = Sample_0086c130();
         SkyShader_SetSunBrightness(Sample_0086c100());
         SkyShader_SetSkyBrightness(Sample_0086c110());
     }
@@ -3085,7 +3085,7 @@ void TESMain_ImagespaceInit()
         SkyShader_SetSunBrightness(Sample_0086c0c0());
         SkyShader_SetSkyBrightness(Sample_0086c0d0());
         g_011adbcc = Sample_0086c0e0();
-        g_011adbd0 = Sample_0086c0f0();
+        shaderToneB = Sample_0086c0f0();
     }
     value = *g_011cf8a4.Setting_Float_00403e20();
     Factory_004e3270(12, value)->Next()->Run();
@@ -5989,6 +5989,8 @@ void CreateC790Manager(void* pvOwner)
     g_pkC790Manager = new C790Manager(pvOwner);
 }
 
+extern int DAT_011dea18;
+extern int DAT_011dea1c;
 namespace fnv_0086c880 {
 struct FUN_0045cec0
 {
@@ -6028,7 +6030,9 @@ struct Manager86
 void ClearArchiveTables();
 Manager86* Controls_GetInstance();
 void ClearTaskQueue();
-extern int DAT_011dea14, DAT_011dea18, DAT_011dea1c;
+extern int DAT_011dea14;
+using ::DAT_011dea18;
+using ::DAT_011dea1c;
 extern List86 DAT_011deb7c, DAT_011d6e5c, DAT_011deb34, DAT_011deda4, DAT_011ded58, DAT_011deb00, DAT_011ded3c,
     DAT_011dec94;
 extern Delete86* DAT_011d5730[4];

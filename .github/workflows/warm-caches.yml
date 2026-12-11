@@ -1,0 +1,56 @@
+# Fills the compiler caches match.yml restores (msvc-sp1-v1, msvc-rtm-v1, msvc-vc8-v1 at msvc/<compiler>), exactly as
+# match.yml's `compilers` job does: download from Microsoft with .github/ci/compilers.sh (SHA-256 checked) and save.
+# Pull request runs may read caches but not write them, and GitHub drops a cache nobody used for 7 days, so this runs
+# on main: weekly, on demand, and when the download script changes. Keys and paths must match match.yml.
+name: warm caches
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - .github/ci/compilers.sh
+      - .github/workflows/warm-caches.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: warm-caches
+  cancel-in-progress: false
+
+jobs:
+  compilers:
+    # a fork with Actions enabled would run this too
+    if: github.repository == 'NoahBPeterson/fnv_recomp'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [rtm, sp1, vc8]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: check
+          persist-credentials: false
+      # restoring (not only looking up) counts as a use, which keeps GitHub from dropping the entry
+      - name: Restore the unpacked compiler
+        id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: msvc/${{ matrix.compiler }}
+          key: msvc-${{ matrix.compiler }}-v1
+      - name: Download it from Microsoft and unpack it
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq --no-install-recommends p7zip-full cabextract msitools >/dev/null
+          check/.github/ci/compilers.sh "${{ matrix.compiler }}" msvc
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: msvc/${{ matrix.compiler }}
+          key: msvc-${{ matrix.compiler }}-v1

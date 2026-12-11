@@ -2596,6 +2596,7 @@ bool XMgr::BGSDecalManager_AddGeometryDecalRecurse(XRef* arDecalData)
 }
 
 #include <string.h>
+extern int DAT_011c57e8;
 namespace fnv_004a2070 {
 struct DObj;
 struct DArg;
@@ -2966,7 +2967,8 @@ struct DSetting
     float FUN_00450410();
 };
 extern DSetting DAT_011c5874, DAT_011c5858, DAT_011c589c;
-extern int DAT_011c57e8, DAT_011c57f0;
+extern int DAT_011c57f0;
+using ::DAT_011c57e8;
 extern unsigned DAT_011f444c, DAT_011c7d34;
 struct DManager
 {
