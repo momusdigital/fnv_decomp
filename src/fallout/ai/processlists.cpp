@@ -751,11 +751,11 @@ int __cdecl ProcessLists_DistanceListCompareFn(Actor*, Actor*);
 // pdb locals: igap, iright, ileft, i, j, pswap
 void FUN_0096e570_shell::ProcessLists_SortActorsCloseToPlayer()
 {
-    ((RecursiveSpinLock*)((char*)this + 0x10300))->Lock(0);
+    m_kActorListLock.Lock(0);
 
     int igap = 0;
     int ileft = 0;
-    int iright = *(int*)((char*)this + 0x150) - 1;
+    int iright = m_iActorCount - 1;
 
     for (igap = 1; igap <= (iright - ileft) / 9; igap = igap * 3 + 1)
     {
@@ -766,23 +766,23 @@ void FUN_0096e570_shell::ProcessLists_SortActorsCloseToPlayer()
         for (int i = ileft + igap; i <= iright; ++i)
         {
             int j = i;
-            Actor* pActor = ((Actor**)((char*)this + 0x88))[i];
-            while (j >= ileft + igap && ProcessLists_DistanceListCompareFn(pActor, ((Actor**)((char*)this + 0x88))[j - igap]) < 0)
+            Actor* pActor = m_apActorCache[i];
+            while (j >= ileft + igap && ProcessLists_DistanceListCompareFn(pActor, m_apActorCache[j - igap]) < 0)
             {
-                ((Actor**)((char*)this + 0x88))[j] = ((Actor**)((char*)this + 0x88))[j - igap];
+                m_apActorCache[j] = m_apActorCache[j - igap];
                 j -= igap;
             }
-            ((Actor**)((char*)this + 0x88))[j] = pActor;
+            m_apActorCache[j] = pActor;
         }
     }
 
-    while (*(int*)((char*)this + 0x150) > *g_011cde2c.Int())
+    while (m_iActorCount > *g_011cde2c.Int())
     {
-        ((Actor**)((char*)this + 0x88))[*(int*)((char*)this + 0x150) - 1] = 0;
-        *(int*)((char*)this + 0x150) = *(int*)((char*)this + 0x150) - 1;
+        m_apActorCache[m_iActorCount - 1] = 0;
+        m_iActorCount = m_iActorCount - 1;
     }
 
-    ((RecursiveSpinLock*)((char*)this + 0x10300))->BSSpinLock_Unlock();
+    m_kActorListLock.BSSpinLock_Unlock();
 }
 
 struct FUN_0096e6f0_shell : public ProcessLists
@@ -799,23 +799,22 @@ void __cdecl BSmemmove(void*, unsigned int, const void*, unsigned int);
 // pdb locals: ProcessLevel
 void FUN_0096e6f0_shell::RemoveActor(Actor* pactor)
 {
-    reinterpret_cast<RecursiveSpinLock*>(reinterpret_cast<char*>(this) + 0x10300)->Lock(0);
-    for (int icurActor = 0; icurActor < *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x150); ++icurActor)
+    m_kActorListLock.Lock(0);
+    for (int icurActor = 0; icurActor < m_iActorCount; ++icurActor)
     {
-        if (reinterpret_cast<Actor**>(reinterpret_cast<char*>(this) + 0x88)[icurActor] == pactor)
+        if (m_apActorCache[icurActor] == pactor)
         {
             int inumElementsToCopy = 50 - icurActor - 1;
-            BSmemmove(&reinterpret_cast<Actor**>(reinterpret_cast<char*>(this) + 0x88)[icurActor], 200,
-                         &reinterpret_cast<Actor**>(reinterpret_cast<char*>(this) + 0x88)[icurActor + 1],
+            BSmemmove(&m_apActorCache[icurActor], 200,
+                         &m_apActorCache[icurActor + 1],
                          inumElementsToCopy * sizeof(Actor*));
-            reinterpret_cast<Actor**>(reinterpret_cast<char*>(this) +
-                                      0x88)[*reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x150) - 1] = 0;
-            *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x150) =
-                *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x150) - 1;
+            m_apActorCache[m_iActorCount - 1] = 0;
+            m_iActorCount =
+                m_iActorCount - 1;
             break;
         }
     }
-    reinterpret_cast<RecursiveSpinLock*>(reinterpret_cast<char*>(this) + 0x10300)->BSSpinLock_Unlock();
+    m_kActorListLock.BSSpinLock_Unlock();
 }
 
 extern double DAT_0102c188;
@@ -2034,7 +2033,7 @@ void FUN_00977cb0_shell::StartActorDialogue(int eaction, TESObjectREFR* apObject
     if (!eaction)
         return;
     int iElementIndex = 0;
-    if (*(float*)((char*)this + 0x154) <= _gModifierZero || abMakecomment)
+    if (m_fProcessListValue2 <= _gModifierZero || abMakecomment)
     {
         Actor* pTalk = 0;
         bool blineofsight = false;
@@ -2059,11 +2058,11 @@ void FUN_00977cb0_shell::StartActorDialogue(int eaction, TESObjectREFR* apObject
         }
         else
         {
-            ((RecursiveSpinLock*)((char*)this + 0x10300))->Lock(0);
+            m_kActorListLock.Lock(0);
             int icurActor = 0;
-            while (icurActor < *(int*)((char*)this + 0x150) && !pTalk)
+            while (icurActor < m_iActorCount && !pTalk)
             {
-                Actor* pact = ((Actor**)((char*)this + 0x88))[icurActor];
+                Actor* pact = m_apActorCache[icurActor];
                 bool bsetactor = true;
                 bool bisTeammate = pact ? pact->IsPlayerTeammate() : false;
                 if (pact && pact->GetCurrentAIProcess() && pact->GetSitSleepState() != 9 &&
@@ -2078,22 +2077,22 @@ void FUN_00977cb0_shell::StartActorDialogue(int eaction, TESObjectREFR* apObject
                     if (eaction == 7 || eaction == 5)
                     {
                         if (!apObject || !((RefUse*)apObject)->CanBeUsed(pact, true) ||
-                            *(float*)((char*)this + 0x158) > _gModifierZero)
+                            m_fProcessUpdateTimer > _gModifierZero)
                             bsetactor = false;
                         else
-                            *(float*)((char*)this + 0x158) = *originalRuntimeFloatSetting1062.Float();
+                            m_fProcessUpdateTimer = *originalRuntimeFloatSetting1062.Float();
                     }
                     if (bsetactor)
                         pTalk = pact;
                 }
                 icurActor++;
-                if (icurActor >= *(int*)((char*)this + 0x150) && idistance < 1000 && !pTalk)
+                if (icurActor >= m_iActorCount && idistance < 1000 && !pTalk)
                 {
                     icurActor = 0;
                     idistance += 200;
                 }
             }
-            ((RecursiveSpinLock*)((char*)this + 0x10300))->BSSpinLock_Unlock();
+            m_kActorListLock.BSSpinLock_Unlock();
         }
         switch (eaction)
         {
@@ -2141,7 +2140,7 @@ void FUN_00977cb0_shell::StartActorDialogue(int eaction, TESObjectREFR* apObject
         {
             TESTopic* pTopic = TESTopic::GetAudioBackendData(DIALOGUE_TYPE_DT_TOPIC, iElementIndex);
             ((ProcessListsActorDialogueAccess*)pTalk)->SelectTopic(pTopic);
-            *(float*)((char*)this + 0x154) = *originalRuntimeFloatSetting1060.Float();
+            m_fProcessListValue2 = *originalRuntimeFloatSetting1060.Float();
         }
     }
 }
@@ -2486,10 +2485,10 @@ struct ActorDialogueHelper
 // pdb locals: i, pmobile, pactor, bhasControllerEnabled
 void FUN_0096cb50_shell::ProcessLists_RunActorRagdollAnimationUpdates()
 {
-    for (unsigned int i = ((MobileObjectProcessArray*)((char*)this + 4))->GetHead(PROCESS_TYPE_PROCESS_TYPE_HIGH);
-         i < ((MobileObjectProcessArray*)((char*)this + 4))->GetTail(PROCESS_TYPE_PROCESS_TYPE_HIGH); ++i)
+    for (unsigned int i = m_kMobileObjectProcessList.GetHead(PROCESS_TYPE_PROCESS_TYPE_HIGH);
+         i < m_kMobileObjectProcessList.GetTail(PROCESS_TYPE_PROCESS_TYPE_HIGH); ++i)
     {
-        MobileObject* pmobile = ((MobileObjectProcessArray*)((char*)this + 4))->GetItem(i);
+        MobileObject* pmobile = m_kMobileObjectProcessList.GetItem(i);
         if (pmobile && pmobile->IsActor())
         {
             Actor* pactor = (Actor*)pmobile;
@@ -2646,16 +2645,16 @@ struct ProcessListsInsertHelper
 // pdb locals: pMob, pactor, i, fdistancefromplayer
 void FUN_00977660_shell::ProcessLists_RebuildActorsCloseToPlayer()
 {
-    ((RecursiveSpinLock*)((char*)this + 0x10300))->Lock(0);
-    *(unsigned int*)((char*)this + 0x150) = 0;
-    MemsetWrapper((char*)this + 0x88, 0, 200);
-    ((RecursiveSpinLock*)((char*)this + 0x10300))->BSSpinLock_Unlock();
+    m_kActorListLock.Lock(0);
+    m_iActorCount = 0;
+    MemsetWrapper(m_apActorCache, 0, 200);
+    m_kActorListLock.BSSpinLock_Unlock();
     MobileObject* pCurrentObject = 0;
     Actor* pactor = 0;
     for (unsigned int i = 0;
-         i < ((MobileObjectProcessArray*)((char*)this + 4))->GetTail(PROCESS_TYPE_PROCESS_TYPE_HIGH); ++i)
+         i < m_kMobileObjectProcessList.GetTail(PROCESS_TYPE_PROCESS_TYPE_HIGH); ++i)
     {
-        pCurrentObject = ((MobileObjectProcessArray*)((char*)this + 4))->GetItem(i);
+        pCurrentObject = m_kMobileObjectProcessList.GetItem(i);
         if (pCurrentObject && pCurrentObject->IsActor())
             pactor = (Actor*)pCurrentObject;
         if (pactor)
@@ -2813,10 +2812,10 @@ struct FUN_0096c860_shell : ProcessLists
 // pdb locals: i, pMobile, bupdated, panim
 void FUN_0096c860_shell::ProcessLists_UpdateAnimationScenegraph()
 {
-    unsigned int i = ((MobileObjectProcessArray*)((char*)this + 4))->GetHead(PROCESS_TYPE_PROCESS_TYPE_HIGH);
-    for (; i < ((MobileObjectProcessArray*)((char*)this + 4))->GetTail(PROCESS_TYPE_PROCESS_TYPE_MIDDLE_HIGH); ++i)
+    unsigned int i = m_kMobileObjectProcessList.GetHead(PROCESS_TYPE_PROCESS_TYPE_HIGH);
+    for (; i < m_kMobileObjectProcessList.GetTail(PROCESS_TYPE_PROCESS_TYPE_MIDDLE_HIGH); ++i)
     {
-        MobileObject* pMobile = ((MobileObjectProcessArray*)((char*)this + 4))->GetItem(i);
+        MobileObject* pMobile = m_kMobileObjectProcessList.GetItem(i);
         if (pMobile && pMobile->IsActor())
         {
             AnimData* panim = pMobile->GetAnimData();
@@ -3389,8 +3388,8 @@ struct ActorV_S
 // pdb locals: pMob, bcomplex, ideadCount, iactorCount, iactorsDead, deadActors, iactorsTotal, i, pactor, pprocess, phigh, plist, foldestDeadTime, poldestDeadActor
 void FUN_00977130_shell::ProcessLists_DisableExcessDeadActors(float afDeltaTime)
 {
-    *(float*)((char*)this + 0x103bc) -= afDeltaTime;
-    if (*(float*)((char*)this + 0x103bc) <= _gModifierZero)
+    SemaphoreTimingState -= afDeltaTime;
+    if (SemaphoreTimingState <= _gModifierZero)
     {
         MobileObject* pCurrentObject;
         bool bcomplex;
@@ -3401,9 +3400,9 @@ void FUN_00977130_shell::ProcessLists_DisableExcessDeadActors(float afDeltaTime)
         int iactorsTotal;
         pCurrentObject = 0;
         for (unsigned int i = 0;
-             i < ((MobileObjectProcessArray*)((char*)this + 4))->GetTail(PROCESS_TYPE_PROCESS_TYPE_HIGH); i++)
+             i < m_kMobileObjectProcessList.GetTail(PROCESS_TYPE_PROCESS_TYPE_HIGH); i++)
         {
-            pCurrentObject = ((MobileObjectProcessArray*)((char*)this + 4))->GetItem(i);
+            pCurrentObject = m_kMobileObjectProcessList.GetItem(i);
             Actor* pactor = 0;
             if (pCurrentObject && pCurrentObject->IsActor() && !pCurrentObject->IsStillLoading())
             {
@@ -3433,7 +3432,7 @@ void FUN_00977130_shell::ProcessLists_DisableExcessDeadActors(float afDeltaTime)
         bcomplex = Main_GetSceneIsComplex();
         if (iactorCount < 25)
             bcomplex = false;
-        *(float*)((char*)this + 0x103bc) =
+        SemaphoreTimingState =
             bcomplex ? *originalRuntimeFloatSetting1024.Float() : *originalRuntimeFloatSetting1023.Float();
         iactorsDead = bcomplex ? *g_011d0964.Int() : *g_011d0cd8.Int();
         iactorsTotal = bcomplex ? *g_011d08f8.Int() : *g_011d09a0.Int();
