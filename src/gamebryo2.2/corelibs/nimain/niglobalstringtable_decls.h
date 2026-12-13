@@ -17,7 +17,7 @@ void* _NiMalloc(unsigned);
 struct NiPlaybackStat
 {
     int pad[5];
-    int timestamp;
+    int fileSize; // src: GUESS 0x00ec0ba4 (confidence: high)
     int rest[6];
 };
 struct NiPlaybackTimestamp

@@ -88,7 +88,7 @@ bool NiPlaybackFile::FindString(const char* name, bool silent, bool preload, boo
         if (FUN_00ec923c(acPath, &local.kStat) != -1)
         {
             local.piTimestamp = &DAT_0126fad4 ? &DAT_0126fad4.timestamp : &(DAT_01202800 = 0);
-            if (local.kStat.timestamp <= *local.piTimestamp || force)
+            if (local.kStat.fileSize <= *local.piTimestamp || force)
                 local.uiFlags |= 0x2000;
         }
     }
