@@ -2371,6 +2371,7 @@ void SM3ShaderLoader::Lighting30Shader_LoadPixelShaders()
     }
 }
 
+extern float DAT_011f9618;
 namespace fnv_00bbbe80 {
 struct Flag_bbb890
 {
@@ -2528,7 +2529,8 @@ struct FogCamera
 };
 extern Flag_bbb890* DAT_012010e4;
 extern PlaneVector DAT_011f9604;
-extern float DAT_011f9614, DAT_011f9618;
+extern float DAT_011f9614;
+using ::DAT_011f9618;
 extern ResultVector DAT_01201bc0, DAT_01201bd0;
 // When DAT_012010e4->bOn, computes a fog plane from DAT_011f9604 and camera position, and sets DAT_01201bd0 from DAT_011f9614/DAT_011f9618.
 // @fnv 0x00bbbe80
@@ -2556,6 +2558,8 @@ void UpdateFogPlanes()
 }
 }  // namespace fnv_00bbbe80
 
+extern int DAT_011ae60c;
+extern float DAT_011f9184;
 namespace fnv_00bbc050 {
 
 struct RenderData
@@ -2750,12 +2754,12 @@ extern int DAT_011f91b8;
 extern unsigned char DAT_011f941e;
 extern unsigned char DAT_011f91a7;
 extern unsigned char DAT_011f9427;
-extern float DAT_011f9184;
+using ::DAT_011f9184;
 extern NiColorA DAT_011fa0d0;
 extern float DAT_01201c70, DAT_01201c74, DAT_01201c78, DAT_01201c7c;
 extern NiColorA DAT_01201c80;
 extern PositionAlphaEntry DAT_01201c90[];
-extern int DAT_011ae60c;
+using ::DAT_011ae60c;
 struct ActorOrigin
 {
     unsigned int unk000;
@@ -3268,6 +3272,12 @@ void MapOwner::UpdateShaderDirtyFlags(int aiShaderIndex)
 }
 }  // namespace fnv_00bbe120
 
+extern float DAT_01201364;
+extern float DAT_01201368;
+extern int DAT_01201b54;
+extern int DAT_01201b58;
+extern int DAT_01201b5c;
+extern float DAT_01201b94;
 namespace fnv_00c0bd40 {
 struct DummyVTable
 {
@@ -3334,8 +3344,14 @@ struct DummyVTable
     virtual void vff0();
     virtual void* GetTexture(int, int);
 };
-extern int DAT_01200ec0, DAT_01201b50, DAT_01201b54, DAT_01201b58, DAT_01201b5c;
-extern float DAT_01201b90, DAT_01201b94, DAT_01201360, DAT_01201364, DAT_01201368;
+extern int DAT_01200ec0, DAT_01201b50;
+using ::DAT_01201b54;
+using ::DAT_01201b58;
+using ::DAT_01201b5c;
+extern float DAT_01201b90, DAT_01201360;
+using ::DAT_01201364;
+using ::DAT_01201368;
+using ::DAT_01201b94;
 extern NiPoint3 DAT_011f474c;
 extern void* DAT_011f9510;
 struct PassTexture
@@ -4222,6 +4238,7 @@ template <class T> inline NiPointer<T>& NiPointer<T>::operator=(T* p)
     return *this;
 }
 
+extern int DAT_011ae60c;
 namespace fnv_00bbc640 {
 template <class T> class SPtr_bbc640
 {
@@ -4249,7 +4266,7 @@ template <class T> class SPtr_bbc640
 };
 
 extern int DAT_011f91c0;
-extern int DAT_011ae60c;
+using ::DAT_011ae60c;
 extern int DAT_01200854;
 extern int DAT_01200858;
 extern int DAT_0120085c;
@@ -4529,6 +4546,8 @@ void SM3ShaderLoader::Lighting30Shader_LoadVertexShaders()
 }
 }  // namespace fnv_00bb96f0
 
+extern float DAT_011f4750;
+extern float DAT_011f4754;
 namespace fnv_00bbef90 {
 struct Plane
 {
@@ -5775,7 +5794,9 @@ struct PlaneTargetHolder
     PlaneTarget* target;
 };
 extern PlaneTargetHolder* DAT_011f4748;
-extern float DAT_011f474c, DAT_011f4750, DAT_011f4754;
+extern float DAT_011f474c;
+using ::DAT_011f4750;
+using ::DAT_011f4754;
 
 void BSRenderState_SetZWriteEnable(int, int);
 void BSUtilities_GetInverseWorldMatrix(void* aWorld, int apSkin, Mat* aOut);
@@ -6048,6 +6069,7 @@ void Shadow::Lighting30Shader_SetupGeometryConstants(Arg* apState)
 }  // namespace fnv_00bbef90
 
 #include <math.h>
+extern bool DAT_01200bf5;
 namespace fnv_00bbe9c0 {
 class SolPosition : public NiMemObject
 {
@@ -6102,7 +6124,7 @@ extern int DAT_011f91b8;
 extern char* DAT_011f91c8;
 extern double DAT_0101e568;
 extern char* DAT_012010d0;
-extern bool DAT_01200bf5;
+using ::DAT_01200bf5;
 struct S00bbe9c0_Flags
 {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14;

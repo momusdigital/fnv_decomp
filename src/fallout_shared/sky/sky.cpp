@@ -2662,12 +2662,14 @@ void Sky::UpdateWeather_0063d1d0()
     UpdateHDRValues();
 }
 
+extern float DAT_011ad880;
 namespace fnv_0063a630 {
 
 extern Setting g_011ccb8c;
 extern unsigned char DAT_011f426c;
 extern bool DAT_011F941E;
-extern float DAT_011ad87c, DAT_011ad880;
+extern float DAT_011ad87c;
+using ::DAT_011ad880;
 // These two out-of-line flag setters are not declared by include/NiNode.h.
 // Extend its API here without repeating the scene-node layout or virtual table.
 // The allocation overloads retain sized exception cleanup: the inherited

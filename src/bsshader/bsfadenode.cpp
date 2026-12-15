@@ -798,6 +798,13 @@ bool FUN_00b4e030_shell::IsWithinFadeDistance(NiCamera* apCamera, float afDistMu
     return true;
 }
 
+extern float DAT_011ad7e4;
+extern float DAT_011ad7e8;
+extern float DAT_011ad7ec;
+extern float DAT_011ad7f0;
+extern float DAT_011ad7f4;
+extern float DAT_011f63a0;
+extern int DAT_011f9138;
 namespace fnv_00b4e490 {
 
 struct FadeCamera
@@ -894,14 +901,14 @@ struct FadeQueueHolder
 
 extern char DAT_011ad7b4;
 extern float DAT_011ad7b8[11];
-extern float DAT_011ad7e4;
-extern float DAT_011ad7e8;
-extern float DAT_011ad7ec;
-extern float DAT_011ad7f0;
-extern float DAT_011ad7f4;
+using ::DAT_011ad7e4;
+using ::DAT_011ad7e8;
+using ::DAT_011ad7ec;
+using ::DAT_011ad7f0;
+using ::DAT_011ad7f4;
 extern float DAT_011ad7f8;
-extern float DAT_011f63a0;
-extern int DAT_011f9138;
+using ::DAT_011f63a0;
+using ::DAT_011f9138;
 extern FadeQueueHolder* DAT_011f4748;
 extern int BSShaderAccumulator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011fa000 (old: DAT_011fa000/g_011fa000)
 extern char DAT_011f4288[];

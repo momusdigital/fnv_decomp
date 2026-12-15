@@ -1259,6 +1259,7 @@ struct S_00a04150_Class {
 };
 
 #include <math.h>
+extern int DAT_0106cc64;
 namespace fnv_00a09410 {
 void* __cdecl operator new(unsigned,void*);
 int __cdecl FUN_00ec6da0(const char*, const char*);
@@ -1271,7 +1272,7 @@ double __cdecl fabs(double);
 extern const char DAT_01020764[];
 struct P03MM { void* Allocate(unsigned int); void Deallocate(void*); };
 extern P03MM g_memoryManager;
-extern int DAT_0106cc64;
+using ::DAT_0106cc64;
 extern __declspec(thread) int DAT_012722b4;
 __forceinline int GetMemoryContext() { return DAT_012722b4; }
 __forceinline void SetMemoryContext(int value) { DAT_012722b4=value; }

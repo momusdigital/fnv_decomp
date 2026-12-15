@@ -236,8 +236,9 @@ AX* AX::BSSimpleArray_DismemberedLimb_1024_BSSimpleArray()
     return this;
 }
 
-namespace fnv_004385a0 {
 extern int DAT_01015ffc;
+namespace fnv_004385a0 {
+using ::DAT_01015ffc;
 struct GlobalObject_00869f00
 {
     void Clear(bool);
@@ -264,8 +265,9 @@ BSSimpleArray<CombatTargetTimestamp, 1024>::BSSimpleArray()
     _InitialSetup(0, 0);
 }
 
-namespace fnv_00438690 {
 extern int DAT_01016024;
+namespace fnv_00438690 {
+using ::DAT_01016024;
 
 struct GlobalObject_00869f00
 {

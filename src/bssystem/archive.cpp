@@ -921,12 +921,14 @@ bool ArchiveEntryValidation::IsFileEntryValid(ArchiveFileEntryStand* apFile, boo
     return true;
 }
 
+extern int DAT_010a464c;
+extern unsigned int DAT_011f8164;
 namespace fnv_00afc430 {
 extern MemoryManager g_memoryManager;
 int __cdecl _inflateInit_(void*, const char*, int);
 int __cdecl _inflateEnd(void*);
-extern int DAT_010a464c;
-extern unsigned int DAT_011f8164;
+using ::DAT_010a464c;
+using ::DAT_011f8164;
 struct S_afbb
 {
     int ArchiveFile_ReadF(void*, unsigned int);
@@ -1723,8 +1725,9 @@ bool __cdecl ArchiveManager_WildCardMatch(const char* apSearchName, FUN_00afcf00
 }
 }  // namespace fnv_00af7e80
 
-namespace fnv_00afcce0 {
 extern int DAT_010a469c;
+namespace fnv_00afcce0 {
+using ::DAT_010a469c;
 
 struct FUN_00afcde0_shell
 {
@@ -2390,6 +2393,7 @@ bool BSFile::SetBufferSize(unsigned int auiSize)
     return bResult;
 }
 
+extern int DAT_011ace04;
 namespace fnv_00af96d0 {
 extern "C" unsigned int __cdecl strlen(const char*);
 extern "C" int __cdecl strcpy_s(char*, unsigned int, const char*);
@@ -2400,7 +2404,7 @@ struct MemMgrStand
     void Deallocate(void* apMem);
 };
 extern MemMgrStand g_arcMemMgr;
-extern int DAT_011ace04;
+using ::DAT_011ace04;
 extern int DAT_010a2480;
 
 inline void* operator new[](unsigned int auiSize)
@@ -4957,9 +4961,10 @@ Archive::Archive(const char* apArchiveName, int aiBufferSize, bool abSecondaryAr
     ((BSFile*)this)->GetSize();
 }
 
+extern int DAT_010a2484;
 namespace fnv_00af94c0 {
 extern int DAT_010a2480;
-extern int DAT_010a2484;
+using ::DAT_010a2484;
 struct ArcMemMgr
 {
     void MemoryManager_Deallocate(void* apMem);
@@ -5052,6 +5057,7 @@ char* ArchiveDirectoryStringLookup::Archive_GetDirectoryString(unsigned int aiDi
 }
 }  // namespace fnv_00af94c0
 
+extern bool DAT_011f8154;
 namespace fnv_00afa8e0 {
 struct PoolY
 {
@@ -5059,7 +5065,7 @@ struct PoolY
     void MemoryManager_Deallocate(void* apMem);
 };
 extern PoolY DAT_011f6238;
-extern bool DAT_011f8154;
+using ::DAT_011f8154;
 extern "C" int __cdecl FUN_00ec7f1e(const char* path, char* drive, unsigned int drvsz, char* dir, unsigned int dirsz,
                                     char* fname, unsigned int fnsz, char* ext, unsigned int extsz);
 extern "C" unsigned int __cdecl FUN_00ec6130(const char* s);
@@ -5158,10 +5164,11 @@ inline bool Archive::IsFlag()
     return (oFlags & 0x100) != 0;
 }
 
+extern unsigned int DAT_011f8164;
 namespace fnv_00afb300 {
 void __cdecl FUN_00ec65a6(char* d, unsigned int n, const char* s);
 void __cdecl FUN_00ec44d0(void* d, const void* s, unsigned int n);
-extern unsigned int DAT_011f8164;
+using ::DAT_011f8164;
 
 // 0x00afb300 calls the default BSFile constructor at 0x00aff180, which BSFile.h does not declare.
 struct ArchiveFileBufferInit : BSFile

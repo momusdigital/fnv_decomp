@@ -2902,6 +2902,7 @@ template <class T> inline NiPointer<T>& NiPointer<T>::operator=(T* pkNew)
 template <class T> inline T* NiPointer<T>::operator->() const { return m_pObject; }
 template <class T> inline NiPointer<T>::operator T*() const { return m_pObject; }
 
+extern double DAT_01088f48;
 namespace fnv_00adf080 {
 struct AudioListener_adf080;
 
@@ -2940,7 +2941,7 @@ class FUN_00ae6f50 : public BaseObj_b5112
 }
 
 extern const NiPoint3 NiPoint3_ZERO;
-extern double DAT_01088f48;
+using ::DAT_01088f48;
 extern char DAT_010a3488[];
 extern Setting g_011f6e80;
 extern Setting g_011f6e8c;

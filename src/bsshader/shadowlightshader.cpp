@@ -749,6 +749,8 @@ void __thiscall FUN_00b78980_shell::ShadowLightShader_ReloadShaders()
     }
 }
 
+extern float DAT_011f4750;
+extern float DAT_011f4754;
 namespace fnv_00b78ef0 {
 struct Matrix_b78ef0
 {
@@ -756,8 +758,8 @@ struct Matrix_b78ef0
 };
 void* __stdcall D3DXVec3TransformCoord_00ee6df8(NiPoint3* out, const NiPoint3* v, const Matrix_b78ef0* m);
 extern float DAT_011f474c;
-extern float DAT_011f4750;
-extern float DAT_011f4754;
+using ::DAT_011f4750;
+using ::DAT_011f4754;
 extern float DAT_011fa2a0;
 extern float DAT_011fa2a4;
 extern float DAT_011fa2a8;
@@ -9071,6 +9073,9 @@ void FUN_00b78980_shell::ShadowLightShader_PresetDiffusePasses_2x()
     DAT_011fc5a4 = 8;
 }
 
+extern unsigned int DAT_011fc638;
+extern unsigned int DAT_011fc650;
+extern unsigned int DAT_011fc668;
 namespace fnv_00bf96b0 {
 struct RefObject
 {
@@ -9257,7 +9262,7 @@ extern ShaderPass* DAT_011fe590;
 extern RefObject* DAT_011fdf0c;
 extern RefObject* DAT_011fdbd4;
 extern unsigned int DAT_011fd218;
-extern unsigned int DAT_011fc638;
+using ::DAT_011fc638;
 extern ShaderPass* DAT_011fe594;
 extern RefObject* DAT_011fdbd8;
 extern unsigned int DAT_011fd21c;
@@ -9273,7 +9278,7 @@ extern ShaderPass* DAT_011fe5a8;
 extern RefObject* DAT_011fdf14;
 extern RefObject* DAT_011fdbdc;
 extern unsigned int DAT_011fd230;
-extern unsigned int DAT_011fc650;
+using ::DAT_011fc650;
 extern ShaderPass* DAT_011fe5ac;
 extern RefObject* DAT_011fdbe0;
 extern unsigned int DAT_011fd234;
@@ -9289,7 +9294,7 @@ extern ShaderPass* DAT_011fe5c0;
 extern RefObject* DAT_011fdf1c;
 extern RefObject* DAT_011fdbe4;
 extern unsigned int DAT_011fd248;
-extern unsigned int DAT_011fc668;
+using ::DAT_011fc668;
 extern ShaderPass* DAT_011fe5c4;
 extern RefObject* DAT_011fdbe8;
 extern unsigned int DAT_011fd24c;
@@ -9916,6 +9921,11 @@ void ShadowLightShader_PresetSpecularPasses_2x()
 }
 }  // namespace fnv_00bf96b0
 
+extern int DAT_011fb6bc;
+extern int DAT_011fc230;
+extern int DAT_011fc29c;
+extern int DAT_011fce10;
+extern int DAT_011fce7c;
 namespace fnv_00be39e0 {
 struct StageReturn
 {
@@ -10068,8 +10078,8 @@ extern SPtr DAT_011fe188;
 extern SPtr DAT_011fe18c;
 extern RendObj* DAT_011fddb0;
 extern RendObj* DAT_011fda6c;
-extern int DAT_011fce10;
-extern int DAT_011fc230;
+using ::DAT_011fce10;
+using ::DAT_011fc230;
 extern SPtr DAT_011fe1f4;
 extern RendObj* DAT_011fddb8;
 extern RendObj* DAT_011fda7c;
@@ -10077,9 +10087,9 @@ extern RendObj* DAT_011fddb4;
 extern RendObj* DAT_011fda70;
 extern int DAT_011fce14;
 extern int DAT_011fc234;
-extern int DAT_011fce7c;
-extern int DAT_011fc29c;
-extern int DAT_011fb6bc;
+using ::DAT_011fce7c;
+using ::DAT_011fc29c;
+using ::DAT_011fb6bc;
 extern SPtr DAT_011fe1f8;
 extern RendObj* DAT_011fddbc;
 extern RendObj* DAT_011fda80;
@@ -12917,6 +12927,22 @@ void ConfigureBeamPasses()
 }
 }  // namespace fnv_00beac70
 
+extern unsigned int DAT_011fab2c;
+extern unsigned int DAT_011fb0a8;
+extern unsigned int DAT_011fb70c;
+extern unsigned int DAT_011fbc88;
+extern unsigned int DAT_011fc2ec;
+extern unsigned int DAT_011fc85c;
+extern unsigned int DAT_011fc864;
+extern unsigned int DAT_011fc868;
+extern unsigned int DAT_011fc870;
+extern unsigned int DAT_011fc874;
+extern unsigned int DAT_011fcecc;
+extern unsigned int DAT_011fd43c;
+extern unsigned int DAT_011fd444;
+extern unsigned int DAT_011fd448;
+extern unsigned int DAT_011fd450;
+extern unsigned int DAT_011fd454;
 namespace fnv_00bfc860 {
 class BeamStage
 {
@@ -12942,11 +12968,11 @@ extern "C" void __cdecl ConfigureBeamStage(BeamStage* apStage, unsigned int aiSt
                                            unsigned char abAniso);
 extern unsigned char DAT_011ad80c;
 extern unsigned int DAT_011f953c, DAT_011f9540, DAT_011f9534;
-extern unsigned int DAT_011fab2c;
+using ::DAT_011fab2c;
 extern unsigned int DAT_011fab30;
 extern unsigned int DAT_011fb09c;
 extern unsigned int DAT_011fb0a0;
-extern unsigned int DAT_011fb0a8;
+using ::DAT_011fb0a8;
 extern unsigned int DAT_011fb0ac;
 extern unsigned int DAT_011fb0b4;
 extern unsigned int DAT_011fb0b8;
@@ -13008,9 +13034,9 @@ extern unsigned int DAT_011fb194;
 extern unsigned int DAT_011fb198;
 extern unsigned int DAT_011fb19c;
 extern unsigned int DAT_011fb1a0;
-extern unsigned int DAT_011fb70c;
+using ::DAT_011fb70c;
 extern unsigned int DAT_011fb710;
-extern unsigned int DAT_011fbc88;
+using ::DAT_011fbc88;
 extern unsigned int DAT_011fbc8c;
 extern unsigned int DAT_011fbc9c;
 extern unsigned int DAT_011fbca0;
@@ -13070,15 +13096,15 @@ extern unsigned int DAT_011fbd74;
 extern unsigned int DAT_011fbd78;
 extern unsigned int DAT_011fbd7c;
 extern unsigned int DAT_011fbd80;
-extern unsigned int DAT_011fc2ec;
+using ::DAT_011fc2ec;
 extern unsigned int DAT_011fc2f0;
-extern unsigned int DAT_011fc85c;
+using ::DAT_011fc85c;
 extern unsigned int DAT_011fc860;
-extern unsigned int DAT_011fc864;
-extern unsigned int DAT_011fc868;
+using ::DAT_011fc864;
+using ::DAT_011fc868;
 extern unsigned int DAT_011fc86c;
-extern unsigned int DAT_011fc870;
-extern unsigned int DAT_011fc874;
+using ::DAT_011fc870;
+using ::DAT_011fc874;
 extern unsigned int DAT_011fc878;
 extern unsigned int DAT_011fc87c;
 extern unsigned int DAT_011fc880;
@@ -13138,15 +13164,15 @@ extern unsigned int DAT_011fc954;
 extern unsigned int DAT_011fc958;
 extern unsigned int DAT_011fc95c;
 extern unsigned int DAT_011fc960;
-extern unsigned int DAT_011fcecc;
+using ::DAT_011fcecc;
 extern unsigned int DAT_011fced0;
-extern unsigned int DAT_011fd43c;
+using ::DAT_011fd43c;
 extern unsigned int DAT_011fd440;
-extern unsigned int DAT_011fd444;
-extern unsigned int DAT_011fd448;
+using ::DAT_011fd444;
+using ::DAT_011fd448;
 extern unsigned int DAT_011fd44c;
-extern unsigned int DAT_011fd450;
-extern unsigned int DAT_011fd454;
+using ::DAT_011fd450;
+using ::DAT_011fd454;
 extern unsigned int DAT_011fd458;
 extern unsigned int DAT_011fd45c;
 extern unsigned int DAT_011fd460;
@@ -15958,6 +15984,9 @@ void RX::UpdateRenderPass(ArgX* apArg)
 }
 }  // namespace fnv_00b7dab0
 
+extern int DAT_011fbe08;
+extern int DAT_011fc9e8;
+extern int DAT_011fd5c8;
 namespace fnv_00be9920 {
 struct StageReturn
 {
@@ -16116,7 +16145,9 @@ extern RendObj* DAT_011fde08;
 extern RendObj* DAT_011fde0c;
 extern RendObj* DAT_011fdac0;
 extern RendObj* DAT_011fdac4;
-extern int DAT_011fd5c8, DAT_011fc9e8, DAT_011fbe08;
+using ::DAT_011fbe08;
+using ::DAT_011fc9e8;
+using ::DAT_011fd5c8;
 extern int DAT_011fd5cc, DAT_011fc9ec, DAT_011fbe0c;
 extern int DAT_011fd5d0, DAT_011fc9f0, DAT_011fbe10;
 extern int DAT_011fd5d4, DAT_011fc9f4, DAT_011fbe14;

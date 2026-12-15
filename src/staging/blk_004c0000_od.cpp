@@ -3747,6 +3747,8 @@ void* FUN_004d85a0_Class::GetLocalSubValue(int a)
     return pLocalData ? pLocalData->GetSubValue(a) : 0;
 }
 
+extern unsigned char DAT_011c6fba;
+extern unsigned char DAT_011c70ec;
 namespace fnv_004dc710 {
 #include <windows.h>
 #include <d3d9.h>
@@ -3781,8 +3783,8 @@ extern unsigned int DAT_0118947c;
 extern unsigned int DAT_01189480;
 extern unsigned int DAT_0118946c;
 extern unsigned int DAT_01189468;
-extern unsigned char DAT_011c70ec;
-extern unsigned char DAT_011c6fba;
+using ::DAT_011c70ec;
+using ::DAT_011c6fba;
 
 // Selects a D3D display mode and validates hardware T&L and shader support, storing chosen resolution and shader versions in DAT_0118947c and DAT_0118946c.
 // @fnv 0x004dc710

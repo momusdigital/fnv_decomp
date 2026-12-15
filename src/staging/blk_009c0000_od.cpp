@@ -2508,8 +2508,9 @@ class FUN_009dfed0_cls
 FUN_009dfed0_cls::~FUN_009dfed0_cls()
 {}
 
-namespace fnv_009ca680 {
 extern int DAT_01090874;
+namespace fnv_009ca680 {
+using ::DAT_01090874;
 class FUN_009ca680
 {
   public:

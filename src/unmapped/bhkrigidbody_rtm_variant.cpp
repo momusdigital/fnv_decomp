@@ -2883,6 +2883,7 @@ void KFRigidBody::bhkRigidBody_ApplyKeyframe(const KFVector4& arNewPos, const KF
 
 #include <xmmintrin.h>
 #include <math.h>
+extern float DAT_011afe64;
 namespace fnv_00c8e160 {
 extern "C" double fabs(double);
 struct V4_160
@@ -3333,7 +3334,7 @@ struct Vec50Obj
     void hkQuaternion_getAxis(V4_160* axisOut);
 };
 void __cdecl NI2HK(V4_160* arhkTran, float* arNiTran);
-extern float DAT_011afe64;
+using ::DAT_011afe64;
 extern const __m128 DAT_010c71e0;
 extern double DAT_0106b798;
 extern "C" void _ReadWriteBarrier();

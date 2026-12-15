@@ -13067,6 +13067,7 @@ void FUN_00b7deb0_class::ShadowLightShader_SetupPassOpt_LightColor()
     DAT_011fa0d0 = FogVector(color.r, color.g, color.b, object->alpha);
 }
 
+extern float DAT_011fd890;
 namespace fnv_00b60790 {
 #include <intrin.h>
 
@@ -13339,7 +13340,7 @@ struct Light
 extern unsigned char DAT_011f9ef0, DAT_011f9427, DAT_011f941e;
 extern int shaderFlags;
 extern int DAT_011f95e4, DAT_011f91c0;
-extern float DAT_011fd890;
+using ::DAT_011fd890;
 void __cdecl BSShaderProperty_RenderPass_SetLights(void*, int, void*);
 inline int ShadowFeatureEnabled()
 {
