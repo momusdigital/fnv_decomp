@@ -3176,7 +3176,7 @@ unsigned int LayoutLength(const char*);
 unsigned int LayoutCapacity(unsigned int,unsigned int);
 extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);
 inline void* LayoutCopy(void* destination,const void* source,unsigned int size) { return memcpy(destination,source,size); }
-extern "C" unsigned int __cdecl strlen(const char*);
+extern "C" size_t __cdecl strlen(const char*);
 extern "C" char* __cdecl strcpy(char*,const char*);
 extern "C" int __cdecl toupper(int);
 extern "C" int __cdecl _stricmp(const char*,const char*);
@@ -3719,7 +3719,7 @@ unsigned int LayoutCapacity(unsigned int,unsigned int);
 extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);
 inline void* LayoutCopy(void* destination,const void* source,unsigned int size) {return memcpy(destination,source,size);}
 namespace TextLayout {
-extern "C" unsigned int __cdecl strlen(const char*);
+extern "C" size_t __cdecl strlen(const char*);
 extern "C" char* __cdecl strcpy(char*,const char*);
 extern "C" int __cdecl FUN_00ec65a6(char*,unsigned int,const char*);
 extern "C" int __cdecl sprintf(char*,const char*,...);
@@ -4842,7 +4842,7 @@ FUN_00a168b0::FUN_00a168b0() {
 }
 
 namespace fnv_00a1a800 {
-extern "C" unsigned int __cdecl strlen(const char*);
+extern "C" size_t __cdecl strlen(const char*);
 unsigned int __cdecl BSStringLength(const char*);
 unsigned int __cdecl BSStringCapacityMaximum(unsigned int, unsigned int);
 void* __cdecl __memcpy(void*, const void*, unsigned int);

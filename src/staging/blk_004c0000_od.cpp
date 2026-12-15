@@ -1278,7 +1278,7 @@ float FUN_004d5a90_Class::GetNegativeMagnitude()
     return (float)(m_i4 < 0 ? (double)(m_i4 * -1) * DAT_010209a8 : 0.0);
 }
 
-extern "C" int __cdecl sprintf_s(char* destination, unsigned int size, const char* format, ...);
+extern "C" int __cdecl sprintf_s(char* destination, size_t size, const char* format, ...);
 extern const char DAT_01020d58[];
 
 struct FUN_0040c150

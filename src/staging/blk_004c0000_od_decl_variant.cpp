@@ -212,7 +212,7 @@ struct FUN_004d4de0_Class
     void* __thiscall NiTMap_TESObject_bool_ctor(unsigned int);
 };
 extern "C" void* __cdecl NiMalloc(unsigned int size);
-extern "C" void* __cdecl memset(void* dest, int value, unsigned int count);
+extern "C" void* __cdecl memset(void* dest, int value, size_t count);
 extern int DAT_01020944;
 struct FUN_004d4e40_Class
 {

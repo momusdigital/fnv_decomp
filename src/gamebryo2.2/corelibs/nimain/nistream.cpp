@@ -2304,7 +2304,7 @@ void NiStream::LoadObjectGroups()
     }
 }
 
-extern "C" unsigned int __cdecl strlen(const char* pcStr);
+extern "C" size_t __cdecl strlen(const char* pcStr);
 
 extern unsigned int g_uiNifMaxVersion_011a9b0c;
 extern unsigned int g_uiNifMaxUserVersion_011a9b10;
@@ -3068,7 +3068,7 @@ void NiStream::LoadTopLevelObjects()
 namespace fnv_00a65800 {
 extern "C" int __cdecl strcmp(const char* pA, const char* pB);
 extern "C" int __cdecl strcpy_s(char* pDest, unsigned int uiSize, const char* pSrc);
-extern "C" int __cdecl strcat_s(char* pDest, unsigned int uiSize, const char* pSrc);
+extern "C" int __cdecl strcat_s(char* pDest, size_t uiSize, const char* pSrc);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* plAddend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* plAddend);
 

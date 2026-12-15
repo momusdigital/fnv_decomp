@@ -64,7 +64,7 @@ extern "C" unsigned int __security_cookie;
 extern "C" void __fastcall __security_check_cookie(unsigned int);
 extern "C" int strcpy_s(char*, unsigned int, const char*);
 extern "C" int strcat_s(char*, unsigned int, const char*);
-extern "C" int sprintf_s(char*, unsigned int, const char*, ...);
+extern "C" int sprintf_s(char*, size_t, const char*, ...);
 struct _iobuf;
 #include "../../include/_D3DXMACRO.h"
 // pdb: structure _FILETIME, size 0x8, 2 members
