@@ -573,8 +573,16 @@ struct FUN_00aa7300_Obj
     void MemoryPool_CheckFreeBlocks();
 };
 void MemoryPool_CheckPools(void);
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" void(__stdcall* DAT_00fdf05c)(void*);
+#else
 extern "C" void(__stdcall* DAT_00fdf05c)(void*);
+#endif
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" void(__stdcall* DAT_00fdf100)(void*);
+#else
 extern "C" void(__stdcall* DAT_00fdf100)(void*);
+#endif
 extern "C" void(__stdcall* DAT_00fdf1b4)(void*, int, int);
 extern "C" void(__stdcall* DAT_00fdf1c0)(void*);
 extern "C" void* DAT_011f6bfc;
@@ -19428,11 +19436,23 @@ struct GlobalObject_00aa8410
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
 };
 namespace IoTaskGlobals {
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" IOSemaphore* DAT_011f6bf8 __asm__("_DAT_011f6bf8");
+#else
 extern "C" IOSemaphore* DAT_011f6bf8;
+#endif
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" IOThread* DAT_011f6bf0 __asm__("_DAT_011f6bf0");
+#else
 extern "C" IOThread* DAT_011f6bf0;
+#endif
 }
 namespace IoTaskGlobals {
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" GlobalObject_0078d3b0* DAT_011f6c08 __asm__("_DAT_011f6c08");
+#else
 extern "C" GlobalObject_0078d3b0* DAT_011f6c08;
+#endif
 }
 // @fnv 0x00aa7eb0
 // src: COMMUNITY 0x00aa7eb0

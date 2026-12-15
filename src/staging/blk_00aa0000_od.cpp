@@ -1119,8 +1119,16 @@ void MemoryPool_CheckPools(void)
     DAT_00fdf100(&DAT_011f6bd4);
 }
 
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" void(__stdcall* DAT_00fdf05c)(void*);
+#else
 extern "C" void(__stdcall* DAT_00fdf05c)(void*);
+#endif
+#ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
+extern "C++" void(__stdcall* DAT_00fdf100)(void*);
+#else
 extern "C" void(__stdcall* DAT_00fdf100)(void*);
+#endif
 extern "C" void(__stdcall* DAT_00fdf1b4)(void*, int, int);
 extern "C" void(__stdcall* DAT_00fdf1c0)(void*);
 extern "C" void* DAT_011f6bfc;
