@@ -1,3 +1,6 @@
+#ifdef __clang__   // the placement new this file declares inside namespaces, for clang
+#include <new>
+#endif
 #define FNV64_BSSIMPLELIST_CUSTOM_DELETE
 #include "../../include/BSSimpleList.h"
 #include "../../include/NiTListItem.h"
@@ -723,6 +726,7 @@ ScrapHeapBuffer* Menu_GetParsedXML(unsigned long apFilename)
 namespace fnv_00a1d280 {
 
 extern MemoryManager g_memoryManager;
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 inline void* operator new[](size_t stSize)
 {
     return g_memoryManager.Allocate(stSize);
@@ -731,6 +735,7 @@ inline void operator delete[](void* pvMem)
 {
     g_memoryManager.Deallocate(pvMem);
 }
+#endif
 
 struct XMLHeader
 {
@@ -916,7 +921,7 @@ struct FUN_00a0ac80 : public FUN_00a0ad40
             ++iIndex;
         }
     }
-    static void* operator new(unsigned int auSize)
+    static void* operator new(size_t auSize)
     {
         return _g_memoryManager.Allocate(auSize);
     }

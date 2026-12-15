@@ -1,3 +1,6 @@
+#ifdef __clang__   // the placement new this file declares inside namespaces, for clang
+#include <new>
+#endif
 #include "../../include/BSShaderProperty.h"
 #include "../../include/NiTListItem.h"
 // bsshader/bsbatchrenderer.cpp: BSBatchRenderer and rendering helpers (43 functions)
@@ -1567,10 +1570,12 @@ void BSBatchRenderer_ForwardCall_00b998f0()
 }
 
 namespace fnv_00b9ac80 {
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
 inline void* operator new(size_t, void* p)
 {
     return p;
 }
+#endif
 
 struct SortPt
 {
@@ -2700,7 +2705,7 @@ struct ItemValue
 };
 struct ActivePassNode
 {
-    static void* operator new(unsigned int n)
+    static void* operator new(size_t n)
     {
         return DAT_011f6238.Game_DoHeapAlloc(n);
     }
