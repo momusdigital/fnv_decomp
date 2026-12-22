@@ -122,8 +122,9 @@ void NiStreamLinkIDSet_nibonelodcontroller::Add(Item* item)
     set->m_pRayCursor++;
 }
 
-namespace fnv_00a54410 {
 extern int DAT_0109a2ac;
+namespace fnv_00a54410 {
+using ::DAT_0109a2ac;
 extern MemoryManager g_memoryManager;
 struct FUN_00a54410_shell
 {

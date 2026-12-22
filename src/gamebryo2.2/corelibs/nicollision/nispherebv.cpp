@@ -224,13 +224,14 @@ void* __fastcall InitAndMaybeFree(NiBoundingVolume* self, void*, bool abFree)
 }
 }  // namespace fnv_00eac1d0
 
+extern int DAT_010f1854;
 namespace fnv_00eac200 {
 struct P03MM
 {
     void* Allocate(unsigned int);
 };
 extern P03MM g_memoryManager;
-extern int DAT_010f1854;
+using ::DAT_010f1854;
 extern int _NiPoint3_ZERO;
 extern int DAT_011f4270;
 extern int DAT_011f4274;
@@ -253,13 +254,14 @@ NiBoundingVolume* CreateNiBoundingVolume()
 }
 }  // namespace fnv_00eac200
 
+extern int DAT_010f1854;
 namespace fnv_00eacac0 {
 struct P03MM
 {
     void* Allocate(unsigned int);
 };
 extern P03MM g_memoryManager;
-extern int DAT_010f1854;
+using ::DAT_010f1854;
 }  // namespace fnv_00eacac0
 
 // @fnv 0x00eacac0

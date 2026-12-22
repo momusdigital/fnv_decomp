@@ -892,8 +892,9 @@ void LoadingMenu_FillDisplayData()
 }
 
 class NavMeshInfo;
-namespace fnv_0078d880 {
 extern int DAT_0107410c;
+namespace fnv_0078d880 {
+using ::DAT_0107410c;
 
 // @fnv 0x0078d880
 // src: COMMUNITY 0x0078d880
@@ -945,6 +946,7 @@ void* DelStandIn::DestroyAndFree(unsigned int flags)
 }
 }
 
+extern bool DAT_011a0295;
 namespace fnv_007890e0 {
 typedef char _sizecheck_NiUpdateData[sizeof(NiUpdateData) == 12 ? 1 : -1];
 struct NiUpdateDataH
@@ -1092,7 +1094,7 @@ extern const double DAT_010704e8;
 extern const double gModifierZero;
 extern const float DAT_01073f20;
 extern int DAT_011a9bd0;
-extern bool DAT_011a0295;
+using ::DAT_011a0295;
 extern TESGlobalValueReader* DAT_011c3f3c;
 extern BGSMoviePlayer* DAT_0126fac4;
 extern LoadingFloatSetting originalRuntimeFloatSetting1218;
@@ -2777,8 +2779,9 @@ void LoadingMenu::UpdatePlayerTileVisibilities(TESLoadScreen* pLoadScreen, bool 
     }
 }
 
-namespace fnv_00788ab0 {
 extern bool DAT_011a0295;
+namespace fnv_00788ab0 {
+using ::DAT_011a0295;
 void* __cdecl NiXenonRenderer_GetRenderer();
 void __cdecl Tile_UpdateAll(bool);
 void __fastcall LoadingMenu_AdvanceScreen(char*);

@@ -1198,6 +1198,9 @@ int LoadMasterMenuFiles()
 }
 }  // namespace fnv_00a1cb80
 
+extern int DAT_0103d418;
+extern int DAT_0103d420;
+extern int DAT_01095524;
 namespace fnv_00a1d410 {
 // Writes every registered compressed entry to "final_master_xml.dat": a 12-byte header, then for each
 // entry a 128-byte name, the 4-byte length and the payload. Returns false if any write came up short.
@@ -1207,9 +1210,9 @@ struct CompressedEntry
     unsigned char* m_pCompressedData;
 };
 extern int DAT_01095574;
-extern int DAT_01095524;
-extern int DAT_0103d420;
-extern int DAT_0103d418;
+using ::DAT_01095524;
+using ::DAT_0103d420;
+using ::DAT_0103d418;
 extern const char DAT_01095548[];
 extern const char DAT_01095528[];
 void __cdecl Tile_InsertIncludedFiles(CompressedEntry* apFile);

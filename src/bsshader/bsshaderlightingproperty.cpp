@@ -2231,6 +2231,7 @@ void LightSortOwner::SortShadowSceneLights(int aiMemoryContext)
         iLastRenderPassState = 0;
 }
 
+extern float DAT_011f947c;
 namespace fnv_00b70de0 {
 
 
@@ -2377,7 +2378,7 @@ struct WaterStub
 
 extern NiGeometry** DAT_011f91e0;
 extern NiColorA DAT_011a9bd0;
-extern float DAT_011f947c;
+using ::DAT_011f947c;
 extern unsigned char DAT_011f941e;
 extern unsigned char DAT_011f9427;
 extern float DAT_011f9190;
