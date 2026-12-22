@@ -1,3 +1,6 @@
+#ifdef __clang__   // the placement new this file declares inside namespaces, for clang
+#include <new>
+#endif
 // gamebryo2.2/corelibs/nianimation/nitransforminterpolator.cpp: NiTransformInterpolator (26 functions)
 
 #include "../../../../include/NiObject.h"
@@ -437,7 +440,7 @@ struct CloningProcess
     char _pad_d[3];
 };
 typedef char _sizecheck_NiCloningProcess[sizeof(CloningProcess) == 16 ? 1 : -1];
-inline void* operator new(unsigned int, void* pkMem)
+inline void* operator new(size_t, void* pkMem)
 {
     return pkMem;
 }
@@ -871,10 +874,12 @@ void NiTransformInterpolator::CopyMembers(NiTransformInterpolator* pkDest, Cloni
 
 namespace fnv_00a403f0 {
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-inline void* __cdecl operator new(unsigned int, void* address)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* __cdecl operator new(size_t, void* address)
 {
     return address;
 }
+#endif
 // @fnv 0x00a403f0
 // src: EXE 0x00a403f0
 // pdb: NiTransformInterpolator::CreateObject | NiTransformInterpolator.obj | retail, upstream name already matches, high

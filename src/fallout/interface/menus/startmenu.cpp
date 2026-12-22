@@ -3117,7 +3117,9 @@ struct StartMenuTileTraits : Tile
 {
     void* FindTraitValue(int);
 };
-void* __cdecl operator new(unsigned int);
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+void* __cdecl operator new(size_t);
+#endif
 
 struct DebrisData;
 struct AEList

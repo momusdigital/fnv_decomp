@@ -1,3 +1,6 @@
+#ifdef __clang__   // the placement new this file declares inside namespaces, for clang
+#include <new>
+#endif
 
 // src/fallout_shared/tessaveloadgame_ob1_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
 // byte only under /MT /Od /Oy- /GS /EHsc /Gy /GF /Ob1 (unit src/fallout_shared/tessaveloadgame.cpp lists /MT /Od /Oy- /GS /EHsc /Gy /GF). Declarations copied from that unit's skeleton; move the functions
@@ -38,7 +41,7 @@ struct HelperL
 {
     unsigned int m_00, m_04, m_08, m_0c;
     HelperL(int, int, int);
-    static void* operator new(unsigned int uiSize)
+    static void* operator new(size_t uiSize)
     {
         return g_memoryManagerL.Allocate(uiSize);
     }
@@ -201,11 +204,11 @@ struct HeapContextGuard
     }
 };
 
-inline void* operator new[](unsigned int n, MemoryManager*)
+inline void* operator new[](size_t n, MemoryManager*)
 {
     return g_memoryManager.Allocate(n);
 }
-inline void* operator new(unsigned int n, MemoryManager*)
+inline void* operator new(size_t n, MemoryManager*)
 {
     return g_memoryManager.Allocate(n);
 }
@@ -285,7 +288,7 @@ extern "C" void* __cdecl memset(void* pvDest, int iValue, unsigned int uiSize);
 
 extern MemoryManager g_kMemoryManagerC4;
 
-inline void* operator new[](unsigned int uiSize)
+inline void* operator new[](size_t uiSize)
 {
     return g_kMemoryManagerC4.Allocate(uiSize);
 }
@@ -307,7 +310,7 @@ class FUN_00c3e4f0;
 class WorkerC4
 {
   public:
-    inline static void* operator new(unsigned int uiSize)
+    inline static void* operator new(size_t uiSize)
     {
         return g_kMemoryManagerC4.Allocate(uiSize);
     }
@@ -386,15 +389,17 @@ class MemContextScopeC3
 
 extern MemoryManager g_kMemoryManagerC3;
 
-inline void* operator new[](unsigned int uiSize)
+#ifndef __clang__   // clang: operator new/delete cannot be declared inside a namespace
+inline void* operator new[](size_t uiSize)
 {
     return g_kMemoryManagerC3.Allocate(uiSize);
 }
+#endif
 
 class IOQueueC3
 {
   public:
-    inline static void* operator new(unsigned int uiSize)
+    inline static void* operator new(size_t uiSize)
     {
         return g_kMemoryManagerC3.Allocate(uiSize);
     }
